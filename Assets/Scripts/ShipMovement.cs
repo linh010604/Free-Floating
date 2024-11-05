@@ -5,6 +5,7 @@ using UnityEngine;
 public class ShipMovement : MonoBehaviour
 {
     public Engine engine;
+    public float moveMult = 9.8f;
 
     private void Start()
     {
@@ -13,7 +14,7 @@ public class ShipMovement : MonoBehaviour
 
     private void Update()
     {
-        
+        transform.position = new Vector3(transform.position.x, transform.position.y + ((engine.strength - 3) * moveMult), transform.position.z);
     }
 
 

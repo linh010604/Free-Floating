@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float playerSpeed = 3f;
     [SerializeField] private float jumpStrength = 3f;
     private Rigidbody rigid;
-    private bool isGrounded;
+    [SerializeField] private bool isGrounded;
 
     private void Start()
     {
@@ -25,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Jump()
     {
-        rigid.AddRelativeForce(new Vector3(0, jumpStrength, 0));
+        rigid.velocity = new Vector3(rigid.velocity.x, jumpStrength, rigid.velocity.z);
         isGrounded = false;
     }
 
