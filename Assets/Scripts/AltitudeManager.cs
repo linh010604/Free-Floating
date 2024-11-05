@@ -15,4 +15,9 @@ public class AltitudeManager : MonoBehaviour
             ALTITUDE_MANAGER = this;
         }
     }
+
+    public void SetAltitude(float numberToSet)
+    {
+        altitude = numberToSet;
+    }
 }
