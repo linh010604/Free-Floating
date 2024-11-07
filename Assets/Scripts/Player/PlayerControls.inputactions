@@ -90,6 +90,40 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Interacting",
+            "id": "4b7e100f-9d07-49c9-8857-f6082bfff774",
+            "actions": [
+                {
+                    "name": "EndInteract",
+                    "type": "Button",
+                    "id": "3af93112-6e31-4056-9cca-12b4b830614b",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "552e4381-5113-4397-9b3e-96ed2c79b881",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "EndInteract",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Disabled",
+            "id": "0f085ad3-ab3a-41d6-ba00-4e111d3b6178",
+            "actions": [],
+            "bindings": []
         }
     ],
     "controlSchemes": []

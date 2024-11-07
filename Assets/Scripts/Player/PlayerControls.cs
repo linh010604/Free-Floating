@@ -112,6 +112,40 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Interacting"",
+            ""id"": ""4b7e100f-9d07-49c9-8857-f6082bfff774"",
+            ""actions"": [
+                {
+                    ""name"": ""EndInteract"",
+                    ""type"": ""Button"",
+                    ""id"": ""3af93112-6e31-4056-9cca-12b4b830614b"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""552e4381-5113-4397-9b3e-96ed2c79b881"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EndInteract"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Disabled"",
+            ""id"": ""0f085ad3-ab3a-41d6-ba00-4e111d3b6178"",
+            ""actions"": [],
+            ""bindings"": []
         }
     ],
     ""controlSchemes"": []
@@ -121,6 +155,11 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Movement_MoveLeftRight = m_Movement.FindAction("MoveLeftRight", throwIfNotFound: true);
         m_Movement_Jump = m_Movement.FindAction("Jump", throwIfNotFound: true);
         m_Movement_Interact = m_Movement.FindAction("Interact", throwIfNotFound: true);
+        // Interacting
+        m_Interacting = asset.FindActionMap("Interacting", throwIfNotFound: true);
+        m_Interacting_EndInteract = m_Interacting.FindAction("EndInteract", throwIfNotFound: true);
+        // Disabled
+        m_Disabled = asset.FindActionMap("Disabled", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -240,10 +279,101 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         }
     }
     public MovementActions @Movement => new MovementActions(this);
+
+    // Interacting
+    private readonly InputActionMap m_Interacting;
+    private List<IInteractingActions> m_InteractingActionsCallbackInterfaces = new List<IInteractingActions>();
+    private readonly InputAction m_Interacting_EndInteract;
+    public struct InteractingActions
+    {
+        private @PlayerControls m_Wrapper;
+        public InteractingActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @EndInteract => m_Wrapper.m_Interacting_EndInteract;
+        public InputActionMap Get() { return m_Wrapper.m_Interacting; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(InteractingActions set) { return set.Get(); }
+        public void AddCallbacks(IInteractingActions instance)
+        {
+            if (instance == null || m_Wrapper.m_InteractingActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_InteractingActionsCallbackInterfaces.Add(instance);
+            @EndInteract.started += instance.OnEndInteract;
+            @EndInteract.performed += instance.OnEndInteract;
+            @EndInteract.canceled += instance.OnEndInteract;
+        }
+
+        private void UnregisterCallbacks(IInteractingActions instance)
+        {
+            @EndInteract.started -= instance.OnEndInteract;
+            @EndInteract.performed -= instance.OnEndInteract;
+            @EndInteract.canceled -= instance.OnEndInteract;
+        }
+
+        public void RemoveCallbacks(IInteractingActions instance)
+        {
+            if (m_Wrapper.m_InteractingActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IInteractingActions instance)
+        {
+            foreach (var item in m_Wrapper.m_InteractingActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_InteractingActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public InteractingActions @Interacting => new InteractingActions(this);
+
+    // Disabled
+    private readonly InputActionMap m_Disabled;
+    private List<IDisabledActions> m_DisabledActionsCallbackInterfaces = new List<IDisabledActions>();
+    public struct DisabledActions
+    {
+        private @PlayerControls m_Wrapper;
+        public DisabledActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputActionMap Get() { return m_Wrapper.m_Disabled; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(DisabledActions set) { return set.Get(); }
+        public void AddCallbacks(IDisabledActions instance)
+        {
+            if (instance == null || m_Wrapper.m_DisabledActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_DisabledActionsCallbackInterfaces.Add(instance);
+        }
+
+        private void UnregisterCallbacks(IDisabledActions instance)
+        {
+        }
+
+        public void RemoveCallbacks(IDisabledActions instance)
+        {
+            if (m_Wrapper.m_DisabledActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IDisabledActions instance)
+        {
+            foreach (var item in m_Wrapper.m_DisabledActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_DisabledActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public DisabledActions @Disabled => new DisabledActions(this);
     public interface IMovementActions
     {
         void OnMoveLeftRight(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
         void OnInteract(InputAction.CallbackContext context);
+    }
+    public interface IInteractingActions
+    {
+        void OnEndInteract(InputAction.CallbackContext context);
+    }
+    public interface IDisabledActions
+    {
     }
 }
