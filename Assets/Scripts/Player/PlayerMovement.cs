@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using NaughtyAttributes;
+using TMPro;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -24,12 +25,16 @@ public class PlayerMovement : MonoBehaviour
     [Header("Components")]
     [SerializeField] private Rigidbody playerRigid;
     [SerializeField] private CapsuleCollider playerCollider;
+    public Camera mainCamera;
 
     [Header("Movement")]
     [SerializeField] private float jumpStrength = 3f;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float wallAvoidanceSize = 0.1f;
     [SerializeField] private LayerMask playerCollisionLayers;
+
+    [Header("Interaction")]
+    [SerializeField] private TextMeshProUGUI interactablePromptText;
 
     [Header("Legacy")]
     [SerializeField] private float playerSpeed = 3f;
@@ -50,6 +55,7 @@ public class PlayerMovement : MonoBehaviour
 
     //Interactable Range
     private Interactable closeInteractable;
+    private Interactable activeInteractable;
 
     #endregion Variables
 
@@ -71,6 +77,9 @@ public class PlayerMovement : MonoBehaviour
         movementMap = playerControls.Movement;
         interactMap = playerControls.Interacting;
         disabledMap = playerControls.Disabled;
+
+        //sets interaction prompt text
+        interactablePromptText.text = " ";
     }
 
     private void Start()
@@ -101,6 +110,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void SwitchPlayerState(ePlayerState targetPlayerState)
     {
+        Debug.Log("Switching Player State to " + targetPlayerState);
         //turns off the current action map, if it's set to something
         if(currentMap != null)
         {
@@ -112,14 +122,21 @@ public class PlayerMovement : MonoBehaviour
         {
             case ePlayerState.moving:
                 playerState = ePlayerState.moving;
+
+                //locks + hides the cursor in movement mode
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+
                 currentMap = movementMap;
                 currentMap.Enable();
                 break;
             case ePlayerState.interacting:
+                playerState = ePlayerState.interacting;
                 currentMap = interactMap;
                 currentMap.Enable();
                 break;
             case ePlayerState.disabled:
+                playerState = ePlayerState.disabled;
                 currentMap = disabledMap;
                 currentMap.Enable();
                 break;
@@ -140,7 +157,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (movementMap.FindAction("Interact").triggered)
         {
-            
+            Interact();
+            return;
         }
 
         //here's the movement-specific code that reads the controls
@@ -163,6 +181,18 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if (interactMap.FindAction("EndInteract").triggered)
+        {
+            EndInteract();
+            return;
+        }
+
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.MousePos))
+        {
+            Vector2 mousePos = interactMap.FindAction("MousePos").ReadValue<Vector2>();
+            activeInteractable.ReceiveMousePosInformation(mousePos);
+        }
+
         //todo: put in the interact control reading
     }
 
@@ -179,7 +209,7 @@ public class PlayerMovement : MonoBehaviour
     }
     #endregion Control Read Functions
 
-    #region Movement
+    #region Movement Action Map
 
     //starts jump
     private void Jump()
@@ -215,23 +245,56 @@ public class PlayerMovement : MonoBehaviour
     //interacts with nearby objects
     private void Interact()
     {
+        if(closeInteractable == null)
+        {
+            return;
+        }
 
+        //zeroes out x-velocity to stop any weird scooting around
+        playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
+
+        //switches the player state to interacting
+        SwitchPlayerState(ePlayerState.interacting);
+        activeInteractable = closeInteractable;
+
+        //checks if the active interactable uses the cursor, then sets it active if needed
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.MousePos))
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        activeInteractable.PlayerStartInteraction();
     }
 
-    #endregion Movement
+    #endregion Movement Action Map
+
+    #region Interact Action Map
+
+    private void EndInteract()
+    {
+        //calls the end interaction function on the interactable currently being messed with
+        activeInteractable.PlayerEndInteraction();
+        activeInteractable = null;
+        SwitchPlayerState(ePlayerState.moving);
+    }
+
+    #endregion Interact Action Map
 
     #region Interactable Range
 
     public void SetCloseInteractable(Interactable interactable)
     {
         closeInteractable = interactable;
-        Debug.Log("set closest interactable");
+        interactablePromptText.text = interactable.interactionPrompt;
+        //Debug.Log("set closest interactable");
     }
 
     public void ClearCloseInteractable()
     {
         closeInteractable = null;
-        Debug.Log("cleared close interactable");
+        interactablePromptText.text = " ";
+        //Debug.Log("cleared close interactable");
     }
 
     #endregion Interactable Range
