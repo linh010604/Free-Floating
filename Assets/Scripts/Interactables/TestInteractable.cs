@@ -9,8 +9,12 @@ public class TestInteractable : Interactable
     [SerializeField] private Color inactiveColor;
     [SerializeField] private GameObject doodad;
 
-    private void Awake()
+    private Vector3 doodadDefaultPos;
+
+    protected override void Awake()
     {
+        base.Awake();
+        doodadDefaultPos = doodad.transform.position;
         myRenderer.material.color = inactiveColor;
         MeshRenderer doodadRenderer = doodad.GetComponent<MeshRenderer>();
         doodadRenderer.material.color = activeColor;
@@ -26,17 +30,25 @@ public class TestInteractable : Interactable
     public override void PlayerEndInteraction()
     {
         myRenderer.material.color = inactiveColor;
+        ResetDoodadPosition();
         doodad.SetActive(false);
     }
 
-    public override void ReceiveMousePosInformation(Vector2 playerInput)
+    public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
-        Vector3 pos = PlayerMovement.PLAYER_MOVEMENT.mainCamera.ScreenToWorldPoint(playerInput, 0);
-        SetDoodadPosition(pos);
+        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
+        
+
+        ChangeDoodadPosition(delta);
     }
 
-    private void SetDoodadPosition(Vector3 position)
+    private void ChangeDoodadPosition(Vector3 delta)
     {
-        doodad.transform.position = position;
+        doodad.transform.position = doodad.transform.position + delta;
+    }
+
+    private void ResetDoodadPosition()
+    {
+        doodad.transform.position = doodadDefaultPos;
     }
 }

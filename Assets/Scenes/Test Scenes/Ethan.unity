@@ -344,6 +344,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2058207230393269508, guid: 664193005c017402587bcfff3d6523f7, type: 3}
+      propertyPath: usesMouse
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058207230393269508, guid: 664193005c017402587bcfff3d6523f7, type: 3}
       propertyPath: activeColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -892,6 +896,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5314884810152482297, guid: a8228ca1cda6b4bd1ad237d5391c95ea, type: 3}
+      propertyPath: cursorSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5314884810152482297, guid: a8228ca1cda6b4bd1ad237d5391c95ea, type: 3}
       propertyPath: interactablePromptText
       value: 
       objectReference: {fileID: 1854863059}
@@ -951,6 +959,10 @@ PrefabInstance:
     - target: {fileID: 368321348306260957, guid: 664193005c017402587bcfff3d6523f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2058207230393269508, guid: 664193005c017402587bcfff3d6523f7, type: 3}
+      propertyPath: usesMouse
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2058207230393269508, guid: 664193005c017402587bcfff3d6523f7, type: 3}
       propertyPath: interactionPrompt

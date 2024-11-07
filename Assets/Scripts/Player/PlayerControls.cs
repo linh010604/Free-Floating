@@ -127,13 +127,22 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""MousePos"",
+                    ""name"": ""CursorDelta"",
                     ""type"": ""Value"",
                     ""id"": ""539d4f29-d556-47f4-8c54-afbd21151c7c"",
                     ""expectedControlType"": ""Vector2"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Select"",
+                    ""type"": ""Button"",
+                    ""id"": ""ac020227-35ad-4935-baed-8db72d2f3857"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -151,11 +160,22 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""4a0abd81-0216-4db3-aa7f-17e077e37ad2"",
-                    ""path"": ""<Mouse>/position"",
+                    ""path"": ""<Mouse>/delta"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""MousePos"",
+                    ""action"": ""CursorDelta"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2b47cfdf-9698-4118-a8cc-559cd9830c09"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Select"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -178,7 +198,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // Interacting
         m_Interacting = asset.FindActionMap("Interacting", throwIfNotFound: true);
         m_Interacting_EndInteract = m_Interacting.FindAction("EndInteract", throwIfNotFound: true);
-        m_Interacting_MousePos = m_Interacting.FindAction("MousePos", throwIfNotFound: true);
+        m_Interacting_CursorDelta = m_Interacting.FindAction("CursorDelta", throwIfNotFound: true);
+        m_Interacting_Select = m_Interacting.FindAction("Select", throwIfNotFound: true);
         // Disabled
         m_Disabled = asset.FindActionMap("Disabled", throwIfNotFound: true);
     }
@@ -305,13 +326,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Interacting;
     private List<IInteractingActions> m_InteractingActionsCallbackInterfaces = new List<IInteractingActions>();
     private readonly InputAction m_Interacting_EndInteract;
-    private readonly InputAction m_Interacting_MousePos;
+    private readonly InputAction m_Interacting_CursorDelta;
+    private readonly InputAction m_Interacting_Select;
     public struct InteractingActions
     {
         private @PlayerControls m_Wrapper;
         public InteractingActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
         public InputAction @EndInteract => m_Wrapper.m_Interacting_EndInteract;
-        public InputAction @MousePos => m_Wrapper.m_Interacting_MousePos;
+        public InputAction @CursorDelta => m_Wrapper.m_Interacting_CursorDelta;
+        public InputAction @Select => m_Wrapper.m_Interacting_Select;
         public InputActionMap Get() { return m_Wrapper.m_Interacting; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -324,9 +347,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @EndInteract.started += instance.OnEndInteract;
             @EndInteract.performed += instance.OnEndInteract;
             @EndInteract.canceled += instance.OnEndInteract;
-            @MousePos.started += instance.OnMousePos;
-            @MousePos.performed += instance.OnMousePos;
-            @MousePos.canceled += instance.OnMousePos;
+            @CursorDelta.started += instance.OnCursorDelta;
+            @CursorDelta.performed += instance.OnCursorDelta;
+            @CursorDelta.canceled += instance.OnCursorDelta;
+            @Select.started += instance.OnSelect;
+            @Select.performed += instance.OnSelect;
+            @Select.canceled += instance.OnSelect;
         }
 
         private void UnregisterCallbacks(IInteractingActions instance)
@@ -334,9 +360,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @EndInteract.started -= instance.OnEndInteract;
             @EndInteract.performed -= instance.OnEndInteract;
             @EndInteract.canceled -= instance.OnEndInteract;
-            @MousePos.started -= instance.OnMousePos;
-            @MousePos.performed -= instance.OnMousePos;
-            @MousePos.canceled -= instance.OnMousePos;
+            @CursorDelta.started -= instance.OnCursorDelta;
+            @CursorDelta.performed -= instance.OnCursorDelta;
+            @CursorDelta.canceled -= instance.OnCursorDelta;
+            @Select.started -= instance.OnSelect;
+            @Select.performed -= instance.OnSelect;
+            @Select.canceled -= instance.OnSelect;
         }
 
         public void RemoveCallbacks(IInteractingActions instance)
@@ -401,7 +430,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     public interface IInteractingActions
     {
         void OnEndInteract(InputAction.CallbackContext context);
-        void OnMousePos(InputAction.CallbackContext context);
+        void OnCursorDelta(InputAction.CallbackContext context);
+        void OnSelect(InputAction.CallbackContext context);
     }
     public interface IDisabledActions
     {

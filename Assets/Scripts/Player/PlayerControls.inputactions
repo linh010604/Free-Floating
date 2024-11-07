@@ -105,13 +105,22 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "MousePos",
+                    "name": "CursorDelta",
                     "type": "Value",
                     "id": "539d4f29-d556-47f4-8c54-afbd21151c7c",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "Select",
+                    "type": "Button",
+                    "id": "ac020227-35ad-4935-baed-8db72d2f3857",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -129,11 +138,22 @@
                 {
                     "name": "",
                     "id": "4a0abd81-0216-4db3-aa7f-17e077e37ad2",
-                    "path": "<Mouse>/position",
+                    "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MousePos",
+                    "action": "CursorDelta",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2b47cfdf-9698-4118-a8cc-559cd9830c09",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

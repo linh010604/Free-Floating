@@ -35,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Interaction")]
     [SerializeField] private TextMeshProUGUI interactablePromptText;
+    public float cursorSpeed;
 
     [Header("Legacy")]
     [SerializeField] private float playerSpeed = 3f;
@@ -187,10 +188,10 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.MousePos))
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.CursorDelta))
         {
-            Vector2 mousePos = interactMap.FindAction("MousePos").ReadValue<Vector2>();
-            activeInteractable.ReceiveMousePosInformation(mousePos);
+            Vector2 cursorDelta = interactMap.FindAction("CursorDelta").ReadValue<Vector2>();
+            activeInteractable.ReceiveCursorDeltaInformation(cursorDelta);
         }
 
         //todo: put in the interact control reading
@@ -258,11 +259,13 @@ public class PlayerMovement : MonoBehaviour
         activeInteractable = closeInteractable;
 
         //checks if the active interactable uses the cursor, then sets it active if needed
-        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.MousePos))
+        /*
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.CursorDelta))
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+        */
 
         activeInteractable.PlayerStartInteraction();
     }

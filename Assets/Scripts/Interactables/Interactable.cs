@@ -15,23 +15,31 @@ public class Interactable : MonoBehaviour
 
     [Flags] public enum eInputsUsed
     {
-        MousePos = 0,
+        CursorDelta = 0,
     }
 
     public eInputsUsed inputsUsed;
 
     public string interactionPrompt;
+    public string stopInteractionPrompt;
+
+    protected float cursorSpeed;
+
+    protected virtual void Awake()
+    {
+        cursorSpeed = PlayerMovement.PLAYER_MOVEMENT.cursorSpeed;
+    }
 
     //called when the player starts interacting with this object
     public virtual void PlayerStartInteraction()
     {
-
+        //nothing here rn
     }
 
     //called when the player stops interacting with this object
     public virtual void PlayerEndInteraction()
     {
-
+        //nothing here rn
     }
 
     #region Input Recieving Functions
@@ -39,9 +47,9 @@ public class Interactable : MonoBehaviour
     //it's a little hacky - let me know if you think i should change it
 
     //gets a Vector2 of the mouseposition
-    public virtual void ReceiveMousePosInformation(Vector2 playerInput)
+    public virtual void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
-
+        //nothing here rn
     }
     #endregion Input Receiving Functions
 }
