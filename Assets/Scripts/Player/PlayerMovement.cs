@@ -26,6 +26,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Components")]
     [SerializeField] private Rigidbody playerRigid;
     [SerializeField] private CapsuleCollider playerCollider;
+    public PlayerPickup playerPickup;
+    [SerializeField] private Interacter playerInteracter;
     public Camera mainCamera;
 
     [Header("Movement")]
@@ -266,28 +268,42 @@ public class PlayerMovement : MonoBehaviour
     //interacts with nearby objects
     private void Interact()
     {
+        //checks if there is a close interactable
         if(closeInteractable == null)
         {
             return;
         }
 
-        //zeroes out x-velocity to stop any weird scooting around
-        playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
-
-        //switches the player state to interacting
-        SwitchPlayerState(ePlayerState.interacting);
-        activeInteractable = closeInteractable;
-
-        //checks if the active interactable uses the cursor, then sets it active if needed
-        /*
-        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.CursorDelta))
+        //checks if the interactable can be interacted with
+        if(closeInteractable.canInteract == false)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            return;
         }
-        */
 
-        activeInteractable.PlayerStartInteraction();
+        if (closeInteractable.simpleInteractable)
+        {
+            closeInteractable.SimpleInteract();
+        }
+        else
+        {
+            //zeroes out x-velocity to stop any weird scooting around
+            playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
+
+            //switches the player state to interacting
+            SwitchPlayerState(ePlayerState.interacting);
+            activeInteractable = closeInteractable;
+
+            //checks if the active interactable uses the cursor, then sets it active if needed
+            /*
+            if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.CursorDelta))
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            */
+
+            activeInteractable.PlayerStartInteraction();
+        }
     }
 
     private void Pickup()
@@ -370,6 +386,27 @@ public class PlayerMovement : MonoBehaviour
         {
             itemPromptText.text = heldItem.dropPromptText;
         }
+    }
+
+    public void RemovePlayerHeldItem()
+    {
+        if(heldItem == null)
+        {
+            return;
+        }
+        heldItem.DestroyItem();
+    }
+
+    public void HidePromptText()
+    {
+        interactablePromptText.gameObject.SetActive(false);
+        itemPromptText.gameObject.SetActive(false);
+    }
+
+    public void ShowPromptText()
+    {
+        interactablePromptText.gameObject.SetActive(true);
+        itemPromptText.gameObject.SetActive(true);
     }
 
     #endregion Interactable/Item Range

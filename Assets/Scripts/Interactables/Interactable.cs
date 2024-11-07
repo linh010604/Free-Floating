@@ -24,23 +24,32 @@ public class Interactable : MonoBehaviour
     public string interactionPrompt;
     public string stopInteractionPrompt;
 
+    [Header("Simple Interactable")]
+    public bool simpleInteractable;
+    [SerializeField] float interactCooldownTime;
+
+    //interaction cooldown
+    [HideInInspector] public bool canInteract = true;
+    private IEnumerator simpleInteractCooldownRoutine;
+
     protected float cursorSpeed;
 
     protected virtual void Awake()
     {
+        canInteract = true;
         cursorSpeed = PlayerMovement.PLAYER_MOVEMENT.cursorSpeed;
     }
 
     //called when the player starts interacting with this object
     public virtual void PlayerStartInteraction()
     {
-        //nothing here rn
+        PlayerMovement.PLAYER_MOVEMENT.HidePromptText();
     }
 
     //called when the player stops interacting with this object
     public virtual void PlayerEndInteraction()
     {
-        //nothing here rn
+        PlayerMovement.PLAYER_MOVEMENT.ShowPromptText();
     }
 
     #region Input Recieving Functions
@@ -51,6 +60,23 @@ public class Interactable : MonoBehaviour
     public virtual void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
         //nothing here rn
+    }
+
+    public virtual void SimpleInteract()
+    {
+        if(simpleInteractCooldownRoutine == null)
+        {
+            simpleInteractCooldownRoutine = SimpleInteractCooldownRoutine();
+            StartCoroutine(simpleInteractCooldownRoutine);
+        }
+    }
+
+    private IEnumerator SimpleInteractCooldownRoutine()
+    {
+        canInteract = false;
+        yield return new WaitForSeconds(interactCooldownTime);
+        canInteract = true;
+        simpleInteractCooldownRoutine = null;
     }
     #endregion Input Receiving Functions
 }

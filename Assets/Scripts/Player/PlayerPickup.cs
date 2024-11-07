@@ -9,6 +9,11 @@ public class PlayerPickup : MonoBehaviour
 
     private void Update()
     {
+        UpdateItemPrompt();
+    }
+
+    private void UpdateItemPrompt()
+    {
         Item closestItem = GetClosestItem();
         if (closestItem != currentClosestItem)
         {
@@ -72,6 +77,20 @@ public class PlayerPickup : MonoBehaviour
             {
                 itemsInRange.Remove(item);
             }
+        }
+    }
+
+    public void ForgetItem(Item item)
+    {
+        Debug.Log("forgetting item");
+        if (itemsInRange.Contains(item))
+        {
+            itemsInRange.Remove(item);
+        }
+
+        if(itemsInRange.Count == 0)
+        {
+            PlayerMovement.PLAYER_MOVEMENT.ClearCloseItem();
         }
     }
 }

@@ -32,4 +32,13 @@ public class Item : MonoBehaviour
         this.transform.position = new Vector3(this.transform.position.x, this.transform.position.y, 0);
         itemRigid.isKinematic = false;
     }
+
+    public void DestroyItem()
+    {
+        PlayerMovement.PLAYER_MOVEMENT.heldItem = null;
+        PlayerMovement.PLAYER_MOVEMENT.playerPickup.ForgetItem(this);
+        Destroy(this.gameObject);
+    }
+
+
 }
