@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
         disabled
     }
 
+    [SerializeField] private InputActionReference PauseButton;
     //INSCRIBED FIELDS
 
     [Header("Components")]
@@ -36,6 +37,10 @@ public class PlayerMovement : MonoBehaviour
     [Header("Interaction")]
     [SerializeField] private TextMeshProUGUI interactablePromptText;
     public float cursorSpeed;
+
+    [Header("Items")]
+    [SerializeField] private TextMeshProUGUI itemPromptText;
+    public Transform itemHolder;
 
     [Header("Legacy")]
     [SerializeField] private float playerSpeed = 3f;
@@ -57,6 +62,10 @@ public class PlayerMovement : MonoBehaviour
     //Interactable Range
     private Interactable closeInteractable;
     private Interactable activeInteractable;
+
+    //Item Range
+    private Item closeItem;
+    public Item heldItem;
 
     #endregion Variables
 
@@ -81,6 +90,7 @@ public class PlayerMovement : MonoBehaviour
 
         //sets interaction prompt text
         interactablePromptText.text = " ";
+        itemPromptText.text = " ";
     }
 
     private void Start()
@@ -168,6 +178,11 @@ public class PlayerMovement : MonoBehaviour
             Jump();
         }
 
+        if (movementMap.FindAction("Pickup").triggered)
+        {
+            Pickup();
+        }
+
         //reads left/right movement
         float leftRightMovement = movementMap.FindAction("MoveLeftRight").ReadValue<float>();
         MoveLeftRight(leftRightMovement);
@@ -192,6 +207,11 @@ public class PlayerMovement : MonoBehaviour
         {
             Vector2 cursorDelta = interactMap.FindAction("CursorDelta").ReadValue<Vector2>();
             activeInteractable.ReceiveCursorDeltaInformation(cursorDelta);
+        }
+
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.Select))
+        {
+            bool select = interactMap.FindAction("Select").triggered;
         }
 
         //todo: put in the interact control reading
@@ -270,6 +290,39 @@ public class PlayerMovement : MonoBehaviour
         activeInteractable.PlayerStartInteraction();
     }
 
+    private void Pickup()
+    {
+        if(heldItem == null)
+        {
+            Debug.Log("held item null");
+            if(closeItem == null)
+            {
+                //does nothing if there's no held item or item nearby
+                return;
+            }
+            else
+            {
+                //picks up the closest item if there's no held item
+                closeItem.PickUpItem();
+            }
+        }
+        else
+        {
+            if(closeItem == null)
+            {
+                Debug.Log("attempting drop item");
+                //drops held item if there's no item nearby
+                heldItem.DropItem();
+            }
+            else
+            {
+                //drops held item, picks up close item
+                heldItem.DropItem();
+                closeItem.PickUpItem();
+            }
+        }
+    }
+
     #endregion Movement Action Map
 
     #region Interact Action Map
@@ -284,7 +337,7 @@ public class PlayerMovement : MonoBehaviour
 
     #endregion Interact Action Map
 
-    #region Interactable Range
+    #region Interactable/Item Range
 
     public void SetCloseInteractable(Interactable interactable)
     {
@@ -300,7 +353,26 @@ public class PlayerMovement : MonoBehaviour
         //Debug.Log("cleared close interactable");
     }
 
-    #endregion Interactable Range
+    public void SetCloseItem(Item item)
+    {
+        closeItem = item;
+        itemPromptText.text = item.pickupPromptText;
+    }
+
+    public void ClearCloseItem()
+    {
+        closeItem = null;
+        if(heldItem == null)
+        {
+            itemPromptText.text = " ";
+        }
+        else
+        {
+            itemPromptText.text = heldItem.dropPromptText;
+        }
+    }
+
+    #endregion Interactable/Item Range
 
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)

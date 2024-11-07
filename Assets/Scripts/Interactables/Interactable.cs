@@ -16,6 +16,7 @@ public class Interactable : MonoBehaviour
     [Flags] public enum eInputsUsed
     {
         CursorDelta = 0,
+        Select = 1,
     }
 
     public eInputsUsed inputsUsed;
