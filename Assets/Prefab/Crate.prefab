@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0e8456db44e2348a2428fba9145bc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  destroyY: 990
+  destroyY: -5
 --- !u!1 &2431808152186457379
 GameObject:
   m_ObjectHideFlags: 0

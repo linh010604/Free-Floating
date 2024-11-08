@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Crate : MonoBehaviour
 {
-    public float destroyY = 990f;
+    public float destroyY = -5f;
 
     void Update()
     {
