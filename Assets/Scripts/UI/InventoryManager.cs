@@ -26,6 +26,14 @@ public class InventoryManager : MonoBehaviour
 
     private void Awake()
     {
+        if(INVENTORY_MANAGER == null)
+        {
+            INVENTORY_MANAGER = this;
+        }
+        else
+        {
+            Debug.LogWarning("There are two InventoryManagers in the scene. Ignoring the one on " + this.gameObject);
+        }
         woodTextPanel.text = woodTextPrefix + " " + woodCount;
         coalTextPanel.text = coalTextPrefix + " " + coalCount;
     }

@@ -44,9 +44,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemPromptText;
     public Transform itemHolder;
 
-    [Header("Legacy")]
-    [SerializeField] private float playerSpeed = 3f;
-
     //DYNAMIC FIELDS
 
     //Controls

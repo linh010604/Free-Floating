@@ -62,6 +62,13 @@ public class Interactable : MonoBehaviour
         //nothing here rn
     }
 
+    public virtual void RecieveSelectInformation(bool playerInput)
+    {
+        //nothing here rn
+    }
+
+    #endregion Input Receiving Functions
+
     public virtual void SimpleInteract()
     {
         if(simpleInteractCooldownRoutine == null)
@@ -78,5 +85,4 @@ public class Interactable : MonoBehaviour
         canInteract = true;
         simpleInteractCooldownRoutine = null;
     }
-    #endregion Input Receiving Functions
 }

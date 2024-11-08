@@ -4,13 +4,7 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
-    public enum eItemType
-    {
-        wood,
-        coal,
-    }
-
-    public eItemType itemType;
+    public InventoryManager.eItemType itemType;
 
     public string pickupPromptText;
     public string dropPromptText;
