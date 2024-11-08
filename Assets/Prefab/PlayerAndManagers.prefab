@@ -213,6 +213,7 @@ GameObject:
   - component: {fileID: 5530970852673976846}
   - component: {fileID: 5785571240583682124}
   - component: {fileID: 1914921929645476239}
+  - component: {fileID: 3946539866526058183}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -280,6 +281,21 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
+--- !u!114 &3946539866526058183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3313150091875583849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee50145b7f2025c408fdd4513d7830cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectToSpawn: {fileID: 1949594844874256685, guid: b575f52d5bfc90e4ca007d691a4258eb, type: 3}
+  spawnInterval: 8.21
+  spawnRangeX: 8
 --- !u!1 &3956318045790669003
 GameObject:
   m_ObjectHideFlags: 0
