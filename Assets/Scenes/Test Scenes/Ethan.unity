@@ -825,6 +825,10 @@ PrefabInstance:
       propertyPath: woodItemPrefab
       value: 
       objectReference: {fileID: 1016233747362205773, guid: fe13dd20a07214c1592e2ca0187ef105, type: 3}
+    - target: {fileID: 3946539866526058183, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: spawnInterval
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
