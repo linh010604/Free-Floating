@@ -23,8 +23,11 @@ public class Interactable : MonoBehaviour
 
     public string interactionPrompt;
     public string stopInteractionPrompt;
+
+    [Header("Interaction Requirements")]
     public bool needsEmptyHands;
     public bool needsFullHands;
+    public List<InventoryManager.eItemType> itemsAccepted = new List<InventoryManager.eItemType>();
 
     [Header("Simple Interactable")]
     public bool simpleInteractable;

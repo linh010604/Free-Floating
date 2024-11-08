@@ -288,6 +288,14 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if(heldItem != null)
+        {
+            if (closeInteractable.itemsAccepted.Contains(heldItem.itemType) == false)
+            {
+                return;
+            }
+        }
+
         //checks if it's a simple 1-button interactable or a more complicated one
         if (closeInteractable.simpleInteractable)
         {
@@ -465,15 +473,25 @@ public class PlayerMovement : MonoBehaviour
         if (interactable.needsEmptyHands && heldItem != null)
         {
             interactablePromptText.text = " ";
+            return;
         }
-        else if (interactable.needsFullHands && heldItem == null)
+
+        if (interactable.needsFullHands && heldItem == null)
         {
             interactablePromptText.text = " ";
+            return;
         }
-        else
+
+        if (heldItem != null)
         {
-            interactablePromptText.text = interactable.interactionPrompt;
+            if (interactable.itemsAccepted.Contains(heldItem.itemType) == false)
+            {
+                interactablePromptText.text = " ";
+                return;
+            }
         }
+
+        interactablePromptText.text = interactable.interactionPrompt;
     }
 
     #endregion Interactable/Item Range
