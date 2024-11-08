@@ -23,6 +23,8 @@ public class Interactable : MonoBehaviour
 
     public string interactionPrompt;
     public string stopInteractionPrompt;
+    public bool needsEmptyHands;
+    public bool needsFullHands;
 
     [Header("Simple Interactable")]
     public bool simpleInteractable;

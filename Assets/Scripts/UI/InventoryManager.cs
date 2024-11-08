@@ -12,6 +12,7 @@ public class InventoryManager : MonoBehaviour
         wood,
         coal
     }
+
     [Header("Text Panels")]
     [SerializeField] private TextMeshProUGUI woodTextPanel;
     [SerializeField] private TextMeshProUGUI coalTextPanel;
@@ -19,6 +20,10 @@ public class InventoryManager : MonoBehaviour
     [Header("Prefixes")]
     [SerializeField] private string woodTextPrefix;
     [SerializeField] private string coalTextPrefix;
+
+    [Header("Prefabs")]
+    public GameObject woodItemPrefab;
+    public GameObject coalItemPrefab;
 
     //item totals
     private int woodCount;
@@ -48,7 +53,7 @@ public class InventoryManager : MonoBehaviour
                 break;
             case eItemType.coal:
                 coalCount = coalCount + numberToChange;
-                coalTextPanel.text = new string(woodTextPrefix + " " + woodCount);
+                coalTextPanel.text = new string(coalTextPrefix + " " + coalCount);
                 break;
         }
     }
@@ -79,5 +84,31 @@ public class InventoryManager : MonoBehaviour
 
         Debug.LogWarning("Trying to check a type of item that isn't established in the CheckEnoughItems function");
         return false;
+    }
+
+    public Item CreateItem(eItemType itemType, Vector3 position)
+    {
+        GameObject item = null;
+        switch (itemType)
+        {
+            case eItemType.wood:
+                item = Instantiate<GameObject>(woodItemPrefab);
+                break;
+            case eItemType.coal:
+                item = Instantiate<GameObject>(coalItemPrefab);
+                break;
+        }
+
+        if(item != null)
+        {
+            item.transform.position = position;
+            Item itemScript = item.GetComponent<Item>();
+            return itemScript;
+        }
+        else
+        {
+            Debug.LogWarning("Trying to create an item with a type that hasn't been set up yet in the CreateItem function. Go set it up/tell Ethan to do it");
+            return null;
+        }
     }
 }

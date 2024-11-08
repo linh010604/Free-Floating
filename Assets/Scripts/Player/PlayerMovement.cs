@@ -277,12 +277,26 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        //checks if players hands are empty or full
+        if(closeInteractable.needsEmptyHands && heldItem != null)
+        {
+            return;
+        }
+
+        if(closeInteractable.needsFullHands && heldItem == null)
+        {
+            return;
+        }
+
+        //checks if it's a simple 1-button interactable or a more complicated one
         if (closeInteractable.simpleInteractable)
         {
             closeInteractable.SimpleInteract();
+            UpdateInteractablePromptText(closeInteractable);
         }
         else
         {
+            
             //zeroes out x-velocity to stop any weird scooting around
             playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
 
@@ -334,6 +348,10 @@ public class PlayerMovement : MonoBehaviour
                 closeItem.PickUpItem();
             }
         }
+        if(closeInteractable != null)
+        {
+            UpdateInteractablePromptText(closeInteractable);
+        }
     }
 
     #endregion Movement Action Map
@@ -355,7 +373,7 @@ public class PlayerMovement : MonoBehaviour
     public void SetCloseInteractable(Interactable interactable)
     {
         closeInteractable = interactable;
-        interactablePromptText.text = interactable.interactionPrompt;
+        UpdateInteractablePromptText(interactable);
         //Debug.Log("set closest interactable");
     }
 
@@ -394,6 +412,23 @@ public class PlayerMovement : MonoBehaviour
         heldItem.DestroyItem();
     }
 
+    public void ForceItemIntoHand(InventoryManager.eItemType itemType)
+    {
+        if(heldItem != null)
+        {
+            Debug.LogWarning("Trying to give the player an item, but they're already holding something");
+            return;
+        }
+
+        Item itemToHold = InventoryManager.INVENTORY_MANAGER.CreateItem(itemType, transform.position);
+
+        playerPickup.SeeItem(itemToHold);
+
+        itemToHold.PickUpItem();
+
+        UpdateItemPromptText();
+    }
+
     public void HidePromptText()
     {
         interactablePromptText.gameObject.SetActive(false);
@@ -404,6 +439,41 @@ public class PlayerMovement : MonoBehaviour
     {
         interactablePromptText.gameObject.SetActive(true);
         itemPromptText.gameObject.SetActive(true);
+    }
+
+    public void UpdateItemPromptText()
+    {
+        if(closeItem != null)
+        {
+            itemPromptText.text = closeItem.pickupPromptText;
+        }
+        else
+        {
+            if(heldItem != null)
+            {
+                itemPromptText.text = heldItem.dropPromptText;
+            }
+            else
+            {
+                itemPromptText.text = " ";
+            }
+        }
+    }
+
+    public void UpdateInteractablePromptText(Interactable interactable)
+    {
+        if (interactable.needsEmptyHands && heldItem != null)
+        {
+            interactablePromptText.text = " ";
+        }
+        else if (interactable.needsFullHands && heldItem == null)
+        {
+            interactablePromptText.text = " ";
+        }
+        else
+        {
+            interactablePromptText.text = interactable.interactionPrompt;
+        }
     }
 
     #endregion Interactable/Item Range
