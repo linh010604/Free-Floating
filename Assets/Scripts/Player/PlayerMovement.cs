@@ -234,6 +234,7 @@ public class PlayerMovement : MonoBehaviour
     //starts jump
     private void Jump()
     {
+        Debug.Log(isGrounded);
         if(isGrounded == false)
         {
             return;
@@ -499,11 +500,23 @@ public class PlayerMovement : MonoBehaviour
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ground") && collision.gameObject.transform.position.y < transform.position.y) isGrounded = true;
+        Debug.Log(collision.collider.gameObject.name);
+        // Added so the child tag of balloon is compared, not parent.
+        GameObject collisionOb = collision.collider.gameObject;
+        if (collisionOb.CompareTag("Ground")) isGrounded = true;
+        // Jay note: I had to get rid of the 2nd condition bc balloon transform always greater.
+        //if (collision.gameObject.CompareTag("Ground") && collision.gameObject.transform.position.y < transform.position.y) isGrounded = true;
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ground")) isGrounded = false;
+        Debug.LogWarning("NOT GROUNDED");
+        GameObject collisionOb = collision.collider.gameObject;
+        if (collisionOb.CompareTag("Ground")) isGrounded = false;
+    }
+
+    public static Rigidbody GetPlayerRigid()
+    {
+        return PLAYER_MOVEMENT.playerRigid;
     }
 }
