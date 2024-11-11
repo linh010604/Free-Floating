@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 public class Altitude : MonoBehaviour
@@ -10,11 +11,12 @@ public class Altitude : MonoBehaviour
 
     /// Current altitude of the balloon
     float currentAltitude;
+
     [Header("Adjust the max altitude able to be reached.")]
-    public float maxAltitude;
+    [SerializeField] float maxAltitude;
 
     [Header("Adjust the min altitude able to be reached.")]
-    public float minAltitude;
+    [SerializeField] float minAltitude;
 
     /// Balloon transform.
     Transform balloonTrans;
@@ -27,34 +29,79 @@ public class Altitude : MonoBehaviour
 
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         S = this;
         balloonTrans = transform.parent.transform.parent;
-        balloonRigid = balloonTrans.GetComponent<Rigidbody>();
-        playerRigid = PlayerMovement.GetPlayerRigid();
+        currentAltitude = balloonTrans.position.y;
         dialText = GetComponentInChildren<TMP_Text>();
-        Debug.Log(dialText.gameObject.name);
-        INCREASE_ALTITUDE(20f);
         
     }
 
     void Update()
     {
-        int displayInt = (int)balloonTrans.position.y;
+        currentAltitude = balloonTrans.position.y;
+        int displayInt = (int)currentAltitude;
         dialText.text = displayInt.ToString();
+
+        //Back and forth rotation for fun.
+        float angle = Mathf.Sin(Time.time * 0.3f) * 5f;
+        balloonTrans.localRotation = Quaternion.Euler(balloonTrans.localRotation.eulerAngles.x, balloonTrans.eulerAngles.y, angle );
     }
 
-    public static void INCREASE_ALTITUDE(float increase)
+    /// <summary>
+    /// Ensure max altitude is not exceeded.
+    /// </summary>
+    /// <returns>
+    /// True if not exceeded, false if it is.
+    /// </returns>
+    public static bool MAX_ALTITUDE_CHECK()
     {
-        S.balloonRigid.AddForce(Vector3.up * increase, ForceMode.Acceleration);
-        //S.playerRigid.AddForce(Vector3.up * increase, ForceMode.Acceleration);
+        if(S.maxAltitude > S.currentAltitude)
+        {
+            return true;
+        } else
+        {
+            return false;
+        }
     }
 
-    public static void DECREASE_ALTITUDE(float decrease)
+    /// <summary>
+    /// Ensure min altitude is not exceeded.
+    /// </summary>
+    /// <returns>
+    /// True if not exceeded, false if it is.
+    /// </returns>
+    public static bool MIN_ALTITUDE_CHECK()
     {
-        Vector3 currVelocity  = S.balloonRigid.velocity;
-        currVelocity.y -= decrease;
-        S.balloonRigid.velocity = currVelocity;
+        if(S.minAltitude < S.currentAltitude)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Ensure min and max altitude is not exceeded.
+    /// </summary>
+    /// <returns>
+    /// True if not exceeded, false if it is.
+    /// </returns>
+    public static bool IN_ALTITUDE_BOUNDS()
+    {
+       
+        if(S.minAltitude < S.currentAltitude && S.maxAltitude > S.currentAltitude)
+        {
+            return true;
+        }
+        else
+        {
+            Debug.Log("GIEWIEWG" + S.minAltitude + S.maxAltitude);
+            return false;
+        }
+
     }
 }
