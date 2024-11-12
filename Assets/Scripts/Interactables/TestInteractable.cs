@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class TestInteractable : Interactable
 {
@@ -8,6 +9,12 @@ public class TestInteractable : Interactable
     [SerializeField] private Color activeColor;
     [SerializeField] private Color inactiveColor;
     [SerializeField] private GameObject doodad;
+
+    /// <summary>
+    /// Event associated with this interactable
+    /// </summary>
+    [Header("Add functions that occur when this interactable is used")]
+    [SerializeField] private UnityEvent interactionEvent; //added by Jay
 
     private Vector3 doodadDefaultPos;
 
@@ -25,6 +32,7 @@ public class TestInteractable : Interactable
     {
         myRenderer.material.color = activeColor;
         doodad.SetActive(true);
+        interactionEvent.Invoke(); // added by jay
     }
 
     public override void PlayerEndInteraction()
