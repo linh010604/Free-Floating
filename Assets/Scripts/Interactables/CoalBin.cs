@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class CoalBin : Interactable
 {
+    private void Update()
+    {
+        if(InventoryManager.INVENTORY_MANAGER.coalCount == 0)
+        {
+            canInteract = false;
+        }
+    }
+
     public override void SimpleInteract()
     {
         base.SimpleInteract();

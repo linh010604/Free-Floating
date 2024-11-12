@@ -2,10 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using NaughtyAttributes;
+using UnityEngine.Events;
 
 public class Boiler : Interactable
 {
     //[SerializeField] private GameObject coalPrefab;
+
+    public UnityEvent addFuel;
 
     public override void SimpleInteract()
     {
@@ -17,6 +20,6 @@ public class Boiler : Interactable
     [Button]
     private void AddFuel()
     {
-
+        addFuel.Invoke();
     }
 }

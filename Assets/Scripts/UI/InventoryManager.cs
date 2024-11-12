@@ -26,8 +26,8 @@ public class InventoryManager : MonoBehaviour
     public GameObject coalItemPrefab;
 
     //item totals
-    private int woodCount;
-    private int coalCount;
+    [HideInInspector] public int woodCount;
+    [HideInInspector] public int coalCount;
 
     private void Awake()
     {
