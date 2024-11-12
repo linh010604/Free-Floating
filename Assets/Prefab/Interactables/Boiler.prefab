@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 1555399077507529396}
   - component: {fileID: 614143686864723819}
   - component: {fileID: 5956130781240403544}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Boiler
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -127,3 +127,6 @@ MonoBehaviour:
   simpleInteractable: 1
   interactCooldownTime: 0.5
   canInteract: 1
+  addFuel:
+    m_PersistentCalls:
+      m_Calls: []

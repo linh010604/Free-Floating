@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpStrength = 3f;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float wallAvoidanceSize = 0.1f;
+    [SerializeField] private float wallAvoidanceHeight = 2f;
     [SerializeField] private LayerMask playerCollisionLayers;
 
     [Header("Interaction")]
@@ -211,6 +212,7 @@ public class PlayerMovement : MonoBehaviour
         if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.Select))
         {
             bool select = interactMap.FindAction("Select").triggered;
+            activeInteractable.RecieveSelectInformation(select);
         }
 
         //todo: put in the interact control reading
@@ -253,7 +255,7 @@ public class PlayerMovement : MonoBehaviour
         //quick little capsulecast in the direction of the playermovement so the player doesn't stick to walls
         //works by casting a small sphere where the player would be moving, and then if that moves into a wall, it stops the player moving in that direction
         //otherwise the player would be able to stick to walls by constantly running into them
-        if (Physics.CapsuleCast(transform.position, transform.position, playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
+        if (Physics.CapsuleCast(transform.position - Vector3.up * (0.5f * wallAvoidanceHeight), transform.position + Vector3.up * (0.5f * wallAvoidanceHeight), playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
         {
             return;
         }
