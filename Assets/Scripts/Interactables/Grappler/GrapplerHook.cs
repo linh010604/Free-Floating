@@ -4,18 +4,34 @@ using UnityEngine;
 
 public class GrapplerHook : MonoBehaviour
 {
-    [SerializeField] private float maxDistance;
-    [SerializeField] private float hookSpeed;
     private float distance;
-    // Start is called before the first frame update
-    void Start()
+    [HideInInspector] public bool hasCrate;
+    private Crate heldCrate;
+
+    private void Start()
     {
-        
+        hasCrate = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.gameObject.CompareTag("Crate"))
+        {
+            other.transform.parent = this.gameObject.transform;
+            hasCrate = true;
+            heldCrate = other.gameObject.GetComponent<Crate>();
+            if(heldCrate == null)
+            {
+                Debug.LogWarning("Caught a crate with no Crate script. Fix that pls");
+            }
+        }
+    }
+
+    public void CatchHook()
+    {
+        if(heldCrate != null)
+        {
+            Destroy(heldCrate.gameObject);
+        }
     }
 }
