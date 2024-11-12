@@ -19,7 +19,7 @@ public class FallingCrates : MonoBehaviour
         float randomX = Random.Range(-spawnRangeX, spawnRangeX);
 
 
-        Vector3 spawnPosition = new Vector3(randomX, 1020, -5);
+        Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, 10, -5);
 
 
         Instantiate(objectToSpawn, spawnPosition, Quaternion.identity);

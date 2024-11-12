@@ -24,6 +24,11 @@ public class Interactable : MonoBehaviour
     public string interactionPrompt;
     public string stopInteractionPrompt;
 
+    [Header("Interaction Requirements")]
+    public bool needsEmptyHands;
+    public bool needsFullHands;
+    public List<InventoryManager.eItemType> itemsAccepted = new List<InventoryManager.eItemType>();
+
     [Header("Simple Interactable")]
     public bool simpleInteractable;
     [SerializeField] float interactCooldownTime;
@@ -62,6 +67,13 @@ public class Interactable : MonoBehaviour
         //nothing here rn
     }
 
+    public virtual void RecieveSelectInformation(bool playerInput)
+    {
+        //nothing here rn
+    }
+
+    #endregion Input Receiving Functions
+
     public virtual void SimpleInteract()
     {
         if(simpleInteractCooldownRoutine == null)
@@ -78,5 +90,4 @@ public class Interactable : MonoBehaviour
         canInteract = true;
         simpleInteractCooldownRoutine = null;
     }
-    #endregion Input Receiving Functions
 }

@@ -44,9 +44,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemPromptText;
     public Transform itemHolder;
 
-    [Header("Legacy")]
-    [SerializeField] private float playerSpeed = 3f;
-
     //DYNAMIC FIELDS
 
     //Controls
@@ -237,6 +234,7 @@ public class PlayerMovement : MonoBehaviour
     //starts jump
     private void Jump()
     {
+        Debug.Log(isGrounded);
         if(isGrounded == false)
         {
             return;
@@ -280,12 +278,34 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        //checks if players hands are empty or full
+        if(closeInteractable.needsEmptyHands && heldItem != null)
+        {
+            return;
+        }
+
+        if(closeInteractable.needsFullHands && heldItem == null)
+        {
+            return;
+        }
+
+        if(heldItem != null)
+        {
+            if (closeInteractable.itemsAccepted.Contains(heldItem.itemType) == false)
+            {
+                return;
+            }
+        }
+
+        //checks if it's a simple 1-button interactable or a more complicated one
         if (closeInteractable.simpleInteractable)
         {
             closeInteractable.SimpleInteract();
+            UpdateInteractablePromptText(closeInteractable);
         }
         else
         {
+            
             //zeroes out x-velocity to stop any weird scooting around
             playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
 
@@ -337,6 +357,10 @@ public class PlayerMovement : MonoBehaviour
                 closeItem.PickUpItem();
             }
         }
+        if(closeInteractable != null)
+        {
+            UpdateInteractablePromptText(closeInteractable);
+        }
     }
 
     #endregion Movement Action Map
@@ -358,7 +382,7 @@ public class PlayerMovement : MonoBehaviour
     public void SetCloseInteractable(Interactable interactable)
     {
         closeInteractable = interactable;
-        interactablePromptText.text = interactable.interactionPrompt;
+        UpdateInteractablePromptText(interactable);
         //Debug.Log("set closest interactable");
     }
 
@@ -397,6 +421,23 @@ public class PlayerMovement : MonoBehaviour
         heldItem.DestroyItem();
     }
 
+    public void ForceItemIntoHand(InventoryManager.eItemType itemType)
+    {
+        if(heldItem != null)
+        {
+            Debug.LogWarning("Trying to give the player an item, but they're already holding something");
+            return;
+        }
+
+        Item itemToHold = InventoryManager.INVENTORY_MANAGER.CreateItem(itemType, transform.position);
+
+        playerPickup.SeeItem(itemToHold);
+
+        itemToHold.PickUpItem();
+
+        UpdateItemPromptText();
+    }
+
     public void HidePromptText()
     {
         interactablePromptText.gameObject.SetActive(false);
@@ -409,16 +450,73 @@ public class PlayerMovement : MonoBehaviour
         itemPromptText.gameObject.SetActive(true);
     }
 
+    public void UpdateItemPromptText()
+    {
+        if(closeItem != null)
+        {
+            itemPromptText.text = closeItem.pickupPromptText;
+        }
+        else
+        {
+            if(heldItem != null)
+            {
+                itemPromptText.text = heldItem.dropPromptText;
+            }
+            else
+            {
+                itemPromptText.text = " ";
+            }
+        }
+    }
+
+    public void UpdateInteractablePromptText(Interactable interactable)
+    {
+        if (interactable.needsEmptyHands && heldItem != null)
+        {
+            interactablePromptText.text = " ";
+            return;
+        }
+
+        if (interactable.needsFullHands && heldItem == null)
+        {
+            interactablePromptText.text = " ";
+            return;
+        }
+
+        if (heldItem != null)
+        {
+            if (interactable.itemsAccepted.Contains(heldItem.itemType) == false)
+            {
+                interactablePromptText.text = " ";
+                return;
+            }
+        }
+
+        interactablePromptText.text = interactable.interactionPrompt;
+    }
+
     #endregion Interactable/Item Range
 
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ground") && collision.gameObject.transform.position.y < transform.position.y) isGrounded = true;
+        Debug.Log(collision.collider.gameObject.name);
+        // Added so the child tag of balloon is compared, not parent.
+        GameObject collisionOb = collision.collider.gameObject;
+        if (collisionOb.CompareTag("Ground")) isGrounded = true;
+        // Jay note: I had to get rid of the 2nd condition bc balloon transform always greater.
+        //if (collision.gameObject.CompareTag("Ground") && collision.gameObject.transform.position.y < transform.position.y) isGrounded = true;
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ground")) isGrounded = false;
+        Debug.LogWarning("NOT GROUNDED");
+        GameObject collisionOb = collision.collider.gameObject;
+        if (collisionOb.CompareTag("Ground")) isGrounded = false;
+    }
+
+    public static Rigidbody GetPlayerRigid()
+    {
+        return PLAYER_MOVEMENT.playerRigid;
     }
 }

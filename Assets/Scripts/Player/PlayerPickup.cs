@@ -15,17 +15,19 @@ public class PlayerPickup : MonoBehaviour
     private void UpdateItemPrompt()
     {
         Item closestItem = GetClosestItem();
+        //Debug.Log(PlayerMovement.PLAYER_MOVEMENT.heldItem);
+        //Debug.Log(closestItem);
         if (closestItem != currentClosestItem)
         {
             if (closestItem == null)
             {
                 PlayerMovement.PLAYER_MOVEMENT.ClearCloseItem();
-                Debug.Log("clearing closest item");
+                //Debug.Log("clearing closest item");
             }
             else
             {
                 PlayerMovement.PLAYER_MOVEMENT.SetCloseItem(closestItem);
-                Debug.Log("setting closest item " + closestItem);
+                //Debug.Log("setting closest item " + closestItem);
             }
 
             currentClosestItem = closestItem;
@@ -82,7 +84,7 @@ public class PlayerPickup : MonoBehaviour
 
     public void ForgetItem(Item item)
     {
-        Debug.Log("forgetting item");
+        //Debug.Log("forgetting item");
         if (itemsInRange.Contains(item))
         {
             itemsInRange.Remove(item);
@@ -91,6 +93,14 @@ public class PlayerPickup : MonoBehaviour
         if(itemsInRange.Count == 0)
         {
             PlayerMovement.PLAYER_MOVEMENT.ClearCloseItem();
+        }
+    }
+
+    public void SeeItem(Item item)
+    {
+        if(itemsInRange.Contains(item) == false)
+        {
+            itemsInRange.Add(item);
         }
     }
 }
