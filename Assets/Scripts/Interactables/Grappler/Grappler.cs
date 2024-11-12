@@ -8,7 +8,7 @@ public class Grappler : Interactable
     private GrapplerHook grapplerHookScript;
     [SerializeField] private GameObject cursor;
     //[SerializeField] private float hookCooldown;
-    [SerializeField] private Transform hookOrigin;
+    public Transform hookOrigin;
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
     [SerializeField] private float hookResetDistance;
@@ -66,37 +66,25 @@ public class Grappler : Interactable
         Vector3 dir = cursor.transform.position - hookOrigin.position;
         dir.z = 0;
         dir.Normalize();
+        dir = dir * hookSpeed;
+        grapplerHookScript.FireHook(dir);
 
-        grapplerHook.transform.parent = null;
+        //grapplerHook.transform.parent = null;
         grapplerHook.transform.forward = dir;
 
         bool shooting = true;
         while (shooting)
         {
             yield return null;
-            grapplerHook.transform.position = grapplerHook.transform.position + dir * hookSpeed * Time.deltaTime;
             if(Vector3.Distance(grapplerHook.transform.position, hookOrigin.transform.position) > hookRange)
             {
                 shooting = false;
             }
         }
-
-        bool returning = true;
-        while (returning)
-        {
-            yield return null;
-            dir = hookOrigin.transform.position - grapplerHook.transform.position;
-            dir.Normalize();
-            grapplerHook.transform.position = grapplerHook.transform.position + dir * hookSpeed * Time.deltaTime;
-            if(Vector3.Distance(grapplerHook.transform.position, hookOrigin.transform.position) < hookResetDistance)
-            {
-                returning = false;
-            }
-        }
-        ResetHook();
+        grapplerHookScript.StartRetractHook();
     }
 
-    private void ResetHook()
+    public void ResetHook()
     {
         grapplerHookScript.CatchHook();
         grapplerHook.transform.parent = this.gameObject.transform;

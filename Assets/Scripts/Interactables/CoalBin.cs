@@ -10,6 +10,10 @@ public class CoalBin : Interactable
         {
             canInteract = false;
         }
+        if(InventoryManager.INVENTORY_MANAGER.coalCount > 0)
+        {
+            canInteract = true;
+        }
     }
 
     public override void SimpleInteract()

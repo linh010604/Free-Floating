@@ -4,7 +4,7 @@ using UnityEngine;
 using NaughtyAttributes;
 using UnityEngine.Events;
 
-public class Boiler : Interactable
+public class Furnace : Interactable
 {
     //[SerializeField] private GameObject coalPrefab;
 

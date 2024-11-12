@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 614143686864723819}
   - component: {fileID: 5956130781240403544}
   m_Layer: 9
-  m_Name: Boiler
+  m_Name: Furnace
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
