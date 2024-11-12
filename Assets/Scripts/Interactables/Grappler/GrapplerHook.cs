@@ -11,6 +11,11 @@ public class GrapplerHook : MonoBehaviour
     [Required] [SerializeField] private Rigidbody myRigid;
     [Required] [SerializeField] private Grappler myGrappler;
     [SerializeField] private float hookRetractTime;
+    [SerializeField] private Transform hookOrigin;
+    [SerializeField] private float hookRange;
+    [SerializeField] private float hookSpeed;
+    private IEnumerator shootHookRoutine;
+    private IEnumerator retractHookRoutine;
 
     private void Awake()
     {
@@ -45,17 +50,45 @@ public class GrapplerHook : MonoBehaviour
         }
     }
 
-    public void FireHook(Vector3 force)
+    public void FireHook(Vector3 cursorPos)
     {
+        Vector3 dir = cursorPos - hookOrigin.position;
+        dir.z = 0;
+        dir.Normalize();
+        dir = dir * hookSpeed;
+
         myRigid.isKinematic = false;
-        myRigid.AddForce(force, ForceMode.Impulse);
+        myRigid.AddForce(dir, ForceMode.Impulse);
         transform.parent = null;
+        if(shootHookRoutine == null)
+        {
+            shootHookRoutine = HookShoot();
+            StartCoroutine(HookShoot());
+        }
     }
 
     public void StartRetractHook()
     {
         myRigid.isKinematic = true;
-        StartCoroutine(HookRetract());
+        if(retractHookRoutine == null)
+        {
+            retractHookRoutine = HookRetract();
+            StartCoroutine(retractHookRoutine);
+        }
+    }
+
+    public IEnumerator HookShoot()
+    {
+        bool shooting = true;
+        while (shooting)
+        {
+            yield return null;
+            if (Vector3.Distance(transform.position, hookOrigin.transform.position) > hookRange)
+            {
+                shooting = false;
+            }
+        }
+        StartRetractHook();
     }
 
     private IEnumerator HookRetract()
@@ -80,5 +113,15 @@ public class GrapplerHook : MonoBehaviour
     private void FinishRetractHook()
     {
         myGrappler.ResetHook();
+        retractHookRoutine = null;
+        shootHookRoutine = null;
+    }
+
+    public void DestroyCrate()
+    {
+        if(heldCrate != null)
+        {
+            Destroy(heldCrate.gameObject);
+        }
     }
 }

@@ -7,11 +7,15 @@ public class Grappler : Interactable
     [SerializeField] private GameObject grapplerHook;
     private GrapplerHook grapplerHookScript;
     [SerializeField] private GameObject cursor;
+    [SerializeField] private GameObject cursorTarget;
     //[SerializeField] private float hookCooldown;
     public Transform hookOrigin;
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
     [SerializeField] private float hookResetDistance;
+    [SerializeField] private bool hookFired;
+    [SerializeField] private float cursorRange;
+    [SerializeField] private Transform cursorOrigin;
 
     private IEnumerator shootHookRoutine;
 
@@ -26,6 +30,7 @@ public class Grappler : Interactable
     {
         base.PlayerStartInteraction();
         cursor.SetActive(true);
+        cursor.transform.position = hookOrigin.transform.position;
     }
 
     public override void PlayerEndInteraction()
@@ -40,6 +45,14 @@ public class Grappler : Interactable
 
 
         cursor.transform.position = cursor.transform.position + delta;
+        /*
+        if(Vector3.Distance(targetPos, cursorOrigin.transform.position) >= cursorRange)
+        {
+            targetPos = (cursorOrigin.transform.position - targetPos).normalized * cursorRange;
+        }
+        */
+        
+
     }
 
     public override void RecieveSelectInformation(bool playerInput)
@@ -53,14 +66,14 @@ public class Grappler : Interactable
 
     private void ShootHook()
     {
-        if(shootHookRoutine == null)
+        if(hookFired == false)
         {
-            Debug.Log("shootingHook");
-            shootHookRoutine = ShootHookRoutine();
-            StartCoroutine(shootHookRoutine);
+            hookFired = true;
+            grapplerHookScript.FireHook(cursor.transform.position);
         }
     }
 
+    /*
     private IEnumerator ShootHookRoutine()
     {
         Vector3 dir = cursor.transform.position - hookOrigin.position;
@@ -72,17 +85,9 @@ public class Grappler : Interactable
         //grapplerHook.transform.parent = null;
         grapplerHook.transform.forward = dir;
 
-        bool shooting = true;
-        while (shooting)
-        {
-            yield return null;
-            if(Vector3.Distance(grapplerHook.transform.position, hookOrigin.transform.position) > hookRange)
-            {
-                shooting = false;
-            }
-        }
         grapplerHookScript.StartRetractHook();
     }
+    */
 
     public void ResetHook()
     {
@@ -90,6 +95,11 @@ public class Grappler : Interactable
         grapplerHook.transform.parent = this.gameObject.transform;
         grapplerHook.transform.position = hookOrigin.transform.position;
         grapplerHook.transform.rotation = hookOrigin.transform.rotation;
-        shootHookRoutine = null;
+        hookFired = false;
+        if (grapplerHookScript.hasCrate)
+        {
+            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+            PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+        }
     }
 }

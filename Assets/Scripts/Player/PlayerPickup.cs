@@ -1,25 +1,76 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class PlayerPickup : MonoBehaviour
 {
     private List<Item> itemsInRange = new List<Item>();
     private Item currentClosestItem = null;
 
+    [SerializeField] private float itemPickupRange;
+    [SerializeField] private LayerMask itemLayers;
+    [SerializeField] private TextMeshProUGUI itemPromptText;
+
     private void Update()
     {
-        UpdateItemPrompt();
+        EasyUpdateItem();
     }
 
-    private void UpdateItemPrompt()
+    private void EasyUpdateItem()
     {
-        Item closestItem = GetClosestItem();
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, itemPickupRange, itemLayers);
+        List<Item> easyItemsInRange = new List<Item>();
+        foreach(Collider collider in hitColliders)
+        {
+            if(collider.gameObject.CompareTag("Item"))
+            {
+                Item item = collider.gameObject.GetComponent<Item>();
+                easyItemsInRange.Add(item);
+            }
+        }
+
+        Item closestItem = EasyGetClosestItem(easyItemsInRange);
+        PlayerMovement.PLAYER_MOVEMENT.closeItem = closestItem;
+
+        //Debug.Log(closestItem);
+
+        if (closestItem != null)
+        {
+            SetPickupText(closestItem);
+        }
+        else
+        {
+            if(PlayerMovement.PLAYER_MOVEMENT.heldItem != null)
+            {
+                SetDropText(PlayerMovement.PLAYER_MOVEMENT.heldItem);
+            }
+            else
+            {
+                itemPromptText.text = " ";
+            }
+        }
+
+    }
+
+    private void SetPickupText(Item item)
+    {
+        itemPromptText.text = item.pickupPromptText;
+    }
+
+    private void SetDropText(Item item)
+    {
+        itemPromptText.text = item.dropPromptText;
+    }
+
+        /*
+    private void UpdateItemPrompt(Item item)
+    {
         //Debug.Log(PlayerMovement.PLAYER_MOVEMENT.heldItem);
         //Debug.Log(closestItem);
-        if (closestItem != currentClosestItem)
+        if (item != currentClosestItem)
         {
-            if (closestItem == null)
+            if (item == null)
             {
                 PlayerMovement.PLAYER_MOVEMENT.ClearCloseItem();
                 //Debug.Log("clearing closest item");
@@ -32,6 +83,31 @@ public class PlayerPickup : MonoBehaviour
 
             currentClosestItem = closestItem;
         }
+    }
+        */
+
+    private Item EasyGetClosestItem(List<Item> easyItemsInRange)
+    {
+        Item closestItem = null;
+        foreach (Item item in easyItemsInRange)
+        {
+            if (item != PlayerMovement.PLAYER_MOVEMENT.heldItem)
+            {
+                if (closestItem == null)
+                {
+                    closestItem = item;
+                }
+                else
+                {
+                    if (Vector3.Distance(transform.position, item.transform.position) < Vector3.Distance(transform.position, closestItem.transform.position))
+                    {
+                        closestItem = item;
+                    }
+                }
+            }
+        }
+
+        return closestItem;
     }
 
     private Item GetClosestItem()
@@ -67,6 +143,14 @@ public class PlayerPickup : MonoBehaviour
             {
                 itemsInRange.Add(item);
             }
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            
         }
     }
 

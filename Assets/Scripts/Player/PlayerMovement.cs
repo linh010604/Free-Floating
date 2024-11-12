@@ -60,11 +60,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded;
 
     //Interactable Range
-    private Interactable closeInteractable;
-    private Interactable activeInteractable;
+    public Interactable closeInteractable;
+    public Interactable activeInteractable;
 
     //Item Range
-    private Item closeItem;
+    public Item closeItem;
     public Item heldItem;
 
     #endregion Variables
@@ -281,22 +281,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //checks if players hands are empty or full
-        if(closeInteractable.needsEmptyHands && heldItem != null)
+        if(closeInteractable.CanInteractCheck() == false)
         {
             return;
-        }
-
-        if(closeInteractable.needsFullHands && heldItem == null)
-        {
-            return;
-        }
-
-        if(heldItem != null)
-        {
-            if (closeInteractable.itemsAccepted.Contains(heldItem.itemType) == false)
-            {
-                return;
-            }
         }
 
         //checks if it's a simple 1-button interactable or a more complicated one
@@ -438,6 +425,22 @@ public class PlayerMovement : MonoBehaviour
         itemToHold.PickUpItem();
 
         UpdateItemPromptText();
+    }
+
+    public void ForceStopInteract()
+    {
+        SwitchPlayerState(ePlayerState.moving);
+        activeInteractable.PlayerEndInteraction();
+        if(activeInteractable != null)
+        {
+            //playerInteracter.SeeInteractable(activeInteractable);
+            activeInteractable = null;
+        }
+        else
+        {
+            Debug.Log("already null");
+        }
+        
     }
 
     public void HidePromptText()
