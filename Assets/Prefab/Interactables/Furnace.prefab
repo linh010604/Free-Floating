@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Fuel Boiler
+  interactionPrompt: Press "E" to Fuel Engines
   stopInteractionPrompt: 
   needsEmptyHands: 0
   needsFullHands: 1
