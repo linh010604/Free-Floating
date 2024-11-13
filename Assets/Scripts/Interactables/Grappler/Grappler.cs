@@ -16,6 +16,7 @@ public class Grappler : Interactable
     [SerializeField] private bool hookFired;
     [SerializeField] private float cursorRange;
     [SerializeField] private Transform cursorOrigin;
+    [Header("Camera")]
     [SerializeField] private float baseFOV;
     [SerializeField] private float increasedFOV;
     [SerializeField] private float lerpSpeedFOV;
@@ -26,6 +27,7 @@ public class Grappler : Interactable
     protected override void Awake()
     {
         base.Awake();
+        cursor.SetActive(false);
         grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
         grapplerHook.transform.position = hookOrigin.transform.position;
     }
