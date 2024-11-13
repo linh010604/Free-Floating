@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpStrength = 3f;
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float wallAvoidanceSize = 0.1f;
+    [SerializeField] private float wallAvoidanceHeight = 2f;
     [SerializeField] private LayerMask playerCollisionLayers;
 
     [Header("Interaction")]
@@ -59,11 +60,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded;
 
     //Interactable Range
-    private Interactable closeInteractable;
-    private Interactable activeInteractable;
+    public Interactable closeInteractable;
+    public Interactable activeInteractable;
 
     //Item Range
-    private Item closeItem;
+    public Item closeItem;
     public Item heldItem;
 
     #endregion Variables
@@ -211,6 +212,7 @@ public class PlayerMovement : MonoBehaviour
         if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.Select))
         {
             bool select = interactMap.FindAction("Select").triggered;
+            activeInteractable.RecieveSelectInformation(select);
         }
 
         //todo: put in the interact control reading
@@ -253,7 +255,7 @@ public class PlayerMovement : MonoBehaviour
         //quick little capsulecast in the direction of the playermovement so the player doesn't stick to walls
         //works by casting a small sphere where the player would be moving, and then if that moves into a wall, it stops the player moving in that direction
         //otherwise the player would be able to stick to walls by constantly running into them
-        if (Physics.CapsuleCast(transform.position, transform.position, playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
+        if (Physics.CapsuleCast(transform.position - Vector3.up * (0.5f * wallAvoidanceHeight), transform.position + Vector3.up * (0.5f * wallAvoidanceHeight), playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
         {
             return;
         }
@@ -279,22 +281,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //checks if players hands are empty or full
-        if(closeInteractable.needsEmptyHands && heldItem != null)
+        if(closeInteractable.CanInteractCheck() == false)
         {
             return;
-        }
-
-        if(closeInteractable.needsFullHands && heldItem == null)
-        {
-            return;
-        }
-
-        if(heldItem != null)
-        {
-            if (closeInteractable.itemsAccepted.Contains(heldItem.itemType) == false)
-            {
-                return;
-            }
         }
 
         //checks if it's a simple 1-button interactable or a more complicated one
@@ -438,6 +427,22 @@ public class PlayerMovement : MonoBehaviour
         UpdateItemPromptText();
     }
 
+    public void ForceStopInteract()
+    {
+        SwitchPlayerState(ePlayerState.moving);
+        activeInteractable.PlayerEndInteraction();
+        if(activeInteractable != null)
+        {
+            //playerInteracter.SeeInteractable(activeInteractable);
+            activeInteractable = null;
+        }
+        else
+        {
+            Debug.Log("already null");
+        }
+        
+    }
+
     public void HidePromptText()
     {
         interactablePromptText.gameObject.SetActive(false);
@@ -500,7 +505,7 @@ public class PlayerMovement : MonoBehaviour
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log(collision.collider.gameObject.name);
+        //Debug.Log(collision.collider.gameObject.name);
         // Added so the child tag of balloon is compared, not parent.
         GameObject collisionOb = collision.collider.gameObject;
         if (collisionOb.CompareTag("Ground")) isGrounded = true;

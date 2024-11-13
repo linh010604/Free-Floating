@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 25edb4acb1c76459ab742bcb9ee84acb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121,10 +121,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inputsUsed: 0
   interactionPrompt: Press "E" To Use Test Thing 1
+  stopInteractionPrompt: 
+  needsEmptyHands: 0
+  needsFullHands: 0
+  itemsAccepted: 
+  simpleInteractable: 0
+  interactCooldownTime: 0
+  canInteract: 1
   myRenderer: {fileID: 2905442847732688908}
   activeColor: {r: 1, g: 0, b: 0, a: 0}
   inactiveColor: {r: 1, g: 1, b: 1, a: 0}
   doodad: {fileID: 4784251061291756618}
+  interactionEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4784251061291756618
 GameObject:
   m_ObjectHideFlags: 0

@@ -58,6 +58,28 @@ public class Interactable : MonoBehaviour
         PlayerMovement.PLAYER_MOVEMENT.ShowPromptText();
     }
 
+    public bool CanInteractCheck()
+    {
+        if(PlayerMovement.PLAYER_MOVEMENT.heldItem != null)
+        {
+            if (needsEmptyHands)
+            {
+                return false;
+            }
+            if(itemsAccepted.Contains(PlayerMovement.PLAYER_MOVEMENT.heldItem.itemType) == false)
+            {
+                return false;
+            }
+        }
+
+        if(PlayerMovement.PLAYER_MOVEMENT.heldItem == null && needsFullHands)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
     #region Input Recieving Functions
     //these all get specific types of input from PlayerMovement
     //it's a little hacky - let me know if you think i should change it

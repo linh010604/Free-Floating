@@ -1,14 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Interacter : MonoBehaviour
 {
     private List<Interactable> interactablesInRange = new List<Interactable>();
     private Interactable currentClosestInteractable = null;
+    [SerializeField] private float interactRange;
+    [SerializeField] private LayerMask interactLayers;
+    [SerializeField] private TextMeshProUGUI interactPromptText;
 
     private void Update()
     {
+        /*
         Interactable closestInteractable = GetClosestInteractable();
         if(closestInteractable != currentClosestInteractable)
         {
@@ -23,8 +28,68 @@ public class Interacter : MonoBehaviour
 
             currentClosestInteractable = closestInteractable;
         }
+        */
+        EasyUpdateInteractable();
     }
 
+    private void EasyUpdateInteractable()
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, interactRange, interactLayers);
+        List<Interactable> easyInteractablesInRange = new List<Interactable>();
+        foreach (Collider collider in hitColliders)
+        {
+            if (collider.gameObject.CompareTag("Interactable"))
+            {
+                Interactable interactable = collider.gameObject.GetComponent<Interactable>();
+                easyInteractablesInRange.Add(interactable);
+            }
+        }
+
+        Interactable closestInteractable = EasyGetClosestItem(easyInteractablesInRange);
+        PlayerMovement.PLAYER_MOVEMENT.closeInteractable = closestInteractable;
+
+        if(closestInteractable != null)
+        {
+            if (closestInteractable.CanInteractCheck())
+            {
+                interactPromptText.text = closestInteractable.interactionPrompt;
+            }
+            else
+            {
+                interactPromptText.text = " ";
+            }
+        }
+        else
+        {
+            interactPromptText.text = " ";
+        }
+    }
+
+    private Interactable EasyGetClosestItem(List<Interactable> easyInteractablesInRange)
+    {
+        Interactable closestInteractable = null;
+        foreach (Interactable interactable in easyInteractablesInRange)
+        {
+            if (interactable != PlayerMovement.PLAYER_MOVEMENT.heldItem)
+            {
+                if (closestInteractable == null)
+                {
+                    closestInteractable = interactable;
+                }
+                else
+                {
+                    if (Vector3.Distance(transform.position, interactable.transform.position) < Vector3.Distance(transform.position, closestInteractable.transform.position))
+                    {
+                        closestInteractable = interactable;
+                    }
+                }
+            }
+        }
+
+        return closestInteractable;
+    }
+
+    /*
     //gets the interactable closest to the player. If none are in range, returns null
     private Interactable GetClosestInteractable()
     {
@@ -71,4 +136,13 @@ public class Interacter : MonoBehaviour
             }
         }
     }
+
+    public void SeeInteractable(Interactable interactable)
+    {
+        if (interactablesInRange.Contains(interactable) == false)
+        {
+            interactablesInRange.Add(interactable);
+        }
+    }
+    */
 }

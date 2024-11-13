@@ -5,22 +5,47 @@ using UnityEngine;
 public class Grappler : Interactable
 {
     [SerializeField] private GameObject grapplerHook;
+    private GrapplerHook grapplerHookScript;
     [SerializeField] private GameObject cursor;
-    [SerializeField] private float hookCooldown;
-    [SerializeField] private Transform hookOrigin;
+    [SerializeField] private GameObject cursorTarget;
+    //[SerializeField] private float hookCooldown;
+    public Transform hookOrigin;
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
+    [SerializeField] private float hookResetDistance;
+    [SerializeField] private bool hookFired;
+    [SerializeField] private float cursorRange;
+    [SerializeField] private Transform cursorOrigin;
+    [SerializeField] private float baseFOV;
+    [SerializeField] private float increasedFOV;
+    [SerializeField] private float lerpSpeedFOV;
+    private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
+        grapplerHook.transform.position = hookOrigin.transform.position;
+    }
+    private void Update()
+    {
+        LerpCameraFOV();
+    }
     public override void PlayerStartInteraction()
     {
         base.PlayerStartInteraction();
+        cursor.SetActive(true);
+        cameraLerp = true;
+        cursor.transform.position = hookOrigin.transform.position;
     }
 
     public override void PlayerEndInteraction()
     {
         base.PlayerEndInteraction();
+        cursor.SetActive(false);
+        cameraLerp = false;
     }
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
@@ -29,35 +54,67 @@ public class Grappler : Interactable
 
 
         cursor.transform.position = cursor.transform.position + delta;
+        /*
+        if(Vector3.Distance(targetPos, cursorOrigin.transform.position) >= cursorRange)
+        {
+            targetPos = (cursorOrigin.transform.position - targetPos).normalized * cursorRange;
+        }
+        */
+        
+
     }
 
     public override void RecieveSelectInformation(bool playerInput)
     {
         base.RecieveSelectInformation(playerInput);
+        if (playerInput)
+        {
+            ShootHook();
+        }
     }
 
     private void ShootHook()
     {
-        if(shootHookRoutine == null)
+        if(hookFired == false)
         {
-            shootHookRoutine = ShootHookRoutine();
-            StartCoroutine(shootHookRoutine);
+            hookFired = true;
+            grapplerHookScript.FireHook(cursor.transform.position);
         }
     }
 
+    /*
     private IEnumerator ShootHookRoutine()
     {
         Vector3 dir = cursor.transform.position - hookOrigin.position;
         dir.z = 0;
         dir.Normalize();
+        dir = dir * hookSpeed;
+        grapplerHookScript.FireHook(dir);
 
+        //grapplerHook.transform.parent = null;
         grapplerHook.transform.forward = dir;
 
-        bool shooting = true;
-        while (shooting)
+        grapplerHookScript.StartRetractHook();
+    }
+    */
+
+    public void ResetHook()
+    {
+        grapplerHookScript.CatchHook();
+        grapplerHook.transform.parent = this.gameObject.transform;
+        grapplerHook.transform.position = hookOrigin.transform.position;
+        grapplerHook.transform.rotation = hookOrigin.transform.rotation;
+        hookFired = false;
+        if (grapplerHookScript.hasCrate)
         {
-            grapplerHook.transform.position = grapplerHook.transform.position + dir * hookSpeed;
-            yield return null;
+            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+            PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         }
+    }
+
+    private void LerpCameraFOV()
+    {
+        float targetFOV = cameraLerp ? increasedFOV: baseFOV;
+        Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, targetFOV, lerpSpeedFOV * Time.deltaTime);
     }
 }

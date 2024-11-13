@@ -1,0 +1,47 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "154",
+  "SoundBanks": [
+   {
+    "Id": "3161908922",
+    "Type": "User",
+    "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
+    "Language": "SFX",
+    "Hash": "{2A5B3177-0A8A-48A3-E944-EC5FD2EBFD07}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
+    "ShortName": "Main",
+    "Path": "Main.bnk",
+    "Media": [
+     {
+      "Id": "499203162",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "BalloonGame.wav",
+      "CachePath": "1C/{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "279474882",
+      "Name": "PlaySimpleTrack",
+      "ObjectPath": "\\Events\\Default Work Unit\\PlaySimpleTrack",
+      "GUID": "{35B3382C-1803-4510-8917-D7A0C0FA212E}",
+      "DurationType": "OneShot",
+      "DurationMin": "24.379887",
+      "DurationMax": "24.379887",
+      "MediaRefs": [
+       {
+        "Id": "499203162"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{5AE8B73F-EFE1-0A9D-5B3E-4DF9A84F97C0}"
+ }
+}

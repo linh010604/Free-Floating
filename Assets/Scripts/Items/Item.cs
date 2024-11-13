@@ -30,7 +30,7 @@ public class Item : MonoBehaviour
     public void DestroyItem()
     {
         PlayerMovement.PLAYER_MOVEMENT.heldItem = null;
-        PlayerMovement.PLAYER_MOVEMENT.playerPickup.ForgetItem(this);
+        //PlayerMovement.PLAYER_MOVEMENT.playerPickup.ForgetItem(this);
         Destroy(this.gameObject);
     }
 

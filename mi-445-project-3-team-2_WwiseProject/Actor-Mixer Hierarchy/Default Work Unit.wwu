@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}" SchemaVersion="123">
+	<AudioObjects>
+		<WorkUnit Name="Default Work Unit" ID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}" PersistMode="Standalone">
+			<ChildrenList>
+				<Sound Name="SimpleTrack" ID="{2EEAE78E-2F1D-4E62-885D-F967279A0DBE}" ShortID="183472072">
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{541E24C5-BCF3-45C3-B2DE-38DDC5294AFC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{23A8CD13-D7B9-41C2-9971-6487C91A4138}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<AudioFileSource Name="BalloonGame" ID="{9028453D-2A53-4393-98C8-71AAC6462E2E}">
+							<Language>SFX</Language>
+							<AudioFile>BalloonGame.wav</AudioFile>
+							<MediaIDList>
+								<MediaID ID="499203162"/>
+							</MediaIDList>
+						</AudioFileSource>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="BalloonGame" ID="{9028453D-2A53-4393-98C8-71AAC6462E2E}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioObjects>
+</WwiseDocument>

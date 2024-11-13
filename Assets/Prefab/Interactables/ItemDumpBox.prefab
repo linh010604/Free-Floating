@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 25edb4acb1c76459ab742bcb9ee84acb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -122,6 +122,9 @@ MonoBehaviour:
   inputsUsed: 0
   interactionPrompt: Press "E" to Deposit Held Item
   stopInteractionPrompt: 
+  needsEmptyHands: 0
+  needsFullHands: 0
+  itemsAccepted: 
   simpleInteractable: 1
   interactCooldownTime: 0.5
   canInteract: 0
