@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2491258123512097577}
   - component: {fileID: 2587334187851969614}
   - component: {fileID: 1526606152982485678}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: Crosshair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -290,7 +290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 479672285988888497}
-  m_Layer: 9
+  m_Layer: 11
   m_Name: Cursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -307,7 +307,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2491258123512097577}

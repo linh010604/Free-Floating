@@ -1614,6 +1614,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2491258123512097577, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2491258123512097577, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2491258123512097577, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2587334187851969614, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2587334187851969614, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2587334187851969614, guid: face9a029e68a48589e6a346a0c18789, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5986111817654740135, guid: face9a029e68a48589e6a346a0c18789, type: 3}
       propertyPath: m_Name
       value: Grappler
