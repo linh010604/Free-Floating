@@ -43,9 +43,13 @@ public class UIManager : MonoBehaviour
     // Whether the application is paused
     private bool isPaused = false;
 
+    // A list of all UI element classes
+    private List<UIelement> UIelements;
+
     // The event system handling UI navigation
     [HideInInspector]
     public EventSystem eventSystem;
+
 
     /// <summary>
     /// Description:
@@ -130,6 +134,19 @@ public class UIManager : MonoBehaviour
                 "You can add one by right clicking in hierarchy then selecting UI->EventSystem.");
         }
     }
+    
+    /// <summary>
+    /// Description:
+    /// Finds and stores all UIElements in the UIElements list
+    /// Input:
+    /// none
+    /// Return:
+    /// void (no return)
+    /// </summary>
+    private void SetUpUIElements()
+    {
+        UIelements = FindObjectsOfType<UIelement>().ToList();
+    }
 
     /// <summary>
     /// Description:
@@ -168,6 +185,21 @@ public class UIManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Description:
+    /// Goes through all UI elements and calls their UpdateUI function
+    /// Input:
+    /// none
+    /// Return:
+    /// void (no return)
+    /// </summary>
+    public void UpdateUI()
+    {
+        foreach (UIelement uiElement in UIelements){
+            uiElement.UpdateUI();
+        }
+    }
+
+    /// <summary>
     /// Standard Unity function called once when the script instance first exists in runtime of the game. Called before Start.
     /// </summary>
     private void Awake()
@@ -193,7 +225,9 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         SetUpEventSystem();
+        SetUpUIElements();
         InitilizeFirstPage();
+        UpdateUI();
     }
 
     /// <summary>
