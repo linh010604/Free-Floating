@@ -1,0 +1,36 @@
+{
+ "ProjectInfo": {
+  "Project": {
+   "Name": "mi-445-project-3-team-2_WwiseProject",
+   "GUID": "{40263DEF-C2F4-48A7-A32C-C2F0E79E6DEF}",
+   "Generator": "2024.1.0.8669"
+  },
+  "CacheRoot": "../../../../mi-445-project-3-team-2_WwiseProject/.cache",
+  "Platforms": [
+   {
+    "Name": "Mac",
+    "GUID": "{F18BB8E0-D980-45F4-8E40-6D140ACC4125}",
+    "BasePlatform": "Mac",
+    "BasePlatformGUID": "{9C6217D5-DD11-4795-87C1-6CE02853C540}",
+    "Path": "../../../../mi-445-project-3-team-2_WwiseProject/GeneratedSoundBanks/Mac"
+   },
+   {
+    "Name": "Windows",
+    "GUID": "{5009E397-8301-4D8E-98CD-8A503C4CF6B9}",
+    "BasePlatform": "Windows",
+    "BasePlatformGUID": "{6E0CB257-C6C8-4C5C-8366-2740DFC441EB}",
+    "Path": "../../../../mi-445-project-3-team-2_WwiseProject/GeneratedSoundBanks/Windows"
+   }
+  ],
+  "Languages": [
+   {
+    "Name": "English(US)",
+    "Id": "684519430",
+    "GUID": "{D3230586-A7F9-49A3-90DD-1A1CBF6BAC0E}",
+    "Default": "true",
+    "UseAsStandIn": "true"
+   }
+  ],
+  "FileHash": "{098E5234-1EEF-AE95-2827-C248C8771710}"
+ }
+}
