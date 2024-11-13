@@ -505,7 +505,7 @@ public class PlayerMovement : MonoBehaviour
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log(collision.collider.gameObject.name);
+        //Debug.Log(collision.collider.gameObject.name);
         // Added so the child tag of balloon is compared, not parent.
         GameObject collisionOb = collision.collider.gameObject;
         if (collisionOb.CompareTag("Ground")) isGrounded = true;
