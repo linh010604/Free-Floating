@@ -16,6 +16,10 @@ public class Grappler : Interactable
     [SerializeField] private bool hookFired;
     [SerializeField] private float cursorRange;
     [SerializeField] private Transform cursorOrigin;
+    [SerializeField] private float baseFOV;
+    [SerializeField] private float increasedFOV;
+    [SerializeField] private float lerpSpeedFOV;
+    private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
 
@@ -25,11 +29,15 @@ public class Grappler : Interactable
         grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
         grapplerHook.transform.position = hookOrigin.transform.position;
     }
-
+    private void Update()
+    {
+        LerpCameraFOV();
+    }
     public override void PlayerStartInteraction()
     {
         base.PlayerStartInteraction();
         cursor.SetActive(true);
+        cameraLerp = true;
         cursor.transform.position = hookOrigin.transform.position;
     }
 
@@ -37,6 +45,7 @@ public class Grappler : Interactable
     {
         base.PlayerEndInteraction();
         cursor.SetActive(false);
+        cameraLerp = false;
     }
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
@@ -101,5 +110,11 @@ public class Grappler : Interactable
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         }
+    }
+
+    private void LerpCameraFOV()
+    {
+        float targetFOV = cameraLerp ? increasedFOV: baseFOV;
+        Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, targetFOV, lerpSpeedFOV * Time.deltaTime);
     }
 }
