@@ -66,8 +66,22 @@ MonoBehaviour:
     ParentPath: SoundBanks/Default Work Unit
     guid: 058e0a24efc51545bf576c93696eafbd
     GuidInternal: 
-    m_lastTime: -8584701418406705847
-    List: []
+    m_lastTime: -8584700801616983721
+    List:
+    - name: Main
+      guid: f89bad4813b9fe439864826f9f1e21ae
+      id: 3161908922
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 058e0a24efc51545bf576c93696eafbd
+      - ElementName: Main
+        ObjectType: 7
+        guid: f89bad4813b9fe439864826f9f1e21ae
+      Path: SoundBanks/Default Work Unit/Main
   EventWwu:
   - PhysicalPath: Events/Default Work Unit.wwu
     PathAndIcons:
@@ -80,8 +94,25 @@ MonoBehaviour:
     ParentPath: Events/Default Work Unit
     guid: 25d717039415c64dbd4fd7e57d88fc70
     GuidInternal: 
-    m_lastTime: -8584701418406781421
-    List: []
+    m_lastTime: -8584700785728172228
+    List:
+    - name: PlaySimpleTrack
+      guid: 2c38b335031810458917d7a0c0fa212e
+      id: 279474882
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 25d717039415c64dbd4fd7e57d88fc70
+      - ElementName: PlaySimpleTrack
+        ObjectType: 3
+        guid: 2c38b335031810458917d7a0c0fa212e
+      Path: Events/Default Work Unit/PlaySimpleTrack
+      maxAttenuation: 0
+      maxDuration: 24.379887
+      minDuration: 24.379887
   RtpcWwu:
   - PhysicalPath: Game Parameters/Default Work Unit.wwu
     PathAndIcons:
@@ -139,7 +170,7 @@ MonoBehaviour:
     m_lastTime: -8584701418406677058
     List: []
   ExpandedFileSystemItemIds: 
-  ExpandedWaapiItemIds: 
+  ExpandedWaapiItemIds: 0500000006000000090000000a0000000b00000010000000
   AutoSyncSelection: 0
   autoPopulateEnabled: 1
   currentDataSource: 0
