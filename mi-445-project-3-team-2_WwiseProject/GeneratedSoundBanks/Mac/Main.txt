@@ -1,0 +1,6 @@
+Event	ID	Name			Wwise Object Path	Notes
+	279474882	PlaySimpleTrack			\Default Work Unit\PlaySimpleTrack	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	499203162	SimpleTrack	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\1C\{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem		\Actor-Mixer Hierarchy\Default Work Unit\SimpleTrack		4300756
+
