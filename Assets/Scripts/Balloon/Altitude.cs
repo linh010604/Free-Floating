@@ -10,7 +10,7 @@ public class Altitude : MonoBehaviour
     private static Altitude S;
 
     /// Current altitude of the balloon
-    float currentAltitude;
+    public float currentAltitude;
 
     [Header("Adjust the max altitude able to be reached.")]
     [SerializeField] float maxAltitude;
