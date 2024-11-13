@@ -1,15 +1,52 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class BuildPoint : Interactable
 {
-    [SerializeField] private GameObject thingToBuild;
-    [SerializeField] private Transform buildLocation;
+    //[SerializeField] private GameObject thingToBuild;
+    //[SerializeField] private Transform buildLocation;
+
+    [SerializeField] private int woodCost;
+    [SerializeField] private int coalCost;
+
+    public UnityEvent buildCompleted;
 
     public override void SimpleInteract()
     {
         base.SimpleInteract();
-        GameObject build = Instantiate<GameObject>(thingToBuild);
+
+        if (CheckCost())
+        {
+            buildCompleted.Invoke();
+            PayCost();
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            return;
+        }
+    }
+
+    private bool CheckCost()
+    {
+        if(woodCost > InventoryManager.INVENTORY_MANAGER.woodCount)
+        {
+            return false;
+        }
+
+        if(coalCost > InventoryManager.INVENTORY_MANAGER.coalCount)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void PayCost()
+    {
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.wood, woodCost);
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.coal, coalCost);
     }
 }
