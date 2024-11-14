@@ -18,6 +18,7 @@ public class Interactable : MonoBehaviour
     {
         CursorDelta = 0,
         Select = 1,
+        SelectHold = 2
     }
 
     public eInputsUsed inputsUsed;
@@ -93,6 +94,11 @@ public class Interactable : MonoBehaviour
     public virtual void RecieveSelectInformation(bool playerInput)
     {
         //nothing here rn
+    }
+
+    public virtual void RecieveSelectHeldInformation(bool playerInput)
+    {
+        //nothin rn
     }
 
     #endregion Input Receiving Functions

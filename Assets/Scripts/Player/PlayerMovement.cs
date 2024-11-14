@@ -215,6 +215,12 @@ public class PlayerMovement : MonoBehaviour
             activeInteractable.RecieveSelectInformation(select);
         }
 
+        if (activeInteractable.inputsUsed.HasFlag(Interactable.eInputsUsed.SelectHold))
+        {
+            bool selectHold = interactMap.FindAction("Select").ReadValue<bool>();
+            activeInteractable.RecieveSelectHeldInformation(selectHold);
+        }
+
         //todo: put in the interact control reading
     }
 
