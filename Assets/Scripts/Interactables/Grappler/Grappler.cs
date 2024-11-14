@@ -8,6 +8,7 @@ public class Grappler : Interactable
     private GrapplerHook grapplerHookScript;
     [SerializeField] private GameObject cursor;
     [SerializeField] private GameObject cursorTarget;
+    private GameObject mainCamera;
     //[SerializeField] private float hookCooldown;
     public Transform hookOrigin;
     [SerializeField] private float hookRange;
@@ -29,6 +30,7 @@ public class Grappler : Interactable
         base.Awake();
         cursor.SetActive(false);
         grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
+        mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
     }
     private void Update()
@@ -117,6 +119,6 @@ public class Grappler : Interactable
     private void LerpCameraFOV()
     {
         float targetFOV = cameraLerp ? increasedFOV: baseFOV;
-        Camera.main.fieldOfView = Mathf.Lerp(Camera.main.fieldOfView, targetFOV, lerpSpeedFOV * Time.deltaTime);
+        Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, targetFOV, lerpSpeedFOV * Time.deltaTime);
     }
 }
