@@ -31,22 +31,26 @@ public class ControlPanel : Interactable
     {
         base.Awake();
         verticalHandle.transform.position = vertDefaultPosition.position;
+        cursor.SetActive(false);
         //fullPanel.SetActive(false);
     }
 
     public override void PlayerStartInteraction()
     {
         base.PlayerStartInteraction();
+        cursor.SetActive(true);
         //fullPanel.SetActive(true);
-        Cursor.visible = true;
+        //Cursor.visible = true;
     }
 
     public override void PlayerEndInteraction()
     {
         base.PlayerEndInteraction();
         cursor.transform.position = cursorDefaultPos.position;
+        cursor.SetActive(false);
         //fullPanel.SetActive(false);
-        Cursor.visible = false;
+        //Cursor.visible = false;
+        holdingHandle = false;
     }
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
@@ -111,8 +115,18 @@ public class ControlPanel : Interactable
         }
 
         bool decreasing = true;
+        float initDist = Vector3.Distance(verticalHandle.transform.position, vertDefaultPosition.position);
+        Vector3 initPos = verticalHandle.transform.position;
+        float modDist = initDist / handlePullLength;
+        float timeToDecrease = modDist * handleReturnTime;
+
+        float timer = 0;
         while (decreasing)
         {
+            timer = timer + Time.deltaTime;
+            float t = timer / handleReturnTime;
+            Vector3 handleTargetPos = Vector3.Lerp(initPos, vertDefaultPosition.transform.position, t);
+            verticalHandle.transform.position = handleTargetPos;
             yield return null;
             //Debug.Log("decrease!");
         }

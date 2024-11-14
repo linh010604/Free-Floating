@@ -20,7 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ca85d7e3f3f594458bcd50a5b821b3b0, type: 2}
   InvalidReferencePlatforms: []
   UserSettings:
-    m_BasePath: Audio\GeneratedSoundBanks
+    m_BasePath: Audio/GeneratedSoundBanks
     m_StartupLanguage: English(US)
     m_EngineLogging: 1
     m_IsDecodedBankEnabled: 0
