@@ -754,6 +754,8 @@ MonoBehaviour:
   spawnRangeRock: 30
   crateInterval: 6
   rockInterval: 10
+  crateSpawning: 1
+  rockSpawning: 1
 --- !u!1 &3956318045790669003
 GameObject:
   m_ObjectHideFlags: 0
