@@ -4,24 +4,58 @@ using UnityEngine;
 
 public class FallingCrates : MonoBehaviour
 {
-    public GameObject objectToSpawn;
-    public float spawnInterval = 2f; 
-    public float spawnRangeX = 8f;
+    [SerializeField] private GameObject crate;
+    [SerializeField] private GameObject rock;
 
-    void Start()
+    [SerializeField] private float spawnRangeCrate = 8f;
+    [SerializeField] private float spawnRangeRock = 30f;
+
+
+
+    [Header("In Seconds")]
+    [SerializeField] private float crateInterval;
+    [SerializeField] private float rockInterval;
+
+    private float rockTime = Time.time;
+    private float crateTime = Time.time;
+    private float x;
+    float randomX;
+    float randomSpawn;
+    private void Update()
     {
-        InvokeRepeating("SpawnObject", 0f, spawnInterval);
+        SpawnObject();
     }
 
     void SpawnObject()
     {
+        
+        if (Time.time >= rockTime + rockInterval) // Rock spawn
+        {
+            x = Random.value < 0.5f ? -1 : 1;
+            if(x == -1)
+            {
+                randomX = Random.Range(0, spawnRangeRock);
+            }
+            else
+            {
+                randomX = Random.Range(-spawnRangeRock,0);
+            }
+            
+            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 30, -3);
 
-        float randomX = Random.Range(-spawnRangeX, spawnRangeX);
+            GameObject rockObject = Instantiate(rock, spawnPosition, Quaternion.identity);
+            Crate crate = rockObject.GetComponent<Crate>();
+            crate.SetWind(true,x);
+            rockTime = Time.time;
+        }
+        if(Time.time >= crateTime + crateInterval) // Crate spawn
+        {
+            randomX = Random.Range(-spawnRangeCrate, spawnRangeCrate);
+            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 20, -3);
+            Instantiate(crate, spawnPosition, Quaternion.identity);
+            crateTime = Time.time;
+        }
 
-
-        Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 40, -3);
-
-
-        Instantiate(objectToSpawn, spawnPosition, Quaternion.identity);
     }
+
 }

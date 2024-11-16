@@ -9,11 +9,11 @@ public class Crate : MonoBehaviour
     Rigidbody rb;
     [SerializeField] private float lowestDrag;
     [SerializeField] private float highestDrag;
-    
+    private bool wind = false;
+    private float x;
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-
         rb.drag = Random.Range(lowestDrag, highestDrag);
 
     }
@@ -23,5 +23,21 @@ public class Crate : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        if (wind)
+        {
+            ApplyWind();
+        }
+    }
+
+    public void ApplyWind()
+    {
+        Vector3 windDirection = new Vector3(x, 0, 0);
+        float windForce = .2f;
+        rb.AddForce(windDirection * windForce, ForceMode.Impulse);
+    }
+    public void SetWind(bool wind, float x)
+    {
+        this.wind = wind;
+        this.x = x;
     }
 }
