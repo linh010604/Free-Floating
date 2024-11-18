@@ -212,6 +212,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Ship",
+            "id": "2de1142a-cf52-4e9d-95c5-080a917e2ea0",
+            "actions": [
+                {
+                    "name": "LeverPull",
+                    "type": "Button",
+                    "id": "a968ec03-8fed-4e89-9e1f-0ac4be0caae2",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "5c304e2b-5b85-412a-ae59-1306226f507e",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LeverPull",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

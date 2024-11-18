@@ -12,11 +12,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-public partial class @PlayerControls: MonoBehaviour, IInputActionCollection2, IDisposable
+public partial class @PlayerControls: IInputActionCollection2, IDisposable
 {
     public InputActionAsset asset { get; }
     public @PlayerControls()
@@ -235,6 +234,34 @@ public partial class @PlayerControls: MonoBehaviour, IInputActionCollection2, ID
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Ship"",
+            ""id"": ""2de1142a-cf52-4e9d-95c5-080a917e2ea0"",
+            ""actions"": [
+                {
+                    ""name"": ""LeverPull"",
+                    ""type"": ""Button"",
+                    ""id"": ""a968ec03-8fed-4e89-9e1f-0ac4be0caae2"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Hold"",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""5c304e2b-5b85-412a-ae59-1306226f507e"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeverPull"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -255,6 +282,9 @@ public partial class @PlayerControls: MonoBehaviour, IInputActionCollection2, ID
         // Default
         m_Default = asset.FindActionMap("Default", throwIfNotFound: true);
         m_Default_PauseButton = m_Default.FindAction("PauseButton", throwIfNotFound: true);
+        // Ship
+        m_Ship = asset.FindActionMap("Ship", throwIfNotFound: true);
+        m_Ship_LeverPull = m_Ship.FindAction("LeverPull", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -528,6 +558,52 @@ public partial class @PlayerControls: MonoBehaviour, IInputActionCollection2, ID
         }
     }
     public DefaultActions @Default => new DefaultActions(this);
+
+    // Ship
+    private readonly InputActionMap m_Ship;
+    private List<IShipActions> m_ShipActionsCallbackInterfaces = new List<IShipActions>();
+    private readonly InputAction m_Ship_LeverPull;
+    public struct ShipActions
+    {
+        private @PlayerControls m_Wrapper;
+        public ShipActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @LeverPull => m_Wrapper.m_Ship_LeverPull;
+        public InputActionMap Get() { return m_Wrapper.m_Ship; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(ShipActions set) { return set.Get(); }
+        public void AddCallbacks(IShipActions instance)
+        {
+            if (instance == null || m_Wrapper.m_ShipActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_ShipActionsCallbackInterfaces.Add(instance);
+            @LeverPull.started += instance.OnLeverPull;
+            @LeverPull.performed += instance.OnLeverPull;
+            @LeverPull.canceled += instance.OnLeverPull;
+        }
+
+        private void UnregisterCallbacks(IShipActions instance)
+        {
+            @LeverPull.started -= instance.OnLeverPull;
+            @LeverPull.performed -= instance.OnLeverPull;
+            @LeverPull.canceled -= instance.OnLeverPull;
+        }
+
+        public void RemoveCallbacks(IShipActions instance)
+        {
+            if (m_Wrapper.m_ShipActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IShipActions instance)
+        {
+            foreach (var item in m_Wrapper.m_ShipActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_ShipActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public ShipActions @Ship => new ShipActions(this);
     public interface IMovementActions
     {
         void OnMoveLeftRight(InputAction.CallbackContext context);
@@ -547,5 +623,9 @@ public partial class @PlayerControls: MonoBehaviour, IInputActionCollection2, ID
     public interface IDefaultActions
     {
         void OnPauseButton(InputAction.CallbackContext context);
+    }
+    public interface IShipActions
+    {
+        void OnLeverPull(InputAction.CallbackContext context);
     }
 }

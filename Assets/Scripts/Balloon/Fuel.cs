@@ -76,17 +76,17 @@ public class Fuel : MonoBehaviour
 
         // may need float approx == to nearest decimal place so not stuck at 0.999...
         // After fuel is done being added/reduced, disable this mono.
-        if(currentFuel == fuelGoal && fuelMeter.value == fuelGoal && !decreaseInitiate)
+        if(currentFuel == fuelGoal && fuelMeter.value == fuelGoal)
         {
             enabled = false;
         }
 
         // For when 0 fuel is hit, disable once we reach the new fall speed.
-        if(decreaseInitiate && decreaseSpeed == newSpeed)
-        {
-            decreaseInitiate = false;
-            enabled = false;
-        }
+        // if(decreaseInitiate && decreaseSpeed == newSpeed)
+        // {
+        //     decreaseInitiate = false;
+        //     enabled = false;
+        // }
 
 
     }
@@ -99,7 +99,7 @@ public class Fuel : MonoBehaviour
     /// </param>
     static public void UseFuel(int fuel)
     {
-        if(S.currentFuel - fuel > 1)
+        if(S.currentFuel - fuel >= 1)
         {
             S.fuelGoal -= fuel;
             S.timeElapsed = 0;
@@ -124,12 +124,12 @@ public class Fuel : MonoBehaviour
     /// </param>
     static public void Refuel(int fuel)
     {
-        if(S.currentFuel + fuel <= S.maxFuel && S.currentFuel >= 1)
+        if(((S.currentFuel + fuel) <= S.maxFuel) && S.currentFuel >= 1)
         {
             S.fuelGoal += fuel;
             S.timeElapsed = 0;
             S.enabled = true;
-        } else
+        } else if(S.currentFuel + fuel <= S.maxFuel)
         {
             // Increasing from 0
             S.fuelGoal += fuel;
