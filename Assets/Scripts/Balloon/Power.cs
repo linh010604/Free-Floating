@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,16 +11,42 @@ public class Power : Interactable
     /// InputAction for pulling the ascend power lever. Mapped to E hold.
     private InputAction playerPull;
 
+    /// <summary>
+    /// Attributes for rotating lever.
+    /// </summary>
+    /// The lever object's transform.
+    Transform leverTrans;
+    /// The starting, non-pulled back lever rotation value.
+    Quaternion nonPullRotation = Quaternion.Euler(0, 0, -90);
+    /// The fully pulled back lever rotation value.
+    Quaternion fullPullRotation = Quaternion.Euler(0, 0, 90);
+    /// Time elapsed used for rotation overtime.
+    float timeElapsed = 0f;
+    /// Rotation speed of lever pull
+    [Header("Lever pull speed")]
+    public float pullSpeed = 1f;
 
-    float fullPullRotation = 270f;
+    /// Rotation speed of lever return
+    [Header("Lever return speed")]
+    public float returnSpeed = 1f;
 
+    /// If lever is fully reset
+    bool fullyReset = true;
+    /// If lever is fully pulled
+    bool fullyPulled = false;
+    /// If lever is being pulled
+    bool beingPulled = false;
     /// Whether the lever is being used.
     bool wasPulled = false;
+
+    
 
     void Awake()
     {
         shipMap = PlayerMovement.PLAYER_MOVEMENT.playerControls.Ship;
         playerPull = PlayerMovement.PLAYER_MOVEMENT.playerControls.Ship.LeverPull;
+        leverTrans = transform.GetChild(0);
+        leverTrans.rotation = nonPullRotation;
     }
 
     /// <summary>
@@ -39,40 +66,71 @@ public class Power : Interactable
     //    base.PlayerEndInteraction();
     // }
 
-
-    float timeElapsed = 0f;
     void Update()
     {
-        timeElapsed += Time.deltaTime;
 
         if(playerPull.IsPressed())
         {
-            Debug.Log("HELLOOO" + " "+ timeElapsed + "IS"); 
-            PullingLever();
+            timeElapsed += Time.deltaTime;
+            PullingLever(timeElapsed * pullSpeed);
+            Debug.Log(timeElapsed);
             
         }
 
         if(playerPull.WasReleasedThisFrame())
         {
-            ReleasingLever();
+            LeverReleased();
+        }
+
+        if(!beingPulled)
+        {
+            timeElapsed += Time.deltaTime;
+            ReleasingLeverCheck(timeElapsed * returnSpeed);
         }
 
     }
 
-    void PullingLever()
+    /// <summary>
+    /// Disable player movement and start rotating the lever.
+    /// </summary>
+    void PullingLever(float rotSpeed)
     {
         if(wasPulled)
         {
             wasPulled = false;
+            beingPulled = true;
+            timeElapsed = 0f;
             PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Disable();
+        }
+        
+        float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, fullPullRotation));
+
+        if(angleDifference > 5)
+        {
+            leverTrans.Rotate(0,0, rotSpeed);
         }
         
     }
 
-    void ReleasingLever()
+    void LeverReleased()
     {
+        beingPulled = false;
         shipMap.Disable();
         PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Enable();
+        timeElapsed = 0f;
+        
+    }
+
+    void ReleasingLeverCheck(float rotSpeed)
+    {
+        float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
+
+        if(angleDifference > 5)
+        {
+            Debug.Log("FIGHT me!");
+            leverTrans.Rotate(0,0, -rotSpeed);
+        }
+        
     }
 
 }

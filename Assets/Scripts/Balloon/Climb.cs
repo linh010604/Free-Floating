@@ -34,7 +34,7 @@ public class Climb : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(balloonRigid.velocity);
+        //Debug.Log(balloonRigid.velocity);
     }
 
     /// <summary>
