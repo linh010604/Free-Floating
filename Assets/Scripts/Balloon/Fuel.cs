@@ -42,9 +42,9 @@ public class Fuel : MonoBehaviour
     /// Used for lerps.
     float timeElapsed = 0f;
 
-    /// If a decrease to 0 was initiated.
+    /// If a fall was initiated.
     bool decreaseInitiate = false;
-    /// If a increase from 0 was initiated
+    /// If a climb was initiated
     bool increaseInitiate = false;
 
     /// <summary>
