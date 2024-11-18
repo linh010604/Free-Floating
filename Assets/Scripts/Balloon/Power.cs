@@ -6,10 +6,12 @@ using UnityEngine.InputSystem;
 
 public class Power : Interactable
 {
+
     /// InputActionMap for Ship. In PlayerControls.
     private InputActionMap shipMap;
     /// InputAction for pulling the ascend power lever. Mapped to E hold.
     private InputAction playerPull;
+
 
     /// <summary>
     /// Attributes for rotating lever.
@@ -30,14 +32,24 @@ public class Power : Interactable
     [Header("Lever return speed")]
     public float returnSpeed = 1f;
 
-    /// If lever is fully reset
-    bool fullyReset = true;
-    /// If lever is fully pulled
-    bool fullyPulled = false;
-    /// If lever is being pulled
+
+    /// If lever is resetting
+    bool leverResetting = false;
+    /// If lever is currently being pulled
     bool beingPulled = false;
-    /// Whether the lever is being used.
+
+    /// Whether the lever was used. Acts as a 1 call switch.
     bool wasPulled = false;
+    /// <summary>
+    /// If lever can be pulled, set to to false when max pull is reached.
+    /// Reset to true when lever is released.
+    /// </summary>
+    bool canPull = true;
+
+    /// <summary>
+    /// Acts as 1 call switch for using fuel.
+    /// </summary>
+    bool powerSwitch = true;
 
     
 
@@ -61,19 +73,17 @@ public class Power : Interactable
 
     // Cannot use End as its being called same time as start.
     // public override void PlayerEndInteraction()
-    // {
-    //     Debug.Log("INTER END");
-    //    base.PlayerEndInteraction();
-    // }
 
     void Update()
-    {
+    {   
+        //Debug.Log(leverResetting);
+        Powering(leverResetting);
 
         if(playerPull.IsPressed())
         {
             timeElapsed += Time.deltaTime;
             PullingLever(timeElapsed * pullSpeed);
-            Debug.Log(timeElapsed);
+            //Debug.Log(timeElapsed);
             
         }
 
@@ -105,9 +115,12 @@ public class Power : Interactable
         
         float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, fullPullRotation));
 
-        if(angleDifference > 5)
+        if(angleDifference > 5 && canPull)
         {
             leverTrans.Rotate(0,0, rotSpeed);
+        } else
+        {
+            canPull = false; // This stops bug where lever starts going past desired angle.
         }
         
     }
@@ -115,6 +128,9 @@ public class Power : Interactable
     void LeverReleased()
     {
         beingPulled = false;
+        canPull = true;
+        leverResetting = true;
+
         shipMap.Disable();
         PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Enable();
         timeElapsed = 0f;
@@ -124,13 +140,28 @@ public class Power : Interactable
     void ReleasingLeverCheck(float rotSpeed)
     {
         float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
-
-        if(angleDifference > 5)
+        if(angleDifference > 5 && leverResetting)
         {
             Debug.Log("FIGHT me!");
             leverTrans.Rotate(0,0, -rotSpeed);
+        } else
+        {
+            leverResetting = false; // This stops bug where lever starts going past desired angle.
         }
-        
+    }
+
+    void Powering(bool leverResetting)
+    {
+        if(leverResetting && powerSwitch)
+        {
+            Fuel.FuelDrainOverTime();
+            powerSwitch = false;
+        }
+        else if(!leverResetting && !powerSwitch)
+        {
+            Fuel.StopFuelDrain();
+            powerSwitch = true;
+        }
     }
 
 }
