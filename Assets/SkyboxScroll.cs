@@ -14,21 +14,24 @@ public class SkyboxScroll : MonoBehaviour
     }
     
     float scrollNegative = -1f;
+    float scrollSpeed = 0.005f;
     // Update is called once per frame
     void Update()
     {
         //float speed = Input.GetAxisRaw(AxisInput.Horizontal) * 5.0f;
-        transform.Rotate(scrollNegative * 0.005f, 0, 0);
+        transform.Rotate(scrollNegative * scrollSpeed, 0, 0);
         
     }
 
     static public void ReverseScroll()
     {
+        S.scrollSpeed = 0.002f;
         S.scrollNegative = 1f;
     }
 
     static public void NormalScroll()
     {
+        S.scrollSpeed = 0.005f;
         S.scrollNegative = -1f;
     }
 }

@@ -4,6 +4,12 @@ using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
 
+/// <summary>
+/// Notes to self:
+/// UseFuel needs its own drain speed seperate from lever speed.
+/// 
+/// 
+/// </summary>
 public class Fuel : MonoBehaviour
 {
     static private Fuel S;
@@ -18,14 +24,26 @@ public class Fuel : MonoBehaviour
 
     /// Fuel meter slider
     Slider fuelMeter;
-    /// Slider speed
-    float sliderSpeed = 0.2f;
+    /// Speed of fuel drain
+    [Header("Drain speed with lever")]
+    [SerializeField] float drainSpeed = 0.00002f;
+
+    /// Speed of refuel
+    [Header("Refuel Speed")]
+    [SerializeField] float refuelSpeed = 1f;
+
+
+    /// <summary>
+    /// Dynamically adjusted drain/refuel speed.
+    /// </summary>
+    private float currFuelSpeed;
+
     /// Used for lerps.
     float timeElapsed = 0f;
 
-    /// If a decrease to 0 was initiated.
-    bool decreaseInitiate = false;
-    /// If a increase from 0 was initiated
+    /// If a fall was initiated.
+    bool speedChange = false;
+    /// If a climb was initiated
     bool increaseInitiate = false;
 
     /// <summary>
@@ -35,10 +53,16 @@ public class Fuel : MonoBehaviour
     float newSpeed;
 
     /// <summary>
-    /// Current fuel will gradually approach this float
+    /// Current fuel will gradually approach these floats
     /// that's calculated whenever fuel is increased/decreased.
     /// </summary>
-    float fuelGoal;
+    float fuelConsumeGoal = 0;
+    float fuelIncreaseGoal = 0;
+
+    /// If fuel increase activated.
+    bool consumeFuel = false;
+    /// If increase fuel consumption activated, NEEDS TO BE SET TO FALSE SOMEWHERE! in update once meter complete? Watch out for these.
+    bool increaseFuel = false;
 
 
     void Awake()
@@ -47,69 +71,94 @@ public class Fuel : MonoBehaviour
         fuelMeter = GetComponentInChildren<Slider>();
         fuelMeter.maxValue = maxFuel;
         fuelMeter.value = currentFuel;
-        fuelGoal = currentFuel;
+        fuelConsumeGoal = currentFuel;
         enabled = false;
-        UseFuel(20); // this will be in ignition 
     }
 
+    /// new speed for climbdd
+    float newSpeedLerp = 0f;
+    /// how fast new speed is reached
+    float newSpeedspeed = 1f;
 
-    float decreaseSpeed = 0;
+    float timeElapsed2 = 0f;
     void Update()
     {
+        CheckEmpty();
+        
         timeElapsed += Time.deltaTime;
+        timeElapsed2 += Time.deltaTime;
 
         // Update our current fuel and meter in ship gradually at same time.
-        currentFuel = Mathf.Lerp(currentFuel, fuelGoal, timeElapsed * sliderSpeed);
-        fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelGoal, timeElapsed * sliderSpeed);
-
-        if(decreaseInitiate)
+        if(consumeFuel)
         {
-            // With decrease climb, must lerp from 0 to the deduction amount,
-            // not the total speed we looking for. CHANGED TO SET NVM
-            decreaseSpeed = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed * sliderSpeed);
-            Climb.SetClimb(decreaseSpeed); 
+            currentFuel = Mathf.Lerp(currentFuel, fuelConsumeGoal, timeElapsed * drainSpeed);
+            fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelConsumeGoal, timeElapsed * drainSpeed);
+        } 
+        else if(increaseFuel)
+        {
+            currentFuel = Mathf.Lerp(currentFuel, fuelIncreaseGoal, timeElapsed * refuelSpeed);
+            fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelIncreaseGoal, timeElapsed * refuelSpeed);
         }
 
 
-        //Climb.IncreaseClimb(Mathf.Lerp(Climb.GetClimb(), 50, timeElapsed * sliderSpeed));
+        // If a speed change is detected, i.e:
+        // Fall: Lever fully reset, out of fuel
+        // Climb: Lever resetting with availible fuel
+        if(speedChange)
+        {
+            newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
+            Climb.SetClimb(newSpeedLerp); 
+        }
+
 
 
         // may need float approx == to nearest decimal place so not stuck at 0.999...
         // After fuel is done being added/reduced, disable this mono.
-        if(currentFuel == fuelGoal && fuelMeter.value == fuelGoal && !decreaseInitiate)
+        if(fuelMeter.value == fuelConsumeGoal || fuelMeter.value == fuelIncreaseGoal)
         {
-            enabled = false;
+            if(consumeFuel)
+            {
+                consumeFuel = false;
+                //enabled = false;
+            }
+
+            if(increaseFuel)
+            {
+                increaseFuel = false;
+                consumeFuel = true;
+                //enabled = false;
+            }
         }
 
-        // For when 0 fuel is hit, disable once we reach the new fall speed.
-        if(decreaseInitiate && decreaseSpeed == newSpeed)
-        {
-            decreaseInitiate = false;
-            enabled = false;
-        }
+
 
 
     }
 
     /// <summary>
-    /// Use/deduct from the availible amount of fuel.
+    /// Use/deduct from the availible amount of fuel. 
+    /// May not be supported with new lever integration.
     /// </summary>
     /// <param name="fuel">
     /// Amount of fuel to use/deduct.
     /// </param>
-    static public void UseFuel(int fuel)
+    static public void UseFuel(float fuel)
     {
-        if(S.currentFuel - fuel > 1)
+        S.consumeFuel = true;
+        S.increaseFuel = false;
+
+        if(S.currentFuel - fuel >= 1)
         {
-            S.fuelGoal -= fuel;
+            S.fuelConsumeGoal -= fuel;
             S.timeElapsed = 0;
             S.enabled = true;
-        } else
+        }
+         else
         {
             // Ran out of fuel!
-            S.fuelGoal = 0;
+            S.fuelConsumeGoal = 0;
             S.timeElapsed = 0;
-            S.decreaseInitiate = true;
+            S.speedChange = true;
             S.newSpeed = -5;
             SkyboxScroll.ReverseScroll();
             S.enabled = true;
@@ -122,22 +171,98 @@ public class Fuel : MonoBehaviour
     /// <param name="fuel">
     /// Amount of fuel to add.
     /// </param>
-    static public void Refuel(int fuel)
+    static public void Refuel(float fuel)
     {
-        if(S.currentFuel + fuel <= S.maxFuel && S.currentFuel >= 1)
+
+        if((S.currentFuel + fuel) <= S.maxFuel)
         {
-            S.fuelGoal += fuel;
+            S.increaseFuel = true;
+            S.consumeFuel = false;
+            S.currFuelSpeed = S.refuelSpeed;
+            S.fuelIncreaseGoal = S.currentFuel + fuel;
+
             S.timeElapsed = 0;
-            S.enabled = true;
-        } else
-        {
-            // Increasing from 0
-            S.fuelGoal += fuel;
-            S.timeElapsed = 0;
-            Climb.IncreaseClimb(25f);
-            SkyboxScroll.NormalScroll();
             S.enabled = true;
         }
+        // } else if(S.currentFuel + fuel <= S.maxFuel)
+        // {
+        //     // Increasing from 0
+        //     S.fuelGoal += fuel;
+        //     S.timeElapsed = 0;
+        //     Climb.IncreaseClimb(25f);
+        //     SkyboxScroll.NormalScroll();
+        //     S.enabled = true;
+        // }
+    }
+
+    /// <summary>
+    /// Primary means of draining fuel.
+    /// Used by lever to use fuel without a specified value.
+    /// Called once for every lever release.
+    /// </summary>
+    /// <param name="fuel"></param>dd
+    static public void FuelDrainOverTime()
+    {
+        S.currFuelSpeed = S.drainSpeed;
+        S.fuelConsumeGoal = 0;
+        S.timeElapsed = 0;
+        S.consumeFuel = true;
+        S.enabled = true;
+        if(!S.CheckEmpty())
+        {
+            S.InitiateClimb();
+        }
+    }
+
+    /// <summary>
+    /// Used by lever to stop the draining of fuel.
+    /// </summary>
+    static public void StopFuelDrain()
+    {
+        S.fuelMeter.value = S.currentFuel;
+        S.consumeFuel = false;
+        S.InitiateFall();
+    }
+
+    bool CheckEmpty()
+    {
+        if(currentFuel < 1.5f)
+        {
+            fuelConsumeGoal = 0;
+            currentFuel = 0;
+            timeElapsed = 0;
+            InitiateFall();
+            return true;
+        } else
+        {
+             return false;
+        }
+       
+    }
+
+    void InitiateFall()
+    {
+        timeElapsed = 0;
+        speedChange = true;
+        timeElapsed2 = 0f;
+        
+        newSpeed = -5;
+        SkyboxScroll.ReverseScroll();
+    }
+
+    //testing
+    void InitiateClimb()
+    {
+        newSpeed = 5;
+        speedChange = true;
+        timeElapsed2 = 0f;
+        //Climb.IncreaseClimb(25f);
+        SkyboxScroll.NormalScroll();
+    }
+
+    static public float GetCurrentFuel()
+    {
+        return S.currentFuel;
     }
 
 

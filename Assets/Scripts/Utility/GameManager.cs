@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
         // if player not set, then see if we can find it in the seen based on the PlayerController
         if (player == null)
         {
-            PlayerControls PlayerController = FindObjectOfType<PlayerControls>();
+            PlayerMovement PlayerController = FindObjectOfType<PlayerMovement>();
             if (PlayerController != null)
             {
                 player = PlayerController.gameObject;
