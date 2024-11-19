@@ -160,7 +160,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public static void SaveHighScore()
     {
-        if (instance.altitude.currentAltitude > instance.highAltitude)
+        if (instance.altitude && instance.altitude.currentAltitude > instance.highAltitude)
         {
             PlayerPrefs.SetFloat("highaltitude", instance.highAltitude);
             instance.highAltitude = instance.altitude.currentAltitude;

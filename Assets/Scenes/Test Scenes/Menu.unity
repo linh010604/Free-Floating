@@ -575,7 +575,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &449641312
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1583,11 +1583,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 923002283}
   m_CullTransparentMesh: 1
---- !u!1 &1156846597 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4932080817881889986, guid: afbd5d8b3b4882c4d9a51eea586b0a27, type: 3}
-  m_PrefabInstance: {fileID: 633650489}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1192323469
 GameObject:
   m_ObjectHideFlags: 0
@@ -1977,7 +1972,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 401340ac58deb0c4c9d47d3daa8becb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultSelected: {fileID: 1156846597}
+  defaultSelected: {fileID: 0}
 --- !u!1 &1725108661
 GameObject:
   m_ObjectHideFlags: 0
