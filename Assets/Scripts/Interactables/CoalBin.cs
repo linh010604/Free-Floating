@@ -4,6 +4,11 @@ using UnityEngine;
 
 public class CoalBin : Interactable
 {
+    // temp added by jay to start with some coal
+    void Start()
+    {
+        InventoryManager.INVENTORY_MANAGER.coalCount += 5;
+    }
     private void Update()
     {
         if(InventoryManager.INVENTORY_MANAGER.coalCount == 0)
