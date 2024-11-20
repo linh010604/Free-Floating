@@ -18,8 +18,8 @@ public class FallingCrates : MonoBehaviour
     [SerializeField] private bool crateSpawning;
     [SerializeField] private bool rockSpawning;
 
-    private float rockTime
-    private float crateTime
+    private float rockTime;
+    private float crateTime;
     private float x;
     float randomX;
     float randomSpawn;
