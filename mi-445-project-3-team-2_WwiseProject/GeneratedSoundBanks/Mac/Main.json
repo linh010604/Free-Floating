@@ -10,11 +10,51 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{2A5B3177-0A8A-48A3-E944-EC5FD2EBFD07}",
+    "Hash": "{EF614D0B-EB59-765C-7676-FBA164658C59}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
     "Media": [
+     {
+      "Id": "60181643",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "wooden-thud-mono-6244.wav",
+      "CachePath": "7B/{7B6F5936-9BBA-0AA1-AE02-4C12FC0BE945}.wem"
+     },
+     {
+      "Id": "145895899",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireStart.wav",
+      "CachePath": "F7/{F780801A-F94E-76AE-EF5C-49379362879B}.wem"
+     },
+     {
+      "Id": "349014911",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "6E/{6ED9039F-E012-A228-7E36-45852C263B7E}.wem"
+     },
+     {
+      "Id": "349014912",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "F9/{F93CA35F-A2DC-0E87-3EB2-2A03BA27573D}.wem"
+     },
+     {
+      "Id": "453131899",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "49/{49BC5B3F-D7F9-974E-5ED7-BFA409DA1C21}.wem"
+     },
      {
       "Id": "499203162",
       "Language": "SFX",
@@ -22,9 +62,47 @@
       "Location": "Memory",
       "ShortName": "BalloonGame.wav",
       "CachePath": "1C/{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem"
+     },
+     {
+      "Id": "544699631",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "FF/{FF7DB0E3-74D8-FA25-FE07-00EBAED606BD}.wem"
+     },
+     {
+      "Id": "624203877",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "08/{08F44921-A45A-6291-68AC-39EAEF93EF8C}.wem"
+     },
+     {
+      "Id": "681465565",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "F8/{F885DF65-C71D-20A1-6627-122E21AD281E}.wem"
      }
     ],
     "Events": [
+     {
+      "Id": "620606246",
+      "Name": "PlayObjectThunk",
+      "ObjectPath": "\\Events\\Default Work Unit\\PlayObjectThunk",
+      "GUID": "{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.4843563",
+      "DurationMax": "0.68498325",
+      "MediaRefs": [
+       {
+        "Id": "60181643"
+       }
+      ]
+     },
      {
       "Id": "279474882",
       "Name": "PlaySimpleTrack",
@@ -38,10 +116,59 @@
         "Id": "499203162"
        }
       ]
+     },
+     {
+      "Id": "1870101637",
+      "Name": "StartBurner",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartBurner",
+      "GUID": "{C9C8832D-713F-4AFD-BB7D-10720F5D500A}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "145895899"
+       },
+       {
+        "Id": "349014912"
+       },
+       {
+        "Id": "544699631"
+       },
+       {
+        "Id": "624203877"
+       },
+       {
+        "Id": "681465565"
+       }
+      ]
+     },
+     {
+      "Id": "97110419",
+      "Name": "StopBurner",
+      "ObjectPath": "\\Events\\Default Work Unit\\StopBurner",
+      "GUID": "{9641CE6E-9C98-40BC-9C49-689D303FA1B0}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.2189703",
+      "DurationMax": "1.2189703",
+      "MediaRefs": [
+       {
+        "Id": "349014911"
+       },
+       {
+        "Id": "453131899"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "1433634401",
+      "Name": "ProximityToBurner",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\ProximityToBurner",
+      "GUID": "{34F7EC58-8D2E-41C4-931B-0DAD9DC9F158}"
      }
     ]
    }
   ],
-  "FileHash": "{26915955-6DB5-2E18-0E0D-2D6BED362E19}"
+  "FileHash": "{AF97667B-6F32-97DB-6EA2-FA1D51608F2B}"
  }
 }

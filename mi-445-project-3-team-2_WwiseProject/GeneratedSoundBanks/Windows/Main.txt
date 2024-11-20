@@ -1,6 +1,20 @@
 Event	ID	Name			Wwise Object Path	Notes
+	97110419	StopBurner			\Default Work Unit\StopBurner	
 	279474882	PlaySimpleTrack			\Default Work Unit\PlaySimpleTrack	
+	620606246	PlayObjectThunk			\Default Work Unit\PlayObjectThunk	
+	1870101637	StartBurner			\Default Work Unit\StartBurner	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	1433634401	ProximityToBurner			\Default Work Unit\ProximityToBurner	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	60181643	Object_Thunk	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\7B\{7B6F5936-9BBA-0AA1-AE02-4C12FC0BE945}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Object_Thunk		18528
+	145895899	Fire_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\F7\{F780801A-F94E-76AE-EF5C-49379362879B}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Fire_Start		37120
+	349014911	Fire_Crackle_End	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\6E\{6ED9039F-E012-A228-7E36-45852C263B7E}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Fire_Crackle_End		175764
+	349014912	Fire_Crackle_Loop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\F9\{F93CA35F-A2DC-0E87-3EB2-2A03BA27573D}.wem		\Actor-Mixer Hierarchy\Default Work Unit\FireCrackle\Fire_Crackle_Loop		2479936
+	453131899	Rocket_End	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\49\{49BC5B3F-D7F9-974E-5ED7-BFA409DA1C21}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Rocket_End		78172
 	499203162	SimpleTrack	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\1C\{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem		\Actor-Mixer Hierarchy\Default Work Unit\SimpleTrack		4300756
+	544699631	Fire_Crackle_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\FF\{FF7DB0E3-74D8-FA25-FE07-00EBAED606BD}.wem		\Actor-Mixer Hierarchy\Default Work Unit\FireCrackle\Fire_Crackle_Start		2436016
+	624203877	Rocket_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\08\{08F44921-A45A-6291-68AC-39EAEF93EF8C}.wem		\Actor-Mixer Hierarchy\Default Work Unit\RocketBurner\Rocket_Start		675600
+	681465565	Rocket_Loop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\F8\{F885DF65-C71D-20A1-6627-122E21AD281E}.wem		\Actor-Mixer Hierarchy\Default Work Unit\RocketBurner\Rocket_Loop		675600
 

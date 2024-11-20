@@ -13,8 +13,16 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID PLAYOBJECTTHUNK = 620606246U;
         static const AkUniqueID PLAYSIMPLETRACK = 279474882U;
+        static const AkUniqueID STARTBURNER = 1870101637U;
+        static const AkUniqueID STOPBURNER = 97110419U;
     } // namespace EVENTS
+
+    namespace GAME_PARAMETERS
+    {
+        static const AkUniqueID PROXIMITYTOBURNER = 1433634401U;
+    } // namespace GAME_PARAMETERS
 
     namespace BANKS
     {
