@@ -3,8 +3,11 @@
 	<UserProjectSettingsInfo>
 		<UserProjectSettings Name="" ID="{A81828CD-206A-4D65-927C-05F349792C08}">
 			<PropertyList>
-				<Property Name="AudioFilesImporter\Path" Type="string" Value="Y:\Desktop\Files\Music\Balloon Game Soundtrack\BalloonGame\"/>
+				<Property Name="AudioFilesImporter\Path" Type="string" Value="Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\SFX\"/>
 				<Property Name="Event Action List\{35B3382C-1803-4510-8917-D7A0C0FA212E}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{9641CE6E-9C98-40BC-9C49-689D303FA1B0}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{C9C8832D-713F-4AFD-BB7D-10720F5D500A}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="EventView\FilterMode1" Type="int32" Value="2"/>
 				<Property Name="EventView\FilterMode2" Type="int32" Value="2"/>
 				<Property Name="ExternalSourcesInputPath" Type="string">

@@ -5,7 +5,10 @@
 			<ChildrenList>
 				<SoundBank Name="Main" ID="{48AD9BF8-B913-43FE-9864-826F9F1E21AE}">
 					<ObjectInclusionList>
+						<ObjectRef Name="StopBurner" ID="{9641CE6E-9C98-40BC-9C49-689D303FA1B0}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="PlaySimpleTrack" ID="{35B3382C-1803-4510-8917-D7A0C0FA212E}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="StartBurner" ID="{C9C8832D-713F-4AFD-BB7D-10720F5D500A}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="PlayObjectThunk" ID="{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>

@@ -14,6 +14,82 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="PlayObjectThunk" ID="{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}">
+					<ChildrenList>
+						<Action Name="" ID="{224A193F-9AD6-4936-AE08-E30C139DA960}" ShortID="758285655">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Object_Thunk" ID="{5A73BC65-87F9-425E-B4E1-F2D269223F6D}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="StartBurner" ID="{C9C8832D-713F-4AFD-BB7D-10720F5D500A}">
+					<ChildrenList>
+						<Action Name="" ID="{05A0B19A-EC28-494C-8204-B82B7A678906}" ShortID="968793974">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fire_Start" ID="{D45402E5-D4B5-44E3-BE68-B84AF8534787}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{45FFC9A9-8EA2-45A0-8B31-30715A2548B7}" ShortID="214432033">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="RocketBurner" ID="{4E96D6EC-B996-43FD-ACAE-FB7DFFA53090}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{ED4CDA84-FCB0-414D-931D-E6F9C7E046BA}" ShortID="958986081">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="FireCrackle" ID="{21EFBD3F-A2B9-4C70-8B94-EC60C2F96B6C}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="StopBurner" ID="{9641CE6E-9C98-40BC-9C49-689D303FA1B0}">
+					<ChildrenList>
+						<Action Name="" ID="{EF33ECDF-661E-4590-93BC-DFE52BE657C5}" ShortID="901982286">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+								<Property Name="Delay" Type="Real64" Value="0.25"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fire_Crackle_Loop" ID="{052BFF74-18D4-49BD-9C21-2DE51CB53B82}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{C30C4EFB-A5CF-4E94-BCAF-A05E80E1673A}" ShortID="524195624">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+								<Property Name="Delay" Type="Real64" Value="0.25"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Rocket_Loop" ID="{4D8331B5-A745-4B78-8485-CAC14617FD5B}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{BD58A947-F3DA-44D0-950F-B1197397091B}" ShortID="958703953">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fire_Crackle_End" ID="{536B7775-E737-409F-AAA1-DBDAE5173358}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{F7887827-DEFC-4509-A3DB-E1E9FE656AFC}" ShortID="171580374">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Rocket_End" ID="{0296DA61-F728-4EDA-ABD7-1E4A2E4FF47C}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
