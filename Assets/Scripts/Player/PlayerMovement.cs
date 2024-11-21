@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using NaughtyAttributes;
 using TMPro;
+using UnityEngine.UI;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -468,6 +469,12 @@ public class PlayerMovement : MonoBehaviour
     {
         interactablePromptText.gameObject.SetActive(true);
         itemPromptText.gameObject.SetActive(true);
+    }
+
+    public void ShowTextForEndInteract(string text)
+    {
+        interactablePromptText.text = text;
+        interactablePromptText.gameObject.SetActive(true);
     }
 
     public void UpdateItemPromptText()
