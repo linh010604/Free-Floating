@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{09FA0B36-3B48-4D3B-9B39-EFABF3A27C10}" SchemaVersion="123">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{09FA0B36-3B48-4D3B-9B39-EFABF3A27C10}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{09FA0B36-3B48-4D3B-9B39-EFABF3A27C10}" PersistMode="Standalone">
+			<ChildrenList>
+				<GameParameter Name="ProximityToBurner" ID="{34F7EC58-8D2E-41C4-931B-0DAD9DC9F158}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="0"/>
+					</PropertyList>
+				</GameParameter>
+			</ChildrenList>
+		</WorkUnit>
 	</GameParameters>
 </WwiseDocument>

@@ -63,6 +63,13 @@
 					</ActiveSourceList>
 				</Sound>
 				<Sound Name="Fire_Start" ID="{D45402E5-D4B5-44E3-BE68-B84AF8534787}" ShortID="11644933">
+					<PropertyList>
+						<Property Name="Lowpass" Type="int16">
+							<ValueList>
+								<Value>44</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{541E24C5-BCF3-45C3-B2DE-38DDC5294AFC}"/>
@@ -217,7 +224,6 @@
 					<ChildrenList>
 						<Sound Name="Fire_Crackle_Start" ID="{F0E6E901-EE83-4CA6-AD03-00298E67336E}" ShortID="5835797">
 							<PropertyList>
-								<Property Name="IsVoice" Type="bool" Value="True"/>
 								<Property Name="Lowpass" Type="int16">
 									<ValueList>
 										<Value>44</Value>
@@ -244,10 +250,10 @@
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="TrimEnd" Type="Real64" Value="13.809079415325"/>
 									</PropertyList>
-									<Language>English(US)</Language>
+									<Language>SFX</Language>
 									<AudioFile>FireCrackle.wav</AudioFile>
 									<MediaIDList>
-										<MediaID ID="544699630"/>
+										<MediaID ID="544699631"/>
 									</MediaIDList>
 								</AudioFileSource>
 							</ChildrenList>
@@ -258,7 +264,6 @@
 						<Sound Name="Fire_Crackle_Loop" ID="{052BFF74-18D4-49BD-9C21-2DE51CB53B82}" ShortID="33041180">
 							<PropertyList>
 								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-								<Property Name="IsVoice" Type="bool" Value="True"/>
 								<Property Name="Lowpass" Type="int16">
 									<ValueList>
 										<Value>44</Value>
@@ -284,10 +289,10 @@
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="TrimEnd" Type="Real64" Value="14.0580411815388"/>
 									</PropertyList>
-									<Language>English(US)</Language>
+									<Language>SFX</Language>
 									<AudioFile>FireCrackle.wav</AudioFile>
 									<MediaIDList>
-										<MediaID ID="649719597"/>
+										<MediaID ID="349014912"/>
 									</MediaIDList>
 								</AudioFileSource>
 							</ChildrenList>
@@ -303,6 +308,43 @@
 							</Reference>
 							<Reference>
 								<ObjectRef Name="Fire_Crackle_Loop" ID="{052BFF74-18D4-49BD-9C21-2DE51CB53B82}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+							</Reference>
+						</ObjectList>
+						<ObjectList Name="RTPC">
+							<Reference>
+								<Local>
+									<RTPC Name="" ID="{2F80E94E-DC28-4A78-8BAD-E4C7B0AEE6BB}" ShortID="643556758">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="ProximityToBurner" ID="{34F7EC58-8D2E-41C4-931B-0DAD9DC9F158}" WorkUnitID="{09FA0B36-3B48-4D3B-9B39-EFABF3A27C10}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{AECA346B-D32E-4D6B-A0F6-188779459205}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-200</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</Local>
 							</Reference>
 						</ObjectList>
 					</ObjectLists>
@@ -347,7 +389,7 @@
 						<ActiveSource Name="FireCrackle" ID="{F8253215-FD8D-4E37-9FF1-A119143B2F85}" Platform="Linked"/>
 					</ActiveSourceList>
 				</Sound>
-				<Sound Name="Rocket_End" ID="{0296DA61-F728-4EDA-ABD7-1E4A2E4FF47C}" ShortID="288670748">
+				<Sound Name="Rocket_End" ID="{FF0DFDC7-377B-45F9-AA36-10FBFCD9F323}" ShortID="44723461">
 					<PropertyList>
 						<Property Name="Lowpass" Type="int16">
 							<ValueList>
@@ -369,9 +411,9 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<AudioFileSource Name="RocketEngine" ID="{9FB9E45B-3A91-4B8A-82F7-3E621A5DCDAC}">
+						<AudioFileSource Name="RocketEngine" ID="{52A74667-2C73-4FD7-B27D-8EAD1D09C2EC}">
 							<PropertyList>
-								<Property Name="FadeInDuration" Type="Real64" Value="0.266882107247432"/>
+								<Property Name="FadeInDuration" Type="Real64" Value="0.0970480389990661"/>
 								<Property Name="FadeOutDuration" Type="Real64" Value="0.81277686122411"/>
 								<Property Name="LoopBegin" Type="Real64" Value="0.279013112122315"/>
 								<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
@@ -381,12 +423,12 @@
 							<Language>SFX</Language>
 							<AudioFile>RocketEngine.wav</AudioFile>
 							<MediaIDList>
-								<MediaID ID="624203877"/>
+								<MediaID ID="453131899"/>
 							</MediaIDList>
 						</AudioFileSource>
 					</ChildrenList>
 					<ActiveSourceList>
-						<ActiveSource Name="RocketEngine" ID="{9FB9E45B-3A91-4B8A-82F7-3E621A5DCDAC}" Platform="Linked"/>
+						<ActiveSource Name="RocketEngine" ID="{52A74667-2C73-4FD7-B27D-8EAD1D09C2EC}" Platform="Linked"/>
 					</ActiveSourceList>
 				</Sound>
 			</ChildrenList>
