@@ -28,7 +28,7 @@ public class Climb : MonoBehaviour
         S = this;
         balloonRigid = transform.parent.transform.parent.GetComponent<Rigidbody>();
         playerRigid = PlayerMovement.GetPlayerRigid();
-        IncreaseClimb(currentSpeed);
+        //IncreaseClimb(currentSpeed);
     }
 
     // Update is called once per frame
