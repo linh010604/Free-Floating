@@ -14,7 +14,7 @@ public class SkyboxScroll : MonoBehaviour
     }
     
     float scrollNegative = -1f;
-    float scrollSpeed = 0.005f;
+    float scrollSpeed = 0;
     // Update is called once per frame
     void Update()
     {

@@ -28,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 329094965316930128}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.042145178, y: -0, z: -0, w: 0.9991116}
-  m_LocalPosition: {x: 0, y: 0, z: -22.51}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8770334131115183884}
-  m_LocalEulerAnglesHint: {x: 4.831, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &8621097956806221773
 Camera:
   m_ObjectHideFlags: 0
@@ -67,14 +67,14 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 10
-  field of view: 134.1
-  orthographic: 1
+  far clip plane: 1000
+  field of view: 80
+  orthographic: 0
   orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 1975
+    m_Bits: 30647
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -177,6 +177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8770334131115183884}
+  - component: {fileID: 2151851813592198528}
   m_Layer: 7
   m_Name: Camera Holder
   m_TagString: Untagged
@@ -201,6 +202,23 @@ Transform:
   - {fileID: 2746504509989384213}
   m_Father: {fileID: 7570701526735066428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2151851813592198528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486170630938764356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c21965a178725452aa676404cbf04701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCameras:
+  - {fileID: 8621097956806221773}
+  - {fileID: 5274639347971711108}
+  mainCameraHolder: {fileID: 486170630938764356}
+  cameraZoomTime: 1
 --- !u!1 &866380987636490909
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,8 +530,8 @@ Transform:
   m_GameObject: {fileID: 2839001968604562427}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.52, y: 8.18, z: 0}
-  m_LocalScale: {x: 0.21113625, y: 0.21113625, z: 0.21113625}
+  m_LocalPosition: {x: -0.95, y: 2.22, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6772033563249233918}
@@ -616,16 +634,20 @@ MonoBehaviour:
   jumpStrength: 8
   moveSpeed: 3
   wallAvoidanceSize: 0.05
-  wallAvoidanceHeight: 1
+  wallAvoidanceHeight: 0
   playerCollisionLayers:
     serializedVersion: 2
     m_Bits: 257
+  ladderGrabRange: 1
+  ladderClimbSpeed: 0.2
+  ladderLayerMask:
+    serializedVersion: 2
+    m_Bits: 16384
   interactablePromptText: {fileID: 7627301347100133808}
   cursorSpeed: 10
   itemPromptText: {fileID: 2067432518461770620}
   itemHolder: {fileID: 7031522548449435502}
   playerState: 0
-  playerControls: {fileID: 0}
   closeInteractable: {fileID: 0}
   activeInteractable: {fileID: 0}
   closeItem: {fileID: 0}
@@ -1486,7 +1508,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 80
   orthographic: 0
   orthographic size: 5
   m_Depth: -1

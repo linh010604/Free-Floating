@@ -454,9 +454,7 @@ MonoBehaviour:
   hookFired: 0
   cursorRange: 5
   cursorOrigin: {fileID: 8955597497197163504}
-  baseFOV: 60
-  increasedFOV: 100
-  lerpSpeedFOV: 5
+  cameraTargetZoom: -25
 --- !u!1 &7060120829220338920
 GameObject:
   m_ObjectHideFlags: 0

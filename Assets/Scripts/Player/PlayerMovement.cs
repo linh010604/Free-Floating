@@ -18,7 +18,8 @@ public class PlayerMovement : MonoBehaviour
     {
         moving,
         interacting,
-        disabled
+        disabled,
+        ladderClimbing
     }
 
     [SerializeField] private InputActionReference PauseButton;
@@ -38,6 +39,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallAvoidanceHeight = 2f;
     [SerializeField] private LayerMask playerCollisionLayers;
 
+    [Header("Ladder")]
+    [SerializeField] private float ladderGrabRange;
+    [SerializeField] private float ladderClimbSpeed;
+    [SerializeField] private LayerMask ladderLayerMask;
+
     [Header("Interaction")]
     [SerializeField] private TextMeshProUGUI interactablePromptText;
     public float cursorSpeed;
@@ -54,11 +60,16 @@ public class PlayerMovement : MonoBehaviour
     private InputActionMap movementMap;
     private InputActionMap interactMap;
     private InputActionMap disabledMap;
+    private InputActionMap ladderMap;
 
     private InputActionMap currentMap;
 
     //Movement
     private bool isGrounded;
+
+    //Ladder
+    private Ladder currentLadder;
+    private float currentLadderClimbPercent;
 
     //Interactable Range
     public Interactable closeInteractable;
@@ -88,6 +99,7 @@ public class PlayerMovement : MonoBehaviour
         movementMap = playerControls.Movement;
         interactMap = playerControls.Interacting;
         disabledMap = playerControls.Disabled;
+        ladderMap = playerControls.LadderClimbing;
 
         //sets interaction prompt text
         interactablePromptText.text = " ";
@@ -98,6 +110,9 @@ public class PlayerMovement : MonoBehaviour
     {
         //enables the moving action map, sets the state to moving
         SwitchPlayerState(ePlayerState.moving);
+
+        //overrides typical enabling since it breaks down if the state is switched while a button is being held
+        ladderMap.Enable();
     }
 
 
@@ -115,6 +130,9 @@ public class PlayerMovement : MonoBehaviour
             case ePlayerState.disabled:
                 DisabledControlRead();
                 break;
+            case ePlayerState.ladderClimbing:
+                LadderControlRead();
+                break;
         }
     }
 
@@ -126,7 +144,10 @@ public class PlayerMovement : MonoBehaviour
         //turns off the current action map, if it's set to something
         if(currentMap != null)
         {
-            currentMap.Disable();
+            if(currentMap != ladderMap)
+            {
+                currentMap.Disable();
+            }
         }
 
         //sets the playerState, sets the currentMap to the desired movement map, then enables currentMap
@@ -151,6 +172,10 @@ public class PlayerMovement : MonoBehaviour
                 playerState = ePlayerState.disabled;
                 currentMap = disabledMap;
                 currentMap.Enable();
+                break;
+            case ePlayerState.ladderClimbing:
+                playerState = ePlayerState.ladderClimbing;
+                currentMap = ladderMap;
                 break;
         }
     }
@@ -187,6 +212,16 @@ public class PlayerMovement : MonoBehaviour
         //reads left/right movement
         float leftRightMovement = movementMap.FindAction("MoveLeftRight").ReadValue<float>();
         MoveLeftRight(leftRightMovement);
+
+        if (movementMap.FindAction("ClimbUp").triggered)
+        {
+            CheckStartClimbUp();
+        }
+
+        if (movementMap.FindAction("ClimbDown").triggered)
+        {
+            CheckStartClimbDown();
+        }
     }
 
     //reads player input for the Interact actions map
@@ -244,6 +279,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //todo: put in disabled control reading
+    }
+
+    private void LadderControlRead()
+    {
+        float climb = ladderMap.FindAction("ClimbUpDown").ReadValue<float>();
+        ClimbLadder(climb);
     }
     #endregion Control Read Functions
 
@@ -368,6 +409,67 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void CheckStartClimbUp()
+    {
+        Debug.Log("checked climb up");
+        Collider[] ladderColliders = Physics.OverlapSphere(transform.position, ladderGrabRange, ladderLayerMask);
+        Ladder grabbedLadder;
+
+        foreach(Collider coll in ladderColliders)
+        {
+            if (coll.gameObject.CompareTag("Ladder"))
+            {
+                grabbedLadder = coll.gameObject.GetComponentInParent<Ladder>();
+                if(grabbedLadder != null)
+                {
+                    Debug.Log("grabbed ladder");
+                    if(coll == grabbedLadder.ladderBottomCollider)
+                    {
+                        StartClimb(grabbedLadder, true);
+                    }
+                    else
+                    {
+
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("Couldn't find a Ladder script on a grabbed ladder");
+                }
+            }
+        }
+    }
+
+    private void CheckStartClimbDown()
+    {
+        Debug.Log("checked climb down");
+        Collider[] ladderColliders = Physics.OverlapSphere(transform.position, ladderGrabRange, ladderLayerMask);
+        Ladder grabbedLadder;
+
+        foreach (Collider coll in ladderColliders)
+        {
+            if (coll.gameObject.CompareTag("Ladder"))
+            {
+                grabbedLadder = coll.gameObject.GetComponentInParent<Ladder>();
+                if (grabbedLadder != null)
+                {
+                    if (coll == grabbedLadder.ladderTopCollider)
+                    {
+                        StartClimb(grabbedLadder, false);
+                    }
+                    else
+                    {
+
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("Couldn't find a Ladder script on a grabbed ladder");
+                }
+            }
+        }
+    }
+
     #endregion Movement Action Map
 
     #region Interact Action Map
@@ -381,6 +483,30 @@ public class PlayerMovement : MonoBehaviour
     }
 
     #endregion Interact Action Map
+
+    #region Ladder Action Map
+
+    private void ClimbLadder(float dir)
+    {
+        float change = dir * ladderClimbSpeed * Time.deltaTime;
+        currentLadderClimbPercent = currentLadderClimbPercent + change;
+
+        if(currentLadderClimbPercent < 0)
+        {
+            EndClimb(true);
+            return;
+        }
+
+        if(currentLadderClimbPercent > 1)
+        {
+            EndClimb(false);
+            return;
+        }
+
+        transform.position = currentLadder.GetLadderClimbPosition(currentLadderClimbPercent);
+    }
+
+    #endregion Ladder Action Map
 
     #region Interactable/Item Range
 
@@ -523,6 +649,46 @@ public class PlayerMovement : MonoBehaviour
     }
 
     #endregion Interactable/Item Range
+
+    #region Ladder
+
+    private void StartClimb(Ladder ladderToClimb, bool bottomTrueTopFalse)
+    {
+        Debug.Log("started climb");
+        SwitchPlayerState(ePlayerState.ladderClimbing);
+        currentLadder = ladderToClimb;
+        playerRigid.isKinematic = true;
+
+        if (bottomTrueTopFalse)
+        {
+            currentLadderClimbPercent = 0.1f;
+            transform.position = currentLadder.GetLadderClimbPosition(currentLadderClimbPercent);
+        }
+        else
+        {
+            currentLadderClimbPercent = 0.9f;
+            transform.position = currentLadder.GetLadderClimbPosition(currentLadderClimbPercent);
+        }
+    }
+
+    private void EndClimb(bool bottomTrueTopFalse)
+    {
+        playerRigid.isKinematic = false;
+        SwitchPlayerState(ePlayerState.moving);
+
+        if (bottomTrueTopFalse)
+        {
+            transform.position = currentLadder.ladderExitBottom.position;
+        }
+        else
+        {
+            transform.position = currentLadder.ladderExitTop.position;
+        }
+
+        currentLadder = null;
+    }
+
+    #endregion Ladder
 
     //collision checks for grounding and jumping
     private void OnCollisionEnter(Collision collision)

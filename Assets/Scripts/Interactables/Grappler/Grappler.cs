@@ -18,9 +18,11 @@ public class Grappler : Interactable
     [SerializeField] private float cursorRange;
     [SerializeField] private Transform cursorOrigin;
     [Header("Camera")]
-    [SerializeField] private float baseFOV;
-    [SerializeField] private float increasedFOV;
-    [SerializeField] private float lerpSpeedFOV;
+    [SerializeField] private float cameraTargetZoom = -15;
+
+    [Header("Cursor")]
+    [SerializeField] private float cursorMargin;
+
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
@@ -33,16 +35,14 @@ public class Grappler : Interactable
         mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
     }
-    private void Update()
-    {
-        LerpCameraFOV();
-    }
+
     public override void PlayerStartInteraction()
     {
         base.PlayerStartInteraction();
         cursor.SetActive(true);
         cameraLerp = true;
         cursor.transform.position = hookOrigin.transform.position;
+        CameraControl.CAMERA_CONTROL.StartCameraZoom(cameraTargetZoom);
     }
 
     public override void PlayerEndInteraction()
@@ -50,22 +50,13 @@ public class Grappler : Interactable
         base.PlayerEndInteraction();
         cursor.SetActive(false);
         cameraLerp = false;
+        CameraControl.CAMERA_CONTROL.ResetCameraZoom();
     }
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
-        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
-
-
-        cursor.transform.position = cursor.transform.position + delta;
-        /*
-        if(Vector3.Distance(targetPos, cursorOrigin.transform.position) >= cursorRange)
-        {
-            targetPos = (cursorOrigin.transform.position - targetPos).normalized * cursorRange;
-        }
-        */
-        
-
+        base.ReceiveCursorDeltaInformation(playerInput);
+        MoveCursor(playerInput);
     }
 
     public override void RecieveSelectInformation(bool playerInput)
@@ -116,9 +107,23 @@ public class Grappler : Interactable
         }
     }
 
-    private void LerpCameraFOV()
+    private void MoveCursor(Vector2 playerInput)
     {
-        float targetFOV = cameraLerp ? increasedFOV: baseFOV;
-        Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, targetFOV, lerpSpeedFOV * Time.deltaTime);
+        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
+        Vector3 newPos = cursor.transform.position + delta;
+
+        Vector2 screenPoint = Camera.main.WorldToScreenPoint(newPos);
+
+        if (screenPoint.y > Camera.main.pixelHeight - cursorMargin || screenPoint.y < 0 + cursorMargin)
+        {
+            newPos.y = cursor.transform.position.y;
+        }
+
+        if (screenPoint.x > Camera.main.pixelWidth - cursorMargin || screenPoint.x < 0 + cursorMargin)
+        {
+            newPos.x = cursor.transform.position.x;
+        }
+
+        cursor.transform.position = newPos;
     }
 }
