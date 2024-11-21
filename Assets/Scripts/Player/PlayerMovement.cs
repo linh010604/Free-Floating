@@ -109,6 +109,9 @@ public class PlayerMovement : MonoBehaviour
     {
         //enables the moving action map, sets the state to moving
         SwitchPlayerState(ePlayerState.moving);
+
+        //overrides typical enabling since it breaks down if the state is switched while a button is being held
+        ladderMap.Enable();
     }
 
 
@@ -140,7 +143,10 @@ public class PlayerMovement : MonoBehaviour
         //turns off the current action map, if it's set to something
         if(currentMap != null)
         {
-            currentMap.Disable();
+            if(currentMap != ladderMap)
+            {
+                currentMap.Disable();
+            }
         }
 
         //sets the playerState, sets the currentMap to the desired movement map, then enables currentMap
@@ -169,7 +175,6 @@ public class PlayerMovement : MonoBehaviour
             case ePlayerState.ladderClimbing:
                 playerState = ePlayerState.ladderClimbing;
                 currentMap = ladderMap;
-                currentMap.Enable();
                 break;
         }
     }

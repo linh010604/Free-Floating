@@ -19,6 +19,10 @@ public class Grappler : Interactable
     [SerializeField] private Transform cursorOrigin;
     [Header("Camera")]
     [SerializeField] private float cameraTargetZoom = -15;
+
+    [Header("Cursor")]
+    [SerializeField] private float cursorMargin;
+
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
@@ -51,18 +55,8 @@ public class Grappler : Interactable
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
-        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
-
-
-        cursor.transform.position = cursor.transform.position + delta;
-        /*
-        if(Vector3.Distance(targetPos, cursorOrigin.transform.position) >= cursorRange)
-        {
-            targetPos = (cursorOrigin.transform.position - targetPos).normalized * cursorRange;
-        }
-        */
-        
-
+        base.ReceiveCursorDeltaInformation(playerInput);
+        MoveCursor(playerInput);
     }
 
     public override void RecieveSelectInformation(bool playerInput)
@@ -111,5 +105,25 @@ public class Grappler : Interactable
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         }
+    }
+
+    private void MoveCursor(Vector2 playerInput)
+    {
+        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
+        Vector3 newPos = cursor.transform.position + delta;
+
+        Vector2 screenPoint = Camera.main.WorldToScreenPoint(newPos);
+
+        if (screenPoint.y > Camera.main.pixelHeight - cursorMargin || screenPoint.y < 0 + cursorMargin)
+        {
+            newPos.y = cursor.transform.position.y;
+        }
+
+        if (screenPoint.x > Camera.main.pixelWidth - cursorMargin || screenPoint.x < 0 + cursorMargin)
+        {
+            newPos.x = cursor.transform.position.x;
+        }
+
+        cursor.transform.position = newPos;
     }
 }

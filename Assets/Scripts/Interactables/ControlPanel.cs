@@ -160,7 +160,7 @@ public class ControlPanel : Interactable
             newPos.y = cursor.transform.position.y;
         }
 
-        if(screenPoint.x > Camera.main.pixelWidth - cursorMargin || screenPoint.x < 0 + cursorMargin + 200)
+        if(screenPoint.x > Camera.main.pixelWidth - cursorMargin || screenPoint.x < 0 + cursorMargin)
         {
             newPos.x = cursor.transform.position.x;
         }
