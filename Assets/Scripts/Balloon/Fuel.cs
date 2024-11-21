@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Notes to self:
-/// UseFuel needs its own drain speed seperate from lever speed.
+/// Cleanup script. Specifically resetting attributes.
 /// 
 /// 
 /// </summary>
@@ -26,7 +26,7 @@ public class Fuel : MonoBehaviour
     Slider fuelMeter;
     /// Speed of fuel drain
     [Header("Drain speed with lever")]
-    [SerializeField] float drainSpeed = 0.00002f;
+    [SerializeField] float drainSpeed = 0.000002f;
 
     /// Speed of refuel
     [Header("Refuel Speed")]
@@ -41,10 +41,8 @@ public class Fuel : MonoBehaviour
     /// Used for lerps.
     float timeElapsed = 0f;
 
-    /// If a fall was initiated.
+    /// If a fall/decrease was initiated.
     bool speedChange = false;
-    /// If a climb was initiated
-    bool increaseInitiate = false;
 
     /// <summary>
     /// New speed applied to balloon.
@@ -72,7 +70,6 @@ public class Fuel : MonoBehaviour
         fuelMeter.maxValue = maxFuel;
         fuelMeter.value = currentFuel;
         fuelConsumeGoal = currentFuel;
-        enabled = false;
     }
 
     /// new speed for climbdd
@@ -106,8 +103,15 @@ public class Fuel : MonoBehaviour
         // Climb: Lever resetting with availible fuel
         if(speedChange)
         {
-            newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
-            Climb.SetClimb(newSpeedLerp); 
+            if(!Mathf.Approximately(newSpeedLerp, newSpeed))
+            {
+                newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
+                Climb.SetClimb(newSpeedLerp); 
+
+            } else
+            {
+                speedChange = false;
+            }
         }
 
 
@@ -118,12 +122,14 @@ public class Fuel : MonoBehaviour
         {
             if(consumeFuel)
             {
+                fuelConsumeGoal = 0;
                 consumeFuel = false;
                 //enabled = false;
             }
 
             if(increaseFuel)
             {
+                fuelIncreaseGoal = 0; // reset goal
                 increaseFuel = false;
                 consumeFuel = true;
                 //enabled = false;
@@ -180,9 +186,19 @@ public class Fuel : MonoBehaviour
             S.consumeFuel = false;
             S.currFuelSpeed = S.refuelSpeed;
             S.fuelIncreaseGoal = S.currentFuel + fuel;
-
             S.timeElapsed = 0;
-            S.enabled = true;
+            
+            S.InitiateClimb();
+        }
+        else // adding fuel over max. needs testing!!!!!!!!!!!!!!
+        {
+            S.increaseFuel = true;
+            S.consumeFuel = false;
+            S.currFuelSpeed = S.refuelSpeed;
+            S.fuelIncreaseGoal = S.maxFuel;
+            S.timeElapsed = 0;
+            
+            S.InitiateClimb();   
         }
         // } else if(S.currentFuel + fuel <= S.maxFuel)
         // {
@@ -207,7 +223,7 @@ public class Fuel : MonoBehaviour
         S.fuelConsumeGoal = 0;
         S.timeElapsed = 0;
         S.consumeFuel = true;
-        S.enabled = true;
+
         if(!S.CheckEmpty())
         {
             S.InitiateClimb();
@@ -226,16 +242,17 @@ public class Fuel : MonoBehaviour
 
     bool CheckEmpty()
     {
-        if(currentFuel < 1.5f)
+        if(currentFuel < 1f && !S.increaseFuel)
         {
             fuelConsumeGoal = 0;
             currentFuel = 0;
             timeElapsed = 0;
             InitiateFall();
+            
             return true;
         } else
         {
-             return false;
+            return false;
         }
        
     }
