@@ -18,9 +18,7 @@ public class Grappler : Interactable
     [SerializeField] private float cursorRange;
     [SerializeField] private Transform cursorOrigin;
     [Header("Camera")]
-    [SerializeField] private float baseFOV;
-    [SerializeField] private float increasedFOV;
-    [SerializeField] private float lerpSpeedFOV;
+    [SerializeField] private float cameraTargetZoom = -15;
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
@@ -33,16 +31,14 @@ public class Grappler : Interactable
         mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
     }
-    private void Update()
-    {
-        LerpCameraFOV();
-    }
+
     public override void PlayerStartInteraction()
     {
         base.PlayerStartInteraction();
         cursor.SetActive(true);
         cameraLerp = true;
         cursor.transform.position = hookOrigin.transform.position;
+        CameraControl.CAMERA_CONTROL.StartCameraZoom(cameraTargetZoom);
     }
 
     public override void PlayerEndInteraction()
@@ -50,6 +46,7 @@ public class Grappler : Interactable
         base.PlayerEndInteraction();
         cursor.SetActive(false);
         cameraLerp = false;
+        CameraControl.CAMERA_CONTROL.ResetCameraZoom();
     }
 
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
@@ -114,11 +111,5 @@ public class Grappler : Interactable
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         }
-    }
-
-    private void LerpCameraFOV()
-    {
-        float targetFOV = cameraLerp ? increasedFOV: baseFOV;
-        Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, targetFOV, lerpSpeedFOV * Time.deltaTime);
     }
 }

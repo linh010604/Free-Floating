@@ -13,6 +13,7 @@ public class ControlPanel : Interactable
     [SerializeField] private GameObject cursor;
     [SerializeField] private Transform cursorDefaultPos;
     [SerializeField] private LayerMask handleLayer;
+    [SerializeField] private float cursorMargin;
 
     [Header("HandleInteraction")]
     [SerializeField] private Transform vertDefaultPosition;
@@ -56,8 +57,7 @@ public class ControlPanel : Interactable
     public override void ReceiveCursorDeltaInformation(Vector2 playerInput)
     {
         base.ReceiveCursorDeltaInformation(playerInput);
-        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
-        cursor.transform.position = cursor.transform.position + delta;
+        MoveCursor(playerInput);
     }
 
     public override void RecieveSelectHeldInformation(bool playerInput)
@@ -146,5 +146,25 @@ public class ControlPanel : Interactable
         }
 
         return false;
+    }
+
+    private void MoveCursor(Vector2 playerInput)
+    {
+        Vector3 delta = playerInput * cursorSpeed * Time.deltaTime;
+        Vector3 newPos = cursor.transform.position + delta;
+
+        Vector2 screenPoint = Camera.main.WorldToScreenPoint(newPos);
+
+        if(screenPoint.y > Camera.main.pixelHeight - cursorMargin || screenPoint.y < 0 + cursorMargin)
+        {
+            newPos.y = cursor.transform.position.y;
+        }
+
+        if(screenPoint.x > Camera.main.pixelWidth - cursorMargin || screenPoint.x < 0 + cursorMargin + 200)
+        {
+            newPos.x = cursor.transform.position.x;
+        }
+
+        cursor.transform.position = newPos;
     }
 }

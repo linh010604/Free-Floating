@@ -177,6 +177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8770334131115183884}
+  - component: {fileID: 2151851813592198528}
   m_Layer: 7
   m_Name: Camera Holder
   m_TagString: Untagged
@@ -201,6 +202,21 @@ Transform:
   - {fileID: 2746504509989384213}
   m_Father: {fileID: 7570701526735066428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2151851813592198528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 486170630938764356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c21965a178725452aa676404cbf04701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainCameras:
+  - {fileID: 8621097956806221773}
+  - {fileID: 5274639347971711108}
 --- !u!1 &866380987636490909
 GameObject:
   m_ObjectHideFlags: 0
@@ -620,12 +636,16 @@ MonoBehaviour:
   playerCollisionLayers:
     serializedVersion: 2
     m_Bits: 257
+  ladderGrabRange: 0
+  ladderClimbSpeed: 0
+  ladderLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
   interactablePromptText: {fileID: 7627301347100133808}
   cursorSpeed: 10
   itemPromptText: {fileID: 2067432518461770620}
   itemHolder: {fileID: 7031522548449435502}
   playerState: 0
-  playerControls: {fileID: 0}
   closeInteractable: {fileID: 0}
   activeInteractable: {fileID: 0}
   closeItem: {fileID: 0}

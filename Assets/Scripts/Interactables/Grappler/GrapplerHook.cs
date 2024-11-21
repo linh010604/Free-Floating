@@ -56,6 +56,7 @@ public class GrapplerHook : MonoBehaviour
         dir.z = 0;
         dir.Normalize();
         dir = dir * hookSpeed;
+        hasCrate = false;
 
         myRigid.isKinematic = false;
         myRigid.AddForce(dir, ForceMode.Impulse);

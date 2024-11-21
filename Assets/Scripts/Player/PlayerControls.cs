@@ -62,6 +62,24 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ClimbUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""0eaedb34-8f91-4764-be15-e507833b0052"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ClimbDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""ce84c7cf-3a32-4b7f-a598-e37c25e87091"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -128,6 +146,28 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Pickup"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0dfc4001-dbf3-43b7-804d-c92cb1baa9b1"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ClimbUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""830a4cbd-c2a1-4da1-aac8-c035c893d873"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ClimbDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -262,6 +302,56 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""LadderClimbing"",
+            ""id"": ""530c1bbd-c659-4659-b591-371e31a7fdb5"",
+            ""actions"": [
+                {
+                    ""name"": ""ClimbUpDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""5c2a11ee-3f6c-43b4-a53d-e66283279980"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""0ec9516c-399e-48b6-9fb5-b8a5a54b2b37"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ClimbUpDown"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""303b27ba-fd85-4acf-a5a2-61bf4c34ed75"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ClimbUpDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""b7eccc19-5ee0-4f41-814e-aa163a697e7e"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ClimbUpDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -272,6 +362,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Movement_Jump = m_Movement.FindAction("Jump", throwIfNotFound: true);
         m_Movement_Interact = m_Movement.FindAction("Interact", throwIfNotFound: true);
         m_Movement_Pickup = m_Movement.FindAction("Pickup", throwIfNotFound: true);
+        m_Movement_ClimbUp = m_Movement.FindAction("ClimbUp", throwIfNotFound: true);
+        m_Movement_ClimbDown = m_Movement.FindAction("ClimbDown", throwIfNotFound: true);
         // Interacting
         m_Interacting = asset.FindActionMap("Interacting", throwIfNotFound: true);
         m_Interacting_EndInteract = m_Interacting.FindAction("EndInteract", throwIfNotFound: true);
@@ -285,6 +377,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // Ship
         m_Ship = asset.FindActionMap("Ship", throwIfNotFound: true);
         m_Ship_LeverPull = m_Ship.FindAction("LeverPull", throwIfNotFound: true);
+        // LadderClimbing
+        m_LadderClimbing = asset.FindActionMap("LadderClimbing", throwIfNotFound: true);
+        m_LadderClimbing_ClimbUpDown = m_LadderClimbing.FindAction("ClimbUpDown", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -350,6 +445,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Movement_Jump;
     private readonly InputAction m_Movement_Interact;
     private readonly InputAction m_Movement_Pickup;
+    private readonly InputAction m_Movement_ClimbUp;
+    private readonly InputAction m_Movement_ClimbDown;
     public struct MovementActions
     {
         private @PlayerControls m_Wrapper;
@@ -358,6 +455,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         public InputAction @Jump => m_Wrapper.m_Movement_Jump;
         public InputAction @Interact => m_Wrapper.m_Movement_Interact;
         public InputAction @Pickup => m_Wrapper.m_Movement_Pickup;
+        public InputAction @ClimbUp => m_Wrapper.m_Movement_ClimbUp;
+        public InputAction @ClimbDown => m_Wrapper.m_Movement_ClimbDown;
         public InputActionMap Get() { return m_Wrapper.m_Movement; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -379,6 +478,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Pickup.started += instance.OnPickup;
             @Pickup.performed += instance.OnPickup;
             @Pickup.canceled += instance.OnPickup;
+            @ClimbUp.started += instance.OnClimbUp;
+            @ClimbUp.performed += instance.OnClimbUp;
+            @ClimbUp.canceled += instance.OnClimbUp;
+            @ClimbDown.started += instance.OnClimbDown;
+            @ClimbDown.performed += instance.OnClimbDown;
+            @ClimbDown.canceled += instance.OnClimbDown;
         }
 
         private void UnregisterCallbacks(IMovementActions instance)
@@ -395,6 +500,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Pickup.started -= instance.OnPickup;
             @Pickup.performed -= instance.OnPickup;
             @Pickup.canceled -= instance.OnPickup;
+            @ClimbUp.started -= instance.OnClimbUp;
+            @ClimbUp.performed -= instance.OnClimbUp;
+            @ClimbUp.canceled -= instance.OnClimbUp;
+            @ClimbDown.started -= instance.OnClimbDown;
+            @ClimbDown.performed -= instance.OnClimbDown;
+            @ClimbDown.canceled -= instance.OnClimbDown;
         }
 
         public void RemoveCallbacks(IMovementActions instance)
@@ -604,12 +715,60 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         }
     }
     public ShipActions @Ship => new ShipActions(this);
+
+    // LadderClimbing
+    private readonly InputActionMap m_LadderClimbing;
+    private List<ILadderClimbingActions> m_LadderClimbingActionsCallbackInterfaces = new List<ILadderClimbingActions>();
+    private readonly InputAction m_LadderClimbing_ClimbUpDown;
+    public struct LadderClimbingActions
+    {
+        private @PlayerControls m_Wrapper;
+        public LadderClimbingActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @ClimbUpDown => m_Wrapper.m_LadderClimbing_ClimbUpDown;
+        public InputActionMap Get() { return m_Wrapper.m_LadderClimbing; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(LadderClimbingActions set) { return set.Get(); }
+        public void AddCallbacks(ILadderClimbingActions instance)
+        {
+            if (instance == null || m_Wrapper.m_LadderClimbingActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_LadderClimbingActionsCallbackInterfaces.Add(instance);
+            @ClimbUpDown.started += instance.OnClimbUpDown;
+            @ClimbUpDown.performed += instance.OnClimbUpDown;
+            @ClimbUpDown.canceled += instance.OnClimbUpDown;
+        }
+
+        private void UnregisterCallbacks(ILadderClimbingActions instance)
+        {
+            @ClimbUpDown.started -= instance.OnClimbUpDown;
+            @ClimbUpDown.performed -= instance.OnClimbUpDown;
+            @ClimbUpDown.canceled -= instance.OnClimbUpDown;
+        }
+
+        public void RemoveCallbacks(ILadderClimbingActions instance)
+        {
+            if (m_Wrapper.m_LadderClimbingActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(ILadderClimbingActions instance)
+        {
+            foreach (var item in m_Wrapper.m_LadderClimbingActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_LadderClimbingActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public LadderClimbingActions @LadderClimbing => new LadderClimbingActions(this);
     public interface IMovementActions
     {
         void OnMoveLeftRight(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
         void OnInteract(InputAction.CallbackContext context);
         void OnPickup(InputAction.CallbackContext context);
+        void OnClimbUp(InputAction.CallbackContext context);
+        void OnClimbDown(InputAction.CallbackContext context);
     }
     public interface IInteractingActions
     {
@@ -627,5 +786,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     public interface IShipActions
     {
         void OnLeverPull(InputAction.CallbackContext context);
+    }
+    public interface ILadderClimbingActions
+    {
+        void OnClimbUpDown(InputAction.CallbackContext context);
     }
 }
