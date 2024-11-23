@@ -304,6 +304,34 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             ]
         },
         {
+            ""name"": ""RopePull"",
+            ""id"": ""cf11d619-c7a2-41aa-ad89-e2eef4e5b6d5"",
+            ""actions"": [
+                {
+                    ""name"": ""RopePull"",
+                    ""type"": ""Button"",
+                    ""id"": ""e593bbbc-3ef0-4268-ab26-602dbd24b7da"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""b888f370-10ec-4826-bcbe-94e8f7e0d640"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RopePull"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
             ""name"": ""LadderClimbing"",
             ""id"": ""530c1bbd-c659-4659-b591-371e31a7fdb5"",
             ""actions"": [
@@ -377,6 +405,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // Ship
         m_Ship = asset.FindActionMap("Ship", throwIfNotFound: true);
         m_Ship_LeverPull = m_Ship.FindAction("LeverPull", throwIfNotFound: true);
+        // RopePull
+        m_RopePull = asset.FindActionMap("RopePull", throwIfNotFound: true);
+        m_RopePull_RopePull = m_RopePull.FindAction("RopePull", throwIfNotFound: true);
         // LadderClimbing
         m_LadderClimbing = asset.FindActionMap("LadderClimbing", throwIfNotFound: true);
         m_LadderClimbing_ClimbUpDown = m_LadderClimbing.FindAction("ClimbUpDown", throwIfNotFound: true);
@@ -716,6 +747,52 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     }
     public ShipActions @Ship => new ShipActions(this);
 
+    // RopePull
+    private readonly InputActionMap m_RopePull;
+    private List<IRopePullActions> m_RopePullActionsCallbackInterfaces = new List<IRopePullActions>();
+    private readonly InputAction m_RopePull_RopePull;
+    public struct RopePullActions
+    {
+        private @PlayerControls m_Wrapper;
+        public RopePullActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @RopePull => m_Wrapper.m_RopePull_RopePull;
+        public InputActionMap Get() { return m_Wrapper.m_RopePull; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(RopePullActions set) { return set.Get(); }
+        public void AddCallbacks(IRopePullActions instance)
+        {
+            if (instance == null || m_Wrapper.m_RopePullActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_RopePullActionsCallbackInterfaces.Add(instance);
+            @RopePull.started += instance.OnRopePull;
+            @RopePull.performed += instance.OnRopePull;
+            @RopePull.canceled += instance.OnRopePull;
+        }
+
+        private void UnregisterCallbacks(IRopePullActions instance)
+        {
+            @RopePull.started -= instance.OnRopePull;
+            @RopePull.performed -= instance.OnRopePull;
+            @RopePull.canceled -= instance.OnRopePull;
+        }
+
+        public void RemoveCallbacks(IRopePullActions instance)
+        {
+            if (m_Wrapper.m_RopePullActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IRopePullActions instance)
+        {
+            foreach (var item in m_Wrapper.m_RopePullActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_RopePullActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public RopePullActions @RopePull => new RopePullActions(this);
+
     // LadderClimbing
     private readonly InputActionMap m_LadderClimbing;
     private List<ILadderClimbingActions> m_LadderClimbingActionsCallbackInterfaces = new List<ILadderClimbingActions>();
@@ -786,6 +863,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     public interface IShipActions
     {
         void OnLeverPull(InputAction.CallbackContext context);
+    }
+    public interface IRopePullActions
+    {
+        void OnRopePull(InputAction.CallbackContext context);
     }
     public interface ILadderClimbingActions
     {

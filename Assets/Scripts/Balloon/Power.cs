@@ -164,6 +164,23 @@ public class Power : Interactable
         }
     }
 
+    /// <summary>
+    /// Turn off ability to use lever.
+    /// Temp fix for making it so you cannot use lever while rope pulling.
+    /// </summary>
+    /// <param name="state"></param>
+    public void EnableInteraction(bool state)
+    {
+        if(state)
+        {
+             canInteract = true;
+        }
+        else
+        {
+            canInteract = false;
+        }
+    }
+
 }
 
     
