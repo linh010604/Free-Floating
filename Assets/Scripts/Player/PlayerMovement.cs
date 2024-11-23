@@ -138,7 +138,7 @@ public class PlayerMovement : MonoBehaviour
 
     #region Action Map Control
 
-    private void SwitchPlayerState(ePlayerState targetPlayerState)
+    public void SwitchPlayerState(ePlayerState targetPlayerState)
     {
         Debug.Log("Switching Player State to " + targetPlayerState);
         //turns off the current action map, if it's set to something
@@ -177,6 +177,7 @@ public class PlayerMovement : MonoBehaviour
                 playerState = ePlayerState.ladderClimbing;
                 currentMap = ladderMap;
                 break;
+        
         }
     }
 
@@ -712,4 +713,17 @@ public class PlayerMovement : MonoBehaviour
     {
         return PLAYER_MOVEMENT.playerRigid;
     }
+
+    /// <summary>
+    /// Added by Jay! I'm using this to set the player speed during the rope pull.
+    /// </summary>
+    public static void SetPlayerSpeed(float newSpeed)
+    {
+        PLAYER_MOVEMENT.moveSpeed = newSpeed;
+    }
+    public static float GetPlayerSpeed()
+    {
+        return PLAYER_MOVEMENT.moveSpeed;
+    }
+    /// need something that lets me turn off player interactrer!
 }

@@ -147,4 +147,9 @@ public class Interacter : MonoBehaviour
         }
     }
     */
+
+    public void StopDetection()
+    {
+        enabled = false;
+    }
 }

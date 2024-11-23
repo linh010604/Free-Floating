@@ -282,6 +282,34 @@
             ]
         },
         {
+            "name": "RopePull",
+            "id": "cf11d619-c7a2-41aa-ad89-e2eef4e5b6d5",
+            "actions": [
+                {
+                    "name": "RopePull",
+                    "type": "Button",
+                    "id": "e593bbbc-3ef0-4268-ab26-602dbd24b7da",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "b888f370-10ec-4826-bcbe-94e8f7e0d640",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RopePull",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
             "name": "LadderClimbing",
             "id": "530c1bbd-c659-4659-b591-371e31a7fdb5",
             "actions": [
