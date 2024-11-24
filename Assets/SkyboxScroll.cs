@@ -25,7 +25,7 @@ public class SkyboxScroll : MonoBehaviour
 
     static public void ReverseScroll()
     {
-        S.scrollSpeed = 0.002f;
+        S.scrollSpeed = 0.0035f;
         S.scrollNegative = 1f;
     }
 
@@ -33,6 +33,16 @@ public class SkyboxScroll : MonoBehaviour
     {
         S.scrollSpeed = 0.005f;
         S.scrollNegative = -1f;
+    }
+
+    static public void IncreaseScrolll(float increase)
+    {
+        S.scrollSpeed += increase;
+    }
+
+    static public void DecreaseScroll(float decrease)
+    {
+        S.scrollSpeed -= decrease;
     }
 }
 

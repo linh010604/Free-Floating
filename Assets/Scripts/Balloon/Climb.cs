@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Climb : MonoBehaviour
@@ -20,21 +21,37 @@ public class Climb : MonoBehaviour
 
     [Header("Min climb speed")]
     [SerializeField] float minSpeed = -50f;
+
+    /// Starting climb for resets
+    float startClimb;
+
+    /// <summary>
+    /// Text displaying balloon speed.
+    /// </summary>
+    TMP_Text speedTxt;
     
 
     // Start is called before the first frame update
     void Start()
     {
         S = this;
+        startClimb = currentSpeed;
         balloonRigid = transform.parent.transform.parent.GetComponent<Rigidbody>();
         playerRigid = PlayerMovement.GetPlayerRigid();
+        speedTxt = GetComponentInChildren<TMP_Text>();
         //IncreaseClimb(currentSpeed);
     }
 
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log(balloonRigid.velocity);
+        if(currentSpeed < 0)
+        {
+            speedTxt.text = "0";
+        } else
+        {
+        speedTxt.text = currentSpeed.ToString("F1");
+        }
     }
 
     /// <summary>
@@ -88,6 +105,17 @@ public class Climb : MonoBehaviour
         Vector3 balloonVelocity = S.balloonRigid.velocity;
         balloonVelocity.y = velocity;
         S.balloonRigid.velocity = balloonVelocity;
+    }
+
+    /// <summary>
+    /// Get the climb speed the balloon begins with.
+    /// </summary>
+    /// <returns>
+    /// Starting climb
+    /// </returns>
+    public static float GetStartClimb()
+    {
+        return S.startClimb;
     }
 
 

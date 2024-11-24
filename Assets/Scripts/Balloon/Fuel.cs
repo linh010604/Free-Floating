@@ -103,18 +103,25 @@ public class Fuel : MonoBehaviour
         // Climb: Lever resetting with availible fuel
         if(speedChange)
         {
-            // so overheat meter can add speed without it being reset here
-            // if(Climb.GetClimb() < newSpeed)
-            // {
-            //     Climb.SetClimb(newSpeed);
-            // } 
+            CamShake.shakecamera();
+            //so overheat meter can add speed without it being reset here. hardcoded
 
-            // else if(Climb.GetClimb() > newSpeed)
-            // {
-            //     Climb.SetClimb(newSpeed);
-            // }
 
-            Climb.SetClimb(newSpeed);
+            if(newSpeed > oldSpeed)
+            {
+                Climb.SetClimb(newSpeed);
+            }
+
+
+            if(newSpeed < oldSpeed)
+            {
+                Climb.SetClimb(oldSpeed);
+            }
+
+            if(newSpeed == -5)
+            {
+                Climb.SetClimb(newSpeed);
+            } 
             speedChange = false;
             // if(!Mathf.Approximately(newSpeedLerp, newSpeed))
             // {
@@ -237,7 +244,7 @@ public class Fuel : MonoBehaviour
         S.timeElapsed = 0;
         S.consumeFuel = true;
 
-        if(!S.CheckEmpty())
+        if(S.currentFuel > 1f)
         {
             S.InitiateClimb();
         }
@@ -253,25 +260,36 @@ public class Fuel : MonoBehaviour
         S.InitiateFall();
     }
 
+
+    // so empty functionality only triggered once, needs refactor of seperate isEmptyFunction
+    bool emptyInit = true;
     bool CheckEmpty()
     {
-        if(currentFuel < 1f && !S.increaseFuel)
+        if(currentFuel < 1f && !S.increaseFuel && emptyInit)
         {
             fuelConsumeGoal = 0;
             currentFuel = 0;
             timeElapsed = 0;
+            emptyInit = false;
             InitiateFall();
             
             return true;
-        } else
+        }
+        
+        else if(currentFuel > 1f)
         {
+            emptyInit = true;
             return false;
         }
+        return false; // this should never be hit. REFACTOR
        
     }
 
+    // float to catch the speed before fall
+    float oldSpeed;
     void InitiateFall()
     {
+        oldSpeed = Climb.GetClimb();
         timeElapsed = 0;
         speedChange = true;
         timeElapsed2 = 0f;
@@ -298,6 +316,15 @@ public class Fuel : MonoBehaviour
     static public bool ConsumingFuel()
     {
         return S.consumeFuel;
+    }
+
+    static public bool FuelIsEmpty()
+    {
+        if(S.currentFuel < 1f)
+        {
+            return true;
+        }
+        return false;
     }
 
 

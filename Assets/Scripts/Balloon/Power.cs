@@ -142,7 +142,7 @@ public class Power : Interactable
         float angleDiff2 = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
         if(angleDiff2 > 5 && leverResetting)
         {
-            Debug.Log("FIGHT me!");
+            //Debug.Log("FIGHT me!");
             leverTrans.Rotate(0,0, -rotSpeed);
         } else
         {
