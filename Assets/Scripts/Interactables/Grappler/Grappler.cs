@@ -104,11 +104,14 @@ public class Grappler : Interactable
         Altitude altitude = FindAnyObjectByType<Altitude>();
         float maxAltitude = altitude.GetMaxAltitude();
         float currentAltitude = altitude.GetCurrentAltitude();
-
+        Debug.Log(currentAltitude);
+        Debug.Log(maxAltitude);
+        Debug.Log(maxAltitude*.66f);
         if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .66f))
         {
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+            Debug.Log("1");
         }
         else if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .33f))
         {
@@ -117,17 +120,20 @@ public class Grappler : Interactable
             {
                 PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                Debug.Log("2");
             }
             else
             {
                 PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                Debug.Log("2");
             }
         }
         else if (grapplerHookScript.hasCrate)
         {
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+            Debug.Log("3");
         }
     }
 

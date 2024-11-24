@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 25edb4acb1c76459ab742bcb9ee84acb, type: 2}
+  - {fileID: 2100000, guid: ffd637bbcfea8ca45b29f1b27d630409, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 349e740dc5ce04963b547473371a0450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemType: 0
-  pickupPromptText: Press "F" to pick up Wood
-  dropPromptText: Press "F" to drop Wood
+  itemType: 1
+  pickupPromptText: Press "F" to pick up Scrap
+  dropPromptText: Press "F" to drop Scrap
   itemRigid: {fileID: 5019479342473996290}

@@ -16,10 +16,12 @@ public class InventoryManager : MonoBehaviour
 
     [Header("Text Panels")]
     [SerializeField] private TextMeshProUGUI woodTextPanel;
+    [SerializeField] private TextMeshProUGUI scrapTextPanel;
     [SerializeField] private TextMeshProUGUI coalTextPanel;
 
     [Header("Prefixes")]
     [SerializeField] private string woodTextPrefix;
+    [SerializeField] private string scrapTextPrefix;
     [SerializeField] private string coalTextPrefix;
 
     [Header("Prefabs")]
@@ -29,6 +31,7 @@ public class InventoryManager : MonoBehaviour
 
     //item totals
     [HideInInspector] public int woodCount;
+    [HideInInspector] public int scrapCount;
     [HideInInspector] public int coalCount;
 
     private void Awake()
@@ -42,6 +45,7 @@ public class InventoryManager : MonoBehaviour
             Debug.LogWarning("There are two InventoryManagers in the scene. Ignoring the one on " + this.gameObject);
         }
         woodTextPanel.text = woodTextPrefix + " " + woodCount;
+        scrapTextPanel.text = scrapTextPrefix + " " + scrapCount;
         coalTextPanel.text = coalTextPrefix + " " + coalCount;
     }
 
@@ -52,6 +56,10 @@ public class InventoryManager : MonoBehaviour
             case eItemType.wood:
                 woodCount = woodCount + numberToChange;
                 woodTextPanel.text = new string(woodTextPrefix + " " + woodCount);
+                break;
+            case eItemType.scrap:
+                scrapCount = scrapCount + numberToChange;
+                scrapTextPanel.text = new string(scrapTextPrefix + " " + scrapCount);
                 break;
             case eItemType.coal:
                 coalCount = coalCount + numberToChange;
@@ -66,6 +74,15 @@ public class InventoryManager : MonoBehaviour
         {
             case eItemType.wood:
                 if(numberToCheck >= woodCount)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            case eItemType.scrap:
+                if(numberToCheck >= scrapCount)
                 {
                     return true;
                 }
