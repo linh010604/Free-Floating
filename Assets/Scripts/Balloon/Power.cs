@@ -113,9 +113,9 @@ public class Power : Interactable
             PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Disable();
         }
         
-        float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, fullPullRotation));
+        float angleDiff1 = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, fullPullRotation));
 
-        if(angleDifference > 5 && canPull)
+        if(angleDiff1 > 5 && canPull)
         {
             leverTrans.Rotate(0,0, rotSpeed);
         } else
@@ -139,8 +139,8 @@ public class Power : Interactable
 
     void ReleasingLeverCheck(float rotSpeed)
     {
-        float angleDifference = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
-        if(angleDifference > 5 && leverResetting)
+        float angleDiff2 = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
+        if(angleDiff2 > 5 && leverResetting)
         {
             Debug.Log("FIGHT me!");
             leverTrans.Rotate(0,0, -rotSpeed);

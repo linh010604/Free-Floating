@@ -83,7 +83,7 @@ public class Climb : MonoBehaviour
     {
         S.currentSpeed = speed;
         float velocity = speed / 25f; // Convert speed to velocity.
-        Debug.Log("NEW VEL IS" + velocity);
+        //Debug.Log("NEW VEL IS" + velocity);
 
         Vector3 balloonVelocity = S.balloonRigid.velocity;
         balloonVelocity.y = velocity;

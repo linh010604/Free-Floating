@@ -103,15 +103,28 @@ public class Fuel : MonoBehaviour
         // Climb: Lever resetting with availible fuel
         if(speedChange)
         {
-            if(!Mathf.Approximately(newSpeedLerp, newSpeed))
-            {
-                newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
-                Climb.SetClimb(newSpeedLerp); 
+            // so overheat meter can add speed without it being reset here
+            // if(Climb.GetClimb() < newSpeed)
+            // {
+            //     Climb.SetClimb(newSpeed);
+            // } 
 
-            } else
-            {
-                speedChange = false;
-            }
+            // else if(Climb.GetClimb() > newSpeed)
+            // {
+            //     Climb.SetClimb(newSpeed);
+            // }
+
+            Climb.SetClimb(newSpeed);
+            speedChange = false;
+            // if(!Mathf.Approximately(newSpeedLerp, newSpeed))
+            // {
+            //     newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
+            //     Climb.SetClimb(newSpeedLerp); 
+
+            // } else
+            // {
+            //     speedChange = false;
+            // }
         }
 
 
@@ -280,6 +293,11 @@ public class Fuel : MonoBehaviour
     static public float GetCurrentFuel()
     {
         return S.currentFuel;
+    }
+
+    static public bool ConsumingFuel()
+    {
+        return S.consumeFuel;
     }
 
 
