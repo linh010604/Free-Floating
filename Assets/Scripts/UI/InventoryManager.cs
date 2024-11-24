@@ -10,6 +10,7 @@ public class InventoryManager : MonoBehaviour
     public enum eItemType
     {
         wood,
+        scrap,
         coal
     }
 
@@ -23,6 +24,7 @@ public class InventoryManager : MonoBehaviour
 
     [Header("Prefabs")]
     public GameObject woodItemPrefab;
+    public GameObject scrapItemPrefab;
     public GameObject coalItemPrefab;
 
     //item totals
@@ -93,6 +95,9 @@ public class InventoryManager : MonoBehaviour
         {
             case eItemType.wood:
                 item = Instantiate<GameObject>(woodItemPrefab);
+                break;
+            case eItemType.scrap:
+                item = Instantiate<GameObject>(scrapItemPrefab);
                 break;
             case eItemType.coal:
                 item = Instantiate<GameObject>(coalItemPrefab);

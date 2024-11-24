@@ -104,4 +104,13 @@ public class Altitude : MonoBehaviour
         }
 
     }
+
+    public float GetCurrentAltitude()
+    {
+        return currentAltitude;
+    }
+    public float GetMaxAltitude()
+    {
+        return maxAltitude;
+    }
 }

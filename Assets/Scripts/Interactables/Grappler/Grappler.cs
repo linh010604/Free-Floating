@@ -100,7 +100,31 @@ public class Grappler : Interactable
         grapplerHook.transform.position = hookOrigin.transform.position;
         grapplerHook.transform.rotation = hookOrigin.transform.rotation;
         hookFired = false;
-        if (grapplerHookScript.hasCrate)
+
+        Altitude altitude = FindAnyObjectByType<Altitude>();
+        float maxAltitude = altitude.GetMaxAltitude();
+        float currentAltitude = altitude.GetCurrentAltitude();
+
+        if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .66f))
+        {
+            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
+            PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+        }
+        else if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .33f))
+        {
+            float x = Random.value < 0.5f ? -1 : 1;
+            if (x == -1)
+            {
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+                PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+            }
+            else
+            {
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
+                PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+            }
+        }
+        else if (grapplerHookScript.hasCrate)
         {
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
