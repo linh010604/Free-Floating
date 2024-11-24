@@ -199,6 +199,10 @@ public class Fuel : MonoBehaviour
     /// </param>
     static public void Refuel(float fuel)
     {
+        if(S.currentFuel < 1)
+        {
+            S.InitiateClimb();
+        }
 
         if((S.currentFuel + fuel) <= S.maxFuel)
         {
@@ -207,8 +211,7 @@ public class Fuel : MonoBehaviour
             S.currFuelSpeed = S.refuelSpeed;
             S.fuelIncreaseGoal = S.currentFuel + fuel;
             S.timeElapsed = 0;
-            
-            S.InitiateClimb();
+
         }
         else // adding fuel over max. needs testing!!!!!!!!!!!!!!
         {
@@ -218,7 +221,6 @@ public class Fuel : MonoBehaviour
             S.fuelIncreaseGoal = S.maxFuel;
             S.timeElapsed = 0;
             
-            S.InitiateClimb();   
         }
         // } else if(S.currentFuel + fuel <= S.maxFuel)
         // {
