@@ -131,9 +131,19 @@ public class Grappler : Interactable
         }
         else if (grapplerHookScript.hasCrate)
         {
-            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
-            PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
-            Debug.Log("3");
+            float y = Random.value < 0.5f ? -1 : 1;
+            if (y == -1)
+            {
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+                PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                Debug.Log("2");
+            }
+            else
+            {
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.coal);
+                PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                Debug.Log("2");
+            }
         }
     }
 

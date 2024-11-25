@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.5814167, y: 1.08, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.619733, y: 0.8696, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2115935783883771344}
@@ -105,8 +105,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9999998, y: 0.99999976, z: 2.055376}
+  m_Center: {x: 0, y: 0, z: -0.5276882}
 --- !u!114 &-5229760494226169608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,8 +123,8 @@ MonoBehaviour:
   interactionPrompt: Press "E" to Deposit Held Item
   stopInteractionPrompt: 
   needsEmptyHands: 0
-  needsFullHands: 0
-  itemsAccepted: 
+  needsFullHands: 1
+  itemsAccepted: 0000000001000000
   simpleInteractable: 1
   interactCooldownTime: 0.5
   canInteract: 0
