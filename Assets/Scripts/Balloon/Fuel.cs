@@ -5,10 +5,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UI;
 
 /// <summary>
-/// Notes to self:
-/// Cleanup script. Specifically resetting attributes.
-/// 
-/// 
+/// Fuel script for the ship system.
 /// </summary>
 public class Fuel : MonoBehaviour
 {
@@ -26,20 +23,11 @@ public class Fuel : MonoBehaviour
     Slider fuelMeter;
     /// Speed of fuel drain
     [Header("Drain speed with lever")]
-    [SerializeField] float drainSpeed = 0.000002f;
+    [SerializeField] float drainSpeed = 2;
 
-    /// Speed of refuel
-    [Header("Refuel Speed")]
+    /// Time it takes (in secondds) for the ship to refuel to a goal value
+    [Header("Time to refuel")]
     [SerializeField] float refuelSpeed = 1f;
-
-
-    /// <summary>
-    /// Dynamically adjusted drain/refuel speed.
-    /// </summary>
-    private float currFuelSpeed;
-
-    /// Used for lerps.
-    float timeElapsed = 0f;
 
     /// If a fall/decrease was initiated.
     bool speedChange = false;
@@ -72,93 +60,19 @@ public class Fuel : MonoBehaviour
         fuelConsumeGoal = currentFuel;
     }
 
-    /// new speed for climbdd
-    float newSpeedLerp = 0f;
-    /// how fast new speed is reached
-    float newSpeedspeed = 1f;
-
-    float timeElapsed2 = 0f;
+    
     void Update()
     {
         CheckEmpty();
-        
-        timeElapsed += Time.deltaTime;
-        timeElapsed2 += Time.deltaTime;
-
-        // Update our current fuel and meter in ship gradually at same time.
+        DetectSpeedChange();
         if(consumeFuel)
         {
-            currentFuel = Mathf.Lerp(currentFuel, fuelConsumeGoal, timeElapsed * drainSpeed);
-            fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelConsumeGoal, timeElapsed * drainSpeed);
+            ConsumeFuelLerp();
         } 
         else if(increaseFuel)
         {
-            currentFuel = Mathf.Lerp(currentFuel, fuelIncreaseGoal, timeElapsed * refuelSpeed);
-            fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelIncreaseGoal, timeElapsed * refuelSpeed);
+            IncreaseFuelLerp();
         }
-
-
-        // If a speed change is detected, i.e:
-        // Fall: Lever fully reset, out of fuel
-        // Climb: Lever resetting with availible fuel
-        if(speedChange)
-        {
-            CamShake.shakecamera();
-            //so overheat meter can add speed without it being reset here. hardcoded
-
-
-            if(newSpeed > oldSpeed)
-            {
-                Climb.SetClimb(newSpeed);
-            }
-
-
-            if(newSpeed < oldSpeed)
-            {
-                Climb.SetClimb(oldSpeed);
-            }
-
-            if(newSpeed == -5)
-            {
-                Climb.SetClimb(newSpeed);
-            } 
-            speedChange = false;
-            // if(!Mathf.Approximately(newSpeedLerp, newSpeed))
-            // {
-            //     newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), newSpeed, timeElapsed2 * newSpeedspeed);
-            //     Climb.SetClimb(newSpeedLerp); 
-
-            // } else
-            // {
-            //     speedChange = false;
-            // }
-        }
-
-
-
-        // may need float approx == to nearest decimal place so not stuck at 0.999...
-        // After fuel is done being added/reduced, disable this mono.
-        if(fuelMeter.value == fuelConsumeGoal || fuelMeter.value == fuelIncreaseGoal)
-        {
-            if(consumeFuel)
-            {
-                fuelConsumeGoal = 0;
-                consumeFuel = false;
-                //enabled = false;
-            }
-
-            if(increaseFuel)
-            {
-                fuelIncreaseGoal = 0; // reset goal
-                increaseFuel = false;
-                consumeFuel = true;
-                //enabled = false;
-            }
-        }
-
-
-
-
     }
 
     /// <summary>
@@ -176,18 +90,14 @@ public class Fuel : MonoBehaviour
         if(S.currentFuel - fuel >= 1)
         {
             S.fuelConsumeGoal -= fuel;
-            S.timeElapsed = 0;
-            S.enabled = true;
         }
          else
         {
             // Ran out of fuel!
             S.fuelConsumeGoal = 0;
-            S.timeElapsed = 0;
             S.speedChange = true;
             S.newSpeed = -5;
             SkyboxScroll.ReverseScroll();
-            S.enabled = true;
         }
     }
 
@@ -208,29 +118,14 @@ public class Fuel : MonoBehaviour
         {
             S.increaseFuel = true;
             S.consumeFuel = false;
-            S.currFuelSpeed = S.refuelSpeed;
             S.fuelIncreaseGoal = S.currentFuel + fuel;
-            S.timeElapsed = 0;
-
         }
-        else // adding fuel over max. needs testing!!!!!!!!!!!!!!
+        else // adding fuel over max
         {
             S.increaseFuel = true;
             S.consumeFuel = false;
-            S.currFuelSpeed = S.refuelSpeed;
             S.fuelIncreaseGoal = S.maxFuel;
-            S.timeElapsed = 0;
-            
         }
-        // } else if(S.currentFuel + fuel <= S.maxFuel)
-        // {
-        //     // Increasing from 0
-        //     S.fuelGoal += fuel;
-        //     S.timeElapsed = 0;
-        //     Climb.IncreaseClimb(25f);
-        //     SkyboxScroll.NormalScroll();
-        //     S.enabled = true;
-        // }
     }
 
     /// <summary>
@@ -241,9 +136,7 @@ public class Fuel : MonoBehaviour
     /// <param name="fuel"></param>dd
     static public void FuelDrainOverTime()
     {
-        S.currFuelSpeed = S.drainSpeed;
         S.fuelConsumeGoal = 0;
-        S.timeElapsed = 0;
         S.consumeFuel = true;
 
         if(S.currentFuel > 1f)
@@ -263,28 +156,20 @@ public class Fuel : MonoBehaviour
     }
 
 
-    // so empty functionality only triggered once, needs refactor of seperate isEmptyFunction
+    // Bool reset after gaining fuel from empty.
     bool emptyInit = true;
-    bool CheckEmpty()
+    void CheckEmpty()
     {
-        if(currentFuel < 1f && !S.increaseFuel && emptyInit)
+        if(FuelIsEmpty() && emptyInit)
         {
-            fuelConsumeGoal = 0;
             currentFuel = 0;
-            timeElapsed = 0;
             emptyInit = false;
             InitiateFall();
-            
-            return true;
         }
-        
-        else if(currentFuel > 1f)
+        else if(!FuelIsEmpty())
         {
             emptyInit = true;
-            return false;
         }
-        return false; // this should never be hit. REFACTOR
-       
     }
 
     // float to catch the speed before fall
@@ -292,10 +177,7 @@ public class Fuel : MonoBehaviour
     void InitiateFall()
     {
         oldSpeed = Climb.GetClimb();
-        timeElapsed = 0;
-        speedChange = true;
-        timeElapsed2 = 0f;
-        
+        speedChange = true; 
         newSpeed = -5;
         SkyboxScroll.ReverseScroll();
     }
@@ -305,9 +187,90 @@ public class Fuel : MonoBehaviour
     {
         newSpeed = 5;
         speedChange = true;
-        timeElapsed2 = 0f;
-        //Climb.IncreaseClimb(25f);
         SkyboxScroll.NormalScroll();
+    }
+
+    /// <summary>
+    /// Lerp function that drains the ships fuel overrtime.
+    /// This is a fixed speed lerp.
+    /// </summary>
+    float drainDivider = 1000f;
+    float remainingDistance = 0f;
+    float actualDrainSpeed = 0f;
+    bool oneTimer = true;
+    void ConsumeFuelLerp()
+    {   
+        if(oneTimer)
+        {
+            remainingDistance = maxFuel;
+            actualDrainSpeed = drainSpeed / drainDivider;
+            oneTimer = false;
+        }
+        currentFuel = Mathf.Lerp(currentFuel, fuelConsumeGoal, 1 - (remainingDistance / maxFuel));
+        fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelConsumeGoal, 1 - (remainingDistance / maxFuel));
+        remainingDistance -= actualDrainSpeed * Time.deltaTime;
+    }
+
+    /// <summary>
+    /// Lerp function that increases fuel.
+    /// This is a fixed time lerp.
+    /// </summary>
+    bool beginFuelLerp = true;
+    float timeElapsed2 = 0f;
+    void IncreaseFuelLerp()
+    {   
+        // This if statement is reset every time this lerp finishes.
+        if(beginFuelLerp)
+        {
+            timeElapsed2 = 0f;
+            beginFuelLerp = false;
+        }
+        timeElapsed2 += Time.deltaTime;
+        currentFuel = Mathf.Lerp(currentFuel, fuelIncreaseGoal, timeElapsed2 * refuelSpeed);
+        fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelIncreaseGoal, timeElapsed2 * refuelSpeed);
+
+        // Check if we have reached our goal, if we have stop increasing and go back to consuming.
+        if(fuelMeter.value == fuelIncreaseGoal)
+        {
+            if(increaseFuel)
+            {
+                fuelIncreaseGoal = 0; // reset goal
+                increaseFuel = false;
+                consumeFuel = true;
+                beginFuelLerp = true; 
+            }
+        }
+    }
+
+
+    /// <summary>
+    /// If a speed change is detected, i.e:
+    /// Fall: Lever fully reset, out of fuel
+    /// Climb: Lever resetting with availible fuel
+    /// </summary>
+    void DetectSpeedChange()
+    {
+        if(speedChange)
+        {
+            CamShake.shakecamera();
+            //so overheat meter can add speed without it being reset here. hardcoded
+            if(newSpeed > oldSpeed)
+            {
+                Climb.SetClimb(newSpeed);
+            }
+
+
+            if(newSpeed < oldSpeed)
+            {
+                Climb.SetClimb(oldSpeed);
+            }
+
+            if(newSpeed == -5)
+            {
+                Climb.SetClimb(newSpeed);
+            } 
+            speedChange = false;
+        }
     }
 
     static public float GetCurrentFuel()
