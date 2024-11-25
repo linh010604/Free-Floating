@@ -253,22 +253,24 @@ public class Fuel : MonoBehaviour
         if(speedChange)
         {
             CamShake.shakecamera();
-            //so overheat meter can add speed without it being reset here. hardcoded
-            if(newSpeed > oldSpeed)
-            {
-                Climb.SetClimb(newSpeed);
-            }
+
+            Climb.SetClimb(newSpeed);
+            // //so overheat meter can add speed without it being reset here. hardcoded
+            // if(newSpeed > oldSpeed)
+            // {
+            //     Climb.SetClimb(newSpeed);
+            // }
 
 
-            if(newSpeed < oldSpeed)
-            {
-                Climb.SetClimb(oldSpeed);
-            }
+            // if(newSpeed < oldSpeed)
+            // {
+            //     Climb.SetClimb(oldSpeed);
+            // }
 
-            if(newSpeed == -5)
-            {
-                Climb.SetClimb(newSpeed);
-            } 
+            // if(newSpeed == -5)
+            // {
+            //     Climb.SetClimb(newSpeed);
+            // } 
             speedChange = false;
         }
     }

@@ -1992,7 +1992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentFuel: 100
   maxFuel: 100
-  drainSpeed: 2
+  drainSpeed: 1.3
   refuelSpeed: 1
 --- !u!1 &736779756
 GameObject:
@@ -3947,7 +3947,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5956130781240403544, guid: 8683261e4821b4dfd91e350860c1379f, type: 3}
       propertyPath: addFuel.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
-      value: 20
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 5956130781240403544, guid: 8683261e4821b4dfd91e350860c1379f, type: 3}
       propertyPath: addFuel.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
