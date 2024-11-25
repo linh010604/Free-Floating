@@ -658,11 +658,12 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("started climb");
         SwitchPlayerState(ePlayerState.ladderClimbing);
         currentLadder = ladderToClimb;
+        playerRigid.detectCollisions = false;
         playerRigid.isKinematic = true;
 
         if (bottomTrueTopFalse)
         {
-            currentLadderClimbPercent = 0.1f;
+            currentLadderClimbPercent = 0.00000001f;
             transform.position = currentLadder.GetLadderClimbPosition(currentLadderClimbPercent);
         }
         else
@@ -675,6 +676,7 @@ public class PlayerMovement : MonoBehaviour
     private void EndClimb(bool bottomTrueTopFalse)
     {
         playerRigid.isKinematic = false;
+        playerRigid.detectCollisions = true;
         SwitchPlayerState(ePlayerState.moving);
 
         if (bottomTrueTopFalse)
