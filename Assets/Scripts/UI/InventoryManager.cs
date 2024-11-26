@@ -11,7 +11,9 @@ public class InventoryManager : MonoBehaviour
     {
         wood,
         scrap,
-        coal
+        coal,
+        item1,
+        item2
     }
 
     [Header("Text Panels")]
