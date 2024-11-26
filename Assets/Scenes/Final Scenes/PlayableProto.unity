@@ -550,6 +550,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5229760494226169608, guid: b26054d6417cb448a94123b9e40c61dd, type: 3}
       propertyPath: itemsAccepted.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5229760494226169608, guid: b26054d6417cb448a94123b9e40c61dd, type: 3}
+      propertyPath: itemsAccepted.Array.data[1]
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368321348306260957, guid: b26054d6417cb448a94123b9e40c61dd, type: 3}
