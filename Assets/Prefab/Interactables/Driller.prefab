@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Drill
+  interactionPrompt: Press "E" and wait 5s to Drill
   stopInteractionPrompt: Press "E" to Stop
   needsEmptyHands: 1
   needsFullHands: 0
