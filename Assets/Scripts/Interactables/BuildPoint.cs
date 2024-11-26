@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,6 +13,14 @@ public class BuildPoint : Interactable
     [SerializeField] private int coalCost;
 
     public UnityEvent buildCompleted;
+    private BuildPointCounter buildCounterScript;
+
+
+    private void Start()
+    {
+        buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
+
+    }
 
     public override void SimpleInteract()
     {
@@ -22,6 +31,7 @@ public class BuildPoint : Interactable
             buildCompleted.Invoke();
             PayCost();
             Destroy(this.gameObject);
+            buildCounterScript.UpdateCounter();
         }
         else
         {
