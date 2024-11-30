@@ -50,6 +50,9 @@ public class Fuel : MonoBehaviour
     /// If increase fuel consumption activated, NEEDS TO BE SET TO FALSE SOMEWHERE! in update once meter complete? Watch out for these.
     bool increaseFuel = false;
 
+    /// Power lever for resetting.
+    Power powerLever;
+
 
     void Awake()
     {
@@ -58,11 +61,14 @@ public class Fuel : MonoBehaviour
         fuelMeter.maxValue = maxFuel;
         fuelMeter.value = currentFuel;
         fuelConsumeGoal = currentFuel;
+
+        powerLever = transform.parent.GetChild(3).GetComponent<Power>();
     }
 
     
     void Update()
     {
+        Debug.Log(consumeFuel);
         CheckEmpty();
         DetectSpeedChange();
         if(consumeFuel)
@@ -109,9 +115,10 @@ public class Fuel : MonoBehaviour
     /// </param>
     static public void Refuel(float fuel)
     {
-        if(S.currentFuel < 1)
+        // Re-enable lever interaction.
+        if(FuelIsEmpty())
         {
-            S.InitiateClimb();
+            S.powerLever.EnableInteraction(true);
         }
 
         if((S.currentFuel + fuel) <= S.maxFuel)
@@ -164,10 +171,12 @@ public class Fuel : MonoBehaviour
         {
             currentFuel = 0;
             emptyInit = false;
+            powerLever.LeverNoFuel();
             InitiateFall();
         }
-        else if(!FuelIsEmpty())
+        else if(!FuelIsEmpty() && !emptyInit)
         {
+            powerLever.EnableInteraction(true);
             emptyInit = true;
         }
     }
@@ -229,14 +238,14 @@ public class Fuel : MonoBehaviour
         currentFuel = Mathf.Lerp(currentFuel, fuelIncreaseGoal, timeElapsed2 * refuelSpeed);
         fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelIncreaseGoal, timeElapsed2 * refuelSpeed);
 
-        // Check if we have reached our goal, if we have stop increasing and go back to consuming.
+        // Check if we have reached our goal, if we have stop increasing and go back to consuming. NO!
         if(fuelMeter.value == fuelIncreaseGoal)
         {
             if(increaseFuel)
             {
                 fuelIncreaseGoal = 0; // reset goal
                 increaseFuel = false;
-                consumeFuel = true;
+                //consumeFuel = true;
                 beginFuelLerp = true; 
             }
         }

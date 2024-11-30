@@ -77,7 +77,7 @@ public class Power : Interactable
     void Update()
     {   
         //Debug.Log(leverResetting);
-        Powering(leverResetting);
+        //Powering(leverResetting);
 
         if(playerPull.IsPressed())
         {
@@ -97,6 +97,8 @@ public class Power : Interactable
             timeElapsed += Time.deltaTime;
             ReleasingLeverCheck(timeElapsed * returnSpeed);
         }
+
+
 
     }
 
@@ -120,6 +122,7 @@ public class Power : Interactable
             leverTrans.Rotate(0,0, rotSpeed);
         } else
         {
+            leverTrans.rotation = fullPullRotation;
             canPull = false; // This stops bug where lever starts going past desired angle.
         }
         
@@ -127,10 +130,10 @@ public class Power : Interactable
 
     void LeverReleased()
     {
+        Powering(true);
         beingPulled = false;
         canPull = true;
         leverResetting = true;
-
         shipMap.Disable();
         PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Enable();
         timeElapsed = 0f;
@@ -146,29 +149,52 @@ public class Power : Interactable
             leverTrans.Rotate(0,0, -rotSpeed);
         } else
         {
+            leverTrans.rotation = nonPullRotation;
+            Powering(false);
             leverResetting = false; // This stops bug where lever starts going past desired angle.
         }
     }
 
+    /// <summary>
+    /// Activates fuel drain over time in fuel system.
+    /// </summary>
+    /// <param name="leverResetting">
+    /// True if the lever is resetting, false otherwise.
+    /// </param>
+    // Power switch, can only turn off when on & viceversa.
+    bool onSwitch = true;
     void Powering(bool leverResetting)
     {
-        if(leverResetting && powerSwitch)
+        if(leverResetting && onSwitch)
         {
             Fuel.FuelDrainOverTime();
-            powerSwitch = false;
+            onSwitch = false;
         }
-        else if(!leverResetting && !powerSwitch)
+        else if(!leverResetting && !onSwitch)
         {
+            Debug.LogError("FUEL STOPPED");
             Fuel.StopFuelDrain();
-            powerSwitch = true;
+            onSwitch = true;
         }
+    }
+
+    /// <summary>
+    /// Called by fuel when no fuel left.
+    /// </summary>
+    public void LeverNoFuel()
+    {
+       leverTrans.rotation = nonPullRotation;
+       Powering(false);
+       EnableInteraction(false);
     }
 
     /// <summary>
     /// Turn off ability to use lever.
     /// Temp fix for making it so you cannot use lever while rope pulling.
     /// </summary>
-    /// <param name="state"></param>
+    /// <param name="state">
+    /// True to enable interaction, false otherwise.
+    /// </param>
     public void EnableInteraction(bool state)
     {
         if(state)
