@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class Power : Interactable
 {
 
@@ -112,6 +113,7 @@ public class Power : Interactable
             wasPulled = false;
             beingPulled = true;
             timeElapsed = 0f;
+            Powering(false); // fixes issue of player being able to hold lever for unlimited climb
             PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Disable();
         }
         
