@@ -140,7 +140,7 @@ public class Grappler : Interactable
             }
             else
             {
-                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.coal);
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.coal); 
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
                 Debug.Log("2");
             }
