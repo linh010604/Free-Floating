@@ -93,7 +93,7 @@ public class Fuel : MonoBehaviour
         S.consumeFuel = true;
         S.increaseFuel = false;
 
-        if(S.currentFuel - fuel >= 1)
+        if(S.currentFuel - fuel >= 2)
         {
             S.fuelConsumeGoal -= fuel;
         }
@@ -146,7 +146,7 @@ public class Fuel : MonoBehaviour
         S.fuelConsumeGoal = 0;
         S.consumeFuel = true;
 
-        if(S.currentFuel > 1f)
+        if(!FuelIsEmpty())
         {
             S.InitiateClimb();
         }
@@ -187,37 +187,39 @@ public class Fuel : MonoBehaviour
     {
         oldSpeed = Climb.GetClimb();
         speedChange = true; 
-        newSpeed = -5;
+        newSpeed = Climb.GetFallSpeed();
         SkyboxScroll.ReverseScroll();
     }
 
     //testing
     void InitiateClimb()
     {
-        newSpeed = 5;
+        newSpeed = Climb.GetMinClimb();
         speedChange = true;
         SkyboxScroll.NormalScroll();
     }
 
+    // Exponential decay function
+    float expDecay(float current, float target, float decay, float deltaTime)
+    {
+        return target + (current - target) * Mathf.Exp(-decay * deltaTime);
+    }
     /// <summary>
     /// Lerp function that drains the ships fuel overrtime.
     /// This is a fixed speed lerp.
     /// </summary>
-    float drainDivider = 1000f;
-    float remainingDistance = 0f;
+    float drainDivider = 100f;
     float actualDrainSpeed = 0f;
     bool oneTimer = true;
     void ConsumeFuelLerp()
     {   
         if(oneTimer)
         {
-            remainingDistance = maxFuel;
             actualDrainSpeed = drainSpeed / drainDivider;
             oneTimer = false;
         }
-        currentFuel = Mathf.Lerp(currentFuel, fuelConsumeGoal, 1 - (remainingDistance / maxFuel));
-        fuelMeter.value = Mathf.Lerp(fuelMeter.value, fuelConsumeGoal, 1 - (remainingDistance / maxFuel));
-        remainingDistance -= actualDrainSpeed * Time.deltaTime;
+        currentFuel = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
+        fuelMeter.value = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
     }
 
     /// <summary>
@@ -245,8 +247,13 @@ public class Fuel : MonoBehaviour
             {
                 fuelIncreaseGoal = 0; // reset goal
                 increaseFuel = false;
-                //consumeFuel = true;
                 beginFuelLerp = true; 
+                
+                // Only resume fuel drain if lever resetting.
+                if(powerLever.IsLeverResetting())
+                {
+                    consumeFuel = true;
+                }
             }
         }
     }
@@ -262,18 +269,20 @@ public class Fuel : MonoBehaviour
         if(speedChange)
         {
             CamShake.shakecamera();
-
-            Climb.SetClimb(newSpeed);
-            // //so overheat meter can add speed without it being reset here. hardcoded
-            // if(newSpeed > oldSpeed)
-            // {
-            //     Climb.SetClimb(newSpeed);
-            // }
-
+            //Debug.LogError(oldSpeed + "OLD SPEED" + oldSpeed > newSpeed);
+            // Account for pressure speed. If starting ascent, use pressure speed. Otherwise, 
+            // use drop speed.
+            if(oldSpeed > newSpeed && Mathf.Sign(newSpeed) == 1)
+            {
+                Climb.SetClimb(oldSpeed);
+            } else
+            {
+                Climb.SetClimb(newSpeed);
+            }
 
             // if(newSpeed < oldSpeed)
             // {
-            //     Climb.SetClimb(oldSpeed);
+            //     Climb.SetClimb(5f);
             // }
 
             // if(newSpeed == -5)
@@ -296,11 +305,21 @@ public class Fuel : MonoBehaviour
 
     static public bool FuelIsEmpty()
     {
-        if(S.currentFuel < 1f)
+        if(S.currentFuel < 2f)
         {
             return true;
         }
         return false;
+    }
+
+    static public float GetOldSpeed()
+    {
+        return S.oldSpeed;
+    }
+
+    static public void SetOldSpeed(float oldSpeed)
+    {
+        S.oldSpeed = oldSpeed;
     }
 
 

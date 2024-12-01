@@ -17,10 +17,13 @@ public class Climb : MonoBehaviour
     [SerializeField] float currentSpeed;
 
     [Header("Max climb speed")]
-    [SerializeField] float maxSpeed = 50f;
+    [SerializeField] float maxSpeed = 10f;
 
     [Header("Min climb speed")]
-    [SerializeField] float minSpeed = -50f;
+    [SerializeField] float minSpeed = 5f;
+
+    [Header("Fall speed")]
+    [SerializeField] float fallSpeed = -5f;
 
     /// Starting climb for resets
     float startClimb;
@@ -50,8 +53,11 @@ public class Climb : MonoBehaviour
             speedTxt.text = "0";
         } else
         {
-        speedTxt.text = currentSpeed.ToString("F1");
+            speedTxt.text = currentSpeed.ToString("F1");
         }
+
+
+        
     }
 
     /// <summary>
@@ -96,6 +102,18 @@ public class Climb : MonoBehaviour
         return S.currentSpeed;
     }
 
+    public static float GetMaxClimb()
+    {
+        return S.maxSpeed;
+    }
+
+    public static float GetMinClimb()
+    {
+        return S.minSpeed;
+    }
+
+
+
     public static void SetClimb(float speed)
     {
         S.currentSpeed = speed;
@@ -107,6 +125,7 @@ public class Climb : MonoBehaviour
         S.balloonRigid.velocity = balloonVelocity;
     }
 
+
     /// <summary>
     /// Get the climb speed the balloon begins with.
     /// </summary>
@@ -117,6 +136,13 @@ public class Climb : MonoBehaviour
     {
         return S.startClimb;
     }
+
+    public static float GetFallSpeed()
+    {
+        return S.fallSpeed;
+    }
+
+
 
 
 }

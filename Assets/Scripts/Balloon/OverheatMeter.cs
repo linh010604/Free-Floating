@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// prob smarter to have dial be dependent on actual speed val.
+/// </summary>
 public class OverheatMeter : MonoBehaviour
 {
 
@@ -23,15 +26,6 @@ public class OverheatMeter : MonoBehaviour
     /// The full position (full pressure)
     Quaternion fullPullRotation = Quaternion.Euler(0, 0, 90);
 
-    /// How fast until rotation reaches max
-    [Header("Time in seconds it takes for dial to reach max")]
-    [SerializeField] float maxDuration = 20f;
-    /// Calculation for how fast we complete the rotation
-    float perSecond = 0f;
-    /// Calculation for how fast we reach target speed
-    float perSecond2 = 0f;
-    /// Calculation switch once per scenario
-    bool calculatePerSecond = true;
 
     void Start()
     {
@@ -40,63 +34,82 @@ public class OverheatMeter : MonoBehaviour
         centerTrans = transform.GetChild(1).transform;
     }
 
-    // Update is called once per frames
-    float timeElapsed = 0f;
-    float timeElapsed2 = 0f;
+    [SerializeField]
+    float meterIncreaseSpeed = 10f;
+
+    [SerializeField]
+    float meterFallSpeed = 20f;
 
     float newSpeedLerp = 0f;
+    float newSpeedLerp2 = 0f;
 
+    float remainingDistance2 = 5f; // start min climb
+
+
+    // Exponential decay function
+    float expDecay(float current, float target, float decay, float deltaTime)
+    {
+        return target + (current - target) * Mathf.Exp(-decay * deltaTime);
+    }
     void Update()
     {
-        
+
+        // Consuming fuel, meter increase.
         float angleDifference1 = Mathf.Abs(Quaternion.Angle(pinTrans.rotation, nonPullRotation));
-        if(!maxPressure && !overheat.IsPullingRope() && Fuel.ConsumingFuel() && !Fuel.FuelIsEmpty() && angleDifference1 > 5f)
+        if(!maxPressure && !overheat.IsPullingRope() && Fuel.ConsumingFuel() && !Fuel.FuelIsEmpty() && angleDifference1 > 0.09f)
         {
-            if(calculatePerSecond)
-            {
-                perSecond = pinTrans.rotation.eulerAngles.z / maxDuration;
-                perSecond2 = (10 - Climb.GetClimb()) / 60f;
-                calculatePerSecond = false;
-            }
-            timeElapsed += Time.deltaTime;
-            //pinTrans.RotateAround(centerTrans.position, Vector3.back, timeElapsed * 0.002f);
-            pinTrans.RotateAround(centerTrans.position, Vector3.back, Time.deltaTime * perSecond);
-
-            //newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), 10, timeElapsed * 0.000022f);
-            newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), 10, Time.deltaTime * perSecond2);
+            pinTrans.RotateAround(centerTrans.position, Vector3.back, Time.deltaTime * meterIncreaseSpeed);
+            //newSpeedLerp = expDecay(Climb.GetClimb(), Climb.GetMaxClimb(), (meterIncreaseSpeed / 30f), Time.deltaTime);
+            //newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), Climb.GetMaxClimb(), (meterIncreaseSpeed / 50f) * Time.deltaTime);
+            newSpeedLerp = Mathf.MoveTowards(Climb.GetClimb(), Climb.GetMaxClimb(), (meterIncreaseSpeed / 10f) * Time.deltaTime);
             Climb.SetClimb(newSpeedLerp); 
-
-            SkyboxScroll.IncreaseScrolll(Mathf.Lerp(0, 0.01f, timeElapsed * 0.000016f ));
+            //SkyboxScroll.IncreaseScrolll(Mathf.Lerp(0, 0.01f, timeElapsed * 0.000016f ));
             zeroPressure = false;
         } 
 
-        else if(!maxPressure && !overheat.IsPullingRope() && angleDifference1 < 5f)
+        else if(!maxPressure && !overheat.IsPullingRope() && angleDifference1 <= 0.09f)
         {
+            pinTrans.rotation = nonPullRotation;
             MaxPressureEvent();
         }
 
 
-            
-
+        
+        // Pulling, meter drop.
         float angleDifference2 = Mathf.Abs(Quaternion.Angle(pinTrans.rotation, fullPullRotation));
-        if(!zeroPressure && overheat.IsPullingRope() && angleDifference2 > 5f && Climb.GetClimb() > 0)
+        if(!zeroPressure && overheat.IsPullingRope() && angleDifference2 > 0.09f)
         {
-            if(!calculatePerSecond)
-            {
-                timeElapsed = 0f;
-                calculatePerSecond = true;
-            }
-            timeElapsed += Time.deltaTime;
-            pinTrans.RotateAround(centerTrans.position, Vector3.forward, timeElapsed * 0.006f);
-            newSpeedLerp = Mathf.Lerp(Climb.GetClimb(), Climb.GetStartClimb(), timeElapsed * 0.00016f);
-            Climb.SetClimb(newSpeedLerp); 
+            Debug.Log("PULLING");
+            pinTrans.RotateAround(centerTrans.position, Vector3.forward, Time.deltaTime * meterFallSpeed);
 
-            SkyboxScroll.DecreaseScroll(Mathf.Lerp(0, 0.01f, timeElapsed * 0.000016f ));
+            // only adjust speed if greater than min, active adjustment
+            if(Climb.GetClimb() > Climb.GetMinClimb())
+            {
+                //newSpeedLerp2 = expDecay(Climb.GetClimb(), Climb.GetMinClimb(), (meterFallSpeed / 50f), Time.deltaTime);
+                //newSpeedLerp2 = Mathf.Lerp(Climb.GetClimb(), Climb.GetMinClimb(), (meterFallSpeed / 50f) * Time.deltaTime);
+                newSpeedLerp2 = Mathf.MoveTowards(Climb.GetClimb(), Climb.GetMinClimb(), (meterFallSpeed / 9f) * Time.deltaTime);
+
+                Climb.SetClimb(newSpeedLerp2);
+            }
+            
+            // if releasing pressure but at 0 climb speed, i.e. out of fuel or lever not pulled. invisible adjustment
+            else if(Climb.GetClimb() <= 0)
+            {
+                //newSpeedLerp2 = expDecay(Fuel.GetOldSpeed(), Climb.GetMinClimb(), (meterFallSpeed / 50f), Time.deltaTime);
+                newSpeedLerp2 = Mathf.MoveTowards(Climb.GetClimb(), Climb.GetMinClimb(), (meterFallSpeed / 9f) * Time.deltaTime);
+                Fuel.SetOldSpeed(newSpeedLerp2);
+            }
+            //SkyboxScroll.DecreaseScroll(Mathft.Lerp(0, 0.01f, timeElpsed * 0.000016f ));
             CamShake.shakecamera();
             maxPressure = false;
         } 
-        else if(overheat.IsPullingRope() && angleDifference2 < 5f)
+        else if(overheat.IsPullingRope() && angleDifference2 <= 0.09f)
         {
+            if(Fuel.ConsumingFuel())
+            {
+                Climb.SetClimb(Climb.GetMinClimb()); 
+            }
+            pinTrans.rotation = fullPullRotation;
             zeroPressure = true;
         }
         
@@ -108,5 +121,6 @@ public class OverheatMeter : MonoBehaviour
     void MaxPressureEvent()
     {
         maxPressure = true;
+        CamShake.shakecamera();
     }
 }

@@ -4494,6 +4494,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BalloonShip
       objectReference: {fileID: 0}
+    - target: {fileID: 1306756382114178064, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: maxSpeedGoal
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306756382114178064, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: meterFallSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1306756382114178064, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: meterIncreaseSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2267940677962752511, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -4518,10 +4530,30 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 2.53095
       objectReference: {fileID: 0}
+    - target: {fileID: 3017884868883980797, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4158023694505031044, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 6326672b58be7b641b010170fc62725c, type: 2}
+    - target: {fileID: 4159347270323224860, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: maxSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4159347270323224860, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: minSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5183289183264870121, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: pullSpeed
+      value: 27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5183289183264870121, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: returnSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5752030597660047638, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: m_LocalScale.x
       value: 2

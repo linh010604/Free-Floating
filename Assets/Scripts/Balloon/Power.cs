@@ -77,15 +77,11 @@ public class Power : Interactable
 
     void Update()
     {   
-        //Debug.Log(leverResetting);
-        //Powering(leverResetting);
 
         if(playerPull.IsPressed())
         {
             timeElapsed += Time.deltaTime;
-            PullingLever(timeElapsed * pullSpeed);
-            //Debug.Log(timeElapsed);
-            
+            PullingLever(Time.deltaTime * pullSpeed);
         }
 
         if(playerPull.WasReleasedThisFrame())
@@ -96,10 +92,8 @@ public class Power : Interactable
         if(!beingPulled)
         {
             timeElapsed += Time.deltaTime;
-            ReleasingLeverCheck(timeElapsed * returnSpeed);
+            ReleasingLeverCheck(Time.deltaTime * returnSpeed);
         }
-
-
 
     }
 
@@ -207,6 +201,11 @@ public class Power : Interactable
         {
             canInteract = false;
         }
+    }
+
+    public bool IsLeverResetting()
+    {
+        return leverResetting;
     }
 
 }
