@@ -4494,6 +4494,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: BalloonShip
       objectReference: {fileID: 0}
+    - target: {fileID: 662956094148377948, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 662956094148377948, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662956094148377948, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662956094148377948, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 662956094148377948, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 1306756382114178064, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: maxSpeedGoal
       value: 10
@@ -4504,7 +4524,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1306756382114178064, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: meterIncreaseSpeed
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2267940677962752511, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: m_Enabled
@@ -4540,7 +4560,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 6326672b58be7b641b010170fc62725c, type: 2}
     - target: {fileID: 4159347270323224860, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: maxSpeed
-      value: 15
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4159347270323224860, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: minSpeed

@@ -44,5 +44,10 @@ public class SkyboxScroll : MonoBehaviour
     {
         S.scrollSpeed -= decrease;
     }
+
+    static public void SetScroll(float scroll)
+    {
+        S.scrollSpeed = scroll / 1600f;
+    }
 }
 
