@@ -17,11 +17,15 @@ public class BuildPointCounter : MonoBehaviour
             {
                 obj.SetActive(true);
             }
-            foreach (GameObject obj in objectDestroy)
-            {
-                obj.SetActive(false);
-            }
         }
+        else if (buildCounter == 3)
+            {
+                foreach (GameObject obj in objectDestroy)
+                {
+                    obj.SetActive(false);
+                }
+            }
+
     }
     public void UpdateCounter()
     {
