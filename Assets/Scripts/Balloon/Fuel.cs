@@ -68,7 +68,7 @@ public class Fuel : MonoBehaviour
     
     void Update()
     {
-        Debug.Log(consumeFuel);
+        //Debug.Log(consumeFuel);
         CheckEmpty();
         DetectSpeedChange();
         if(consumeFuel)

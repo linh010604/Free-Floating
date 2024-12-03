@@ -39,6 +39,8 @@ public class GrapplerHook : MonoBehaviour
             {
                 Debug.LogWarning("Caught a crate with no Crate script. Fix that pls");
             }
+
+            heldCrate.TurnOffRB();
         }
     }
 

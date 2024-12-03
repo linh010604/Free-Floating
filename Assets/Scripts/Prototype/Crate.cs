@@ -40,4 +40,10 @@ public class Crate : MonoBehaviour
         this.wind = wind;
         this.x = x;
     }
+
+    public void TurnOffRB()
+    {
+        rb.isKinematic = true;
+        rb.detectCollisions = false;
+    }
 }

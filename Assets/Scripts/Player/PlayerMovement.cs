@@ -52,6 +52,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemPromptText;
     public Transform itemHolder;
 
+    [Header("Animation")]
+    [SerializeField] private Animator playerAnimator;
+    [SerializeField] private Transform animatorTransform;
+
     //DYNAMIC FIELDS
 
     //Controls
@@ -72,12 +76,15 @@ public class PlayerMovement : MonoBehaviour
     private float currentLadderClimbPercent;
 
     //Interactable Range
-    public Interactable closeInteractable;
-    public Interactable activeInteractable;
+    [HideInInspector] public Interactable closeInteractable;
+    [HideInInspector] public Interactable activeInteractable;
 
     //Item Range
-    public Item closeItem;
-    public Item heldItem;
+    [HideInInspector] public Item closeItem;
+    [HideInInspector] public Item heldItem;
+
+    //Animation
+    Vector3 pointDirection;
 
     #endregion Variables
 
@@ -113,6 +120,8 @@ public class PlayerMovement : MonoBehaviour
 
         //overrides typical enabling since it breaks down if the state is switched while a button is being held
         ladderMap.Enable();
+
+        pointDirection = Vector3.forward;
     }
 
 
@@ -309,6 +318,38 @@ public class PlayerMovement : MonoBehaviour
     {
         //zeros out the velocity
         playerRigid.velocity = new Vector3(0, playerRigid.velocity.y, 0);
+
+        //handles animation and movement rotation
+        if(leftRightMovement == 0)
+        {
+            playerAnimator.SetTrigger("Idle");
+        }
+        else
+        {
+            playerAnimator.SetTrigger("Walk");
+            if (leftRightMovement > 0)
+            {
+                if(pointDirection != Vector3.right)
+                {
+                    pointDirection = Vector3.right;
+                    Quaternion rot = new Quaternion();
+                    rot.SetLookRotation(Vector3.right);
+
+                    animatorTransform.localRotation = rot;
+                }
+            }
+            else
+            {
+                if(pointDirection != Vector3.left)
+                {
+                    pointDirection = Vector3.left;
+                    Quaternion rot = new Quaternion();
+                    rot.SetLookRotation(Vector3.left);
+
+                    animatorTransform.localRotation = rot;
+                }
+            }
+        }
 
         //quick little capsulecast in the direction of the playermovement so the player doesn't stick to walls
         //works by casting a small sphere where the player would be moving, and then if that moves into a wall, it stops the player moving in that direction
@@ -661,6 +702,16 @@ public class PlayerMovement : MonoBehaviour
         playerRigid.detectCollisions = false;
         playerRigid.isKinematic = true;
 
+        playerAnimator.SetTrigger("Climb");
+        if(pointDirection != Vector3.back)
+        {
+            pointDirection = Vector3.back;
+            Quaternion rot = new Quaternion();
+            rot.SetLookRotation(Vector3.back);
+
+            animatorTransform.localRotation = rot;
+        }
+
         if (bottomTrueTopFalse)
         {
             currentLadderClimbPercent = 0.00000001f;
@@ -678,6 +729,8 @@ public class PlayerMovement : MonoBehaviour
         playerRigid.isKinematic = false;
         playerRigid.detectCollisions = true;
         SwitchPlayerState(ePlayerState.moving);
+
+        playerAnimator.SetTrigger("Idle");
 
         if (bottomTrueTopFalse)
         {
