@@ -448,13 +448,14 @@ MonoBehaviour:
   cursor: {fileID: 2928463464038558605}
   cursorTarget: {fileID: 0}
   hookOrigin: {fileID: 8835084482224234407}
-  hookRange: 5
+  hookRange: 15
   hookSpeed: 10
   hookResetDistance: 0.3
   hookFired: 0
   cursorRange: 5
   cursorOrigin: {fileID: 8955597497197163504}
   cameraTargetZoom: -25
+  cursorMargin: 0
 --- !u!1 &7060120829220338920
 GameObject:
   m_ObjectHideFlags: 0
