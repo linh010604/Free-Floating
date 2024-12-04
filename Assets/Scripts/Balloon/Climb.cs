@@ -53,7 +53,7 @@ public class Climb : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(currentSpeed < 0)
+        if(currentSpeed <= 0)
         {
             //speedTxt.text = "0";
             speedSlid.value = 0;
