@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Climb : MonoBehaviour
 {
@@ -32,6 +33,9 @@ public class Climb : MonoBehaviour
     /// Text displaying balloon speed.
     /// </summary>
     TMP_Text speedTxt;
+
+    /// Slider displaying balloon speed
+    Slider speedSlid;
     
 
     // Start is called before the first frame update
@@ -42,6 +46,7 @@ public class Climb : MonoBehaviour
         balloonRigid = transform.parent.transform.parent.GetComponent<Rigidbody>();
         playerRigid = PlayerMovement.GetPlayerRigid();
         speedTxt = GetComponentInChildren<TMP_Text>();
+        speedSlid = GetComponentInChildren<Slider>();
         //IncreaseClimb(currentSpeed);
     }
 
@@ -50,10 +55,12 @@ public class Climb : MonoBehaviour
     {
         if(currentSpeed < 0)
         {
-            speedTxt.text = "0";
+            //speedTxt.text = "0";
+            speedSlid.value = 0;
         } else
         {
-            speedTxt.text = currentSpeed.ToString("F1");
+           // speedTxt.text = currentSpeed.ToString("F1");
+            speedSlid.value = currentSpeed;
         }
 
 

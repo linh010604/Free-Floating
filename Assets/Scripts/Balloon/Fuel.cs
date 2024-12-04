@@ -218,8 +218,10 @@ public class Fuel : MonoBehaviour
             actualDrainSpeed = drainSpeed / drainDivider;
             oneTimer = false;
         }
-        currentFuel = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
-        fuelMeter.value = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
+        currentFuel = Mathf.MoveTowards(currentFuel, fuelConsumeGoal, drainSpeed * Time.deltaTime);
+        fuelMeter.value = Mathf.MoveTowards(currentFuel, fuelConsumeGoal, actualDrainSpeed * Time.deltaTime);
+        //currentFuel = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
+        //fuelMeter.value = expDecay(currentFuel, fuelConsumeGoal, actualDrainSpeed, Time.deltaTime);
     }
 
     /// <summary>

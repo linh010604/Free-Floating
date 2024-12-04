@@ -52,6 +52,12 @@ public class Power : Interactable
     /// </summary>
     bool powerSwitch = true;
 
+    /// <summary>
+    /// Gear system for moving/stopping gears
+    /// </summary> 
+    public GearSystem gears;
+    public GearSystem gears2;
+
     
 
     void Awake()
@@ -163,11 +169,17 @@ public class Power : Interactable
     {
         if(leverResetting && onSwitch)
         {
+            gears.EnableSystem(true);
+            gears2.EnableSystem(true);
+            
             Fuel.FuelDrainOverTime();
             onSwitch = false;
         }
         else if(!leverResetting && !onSwitch)
         {
+            gears.EnableSystem(false);
+            gears2.EnableSystem(false);
+
             Debug.LogError("FUEL STOPPED");
             Fuel.StopFuelDrain();
             onSwitch = true;

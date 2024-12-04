@@ -12,17 +12,39 @@ public class GearSystem : MonoBehaviour
     [SerializeField]
     float sourceRotSpeed = 0;
     [SerializeField] 
-    List<SpriteRenderer> circles = new List<SpriteRenderer>();
+    List<Transform> circles = new List<Transform>();
+
+    /// <summary>
+    /// Gear singly linked list
+    /// </summary>
+    SLLgears gearSLL;
 
     void Awake()
     {
-        SLLgears gearSLL = new SLLgears(sourceRotSpeed);
-        foreach(SpriteRenderer sr in circles)
+        gearSLL = new SLLgears(sourceRotSpeed);
+        foreach(Transform transform in circles)
         {
-            gearSLL.AddGear(sr);
+            gearSLL.AddGear(transform.GetComponentInChildren<SpriteRenderer>());
         }
 
-        gearSLL.ActivateGears();
+        //gearSLL.EnableGears(true);
+    }
+
+    /// <summary>
+    /// Activate/deactivate all gears in the SLL.
+    /// </summary>
+    /// <param name="enable">
+    /// True to activate all gears, false to deactivate.
+    /// </param>
+    public void EnableSystem(bool enable)
+    {
+        if(enable)
+        {
+            gearSLL.EnableGears(true);
+        } else
+        {
+            gearSLL.EnableGears(false);
+        }
     }
 
 
@@ -65,6 +87,11 @@ public class GearSystem : MonoBehaviour
         public void Activate()
         {
             enabled = true;
+        }
+
+        public void Deactivate()
+        {
+            enabled = false;
         }
 
         void Update()
@@ -126,15 +153,22 @@ public class GearSystem : MonoBehaviour
         /// Visit each gear node and active its update function
         /// to begin rotation.
         /// </summary>
-        public void ActivateGears()
+        public void EnableGears(bool enable)
         {
             GearNode currGear = head;
             while(currGear != null)
             {
-                currGear.Activate();
+                if(enable)
+                {
+                    currGear.Activate();
+                } else
+                {
+                    currGear.Deactivate();
+                }
                 currGear = currGear.nextGear;
             }
         }
+
     }
 
 }

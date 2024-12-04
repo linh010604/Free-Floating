@@ -26,7 +26,7 @@ public class Altitude : MonoBehaviour
     Rigidbody playerRigid;
     /// Dial text to display altitude
     TMP_Text dialText;
-
+    
 
     // Start is called before the first frame update
     void Awake()
