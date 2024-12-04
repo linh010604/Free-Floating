@@ -14,7 +14,7 @@ public class OverheatMeter : MonoBehaviour
     /// Speed at which pressure is released
     float pressReleaseSpeed;
     /// If at max pressure
-    bool maxPressure = false;
+    bool maxPressure = false; // POINTLESS ATM, ALWAYS FALSE
     /// If at 0 pressure
     bool zeroPressure = false;
     /// The 0 position (no pressure)
@@ -68,7 +68,7 @@ public class OverheatMeter : MonoBehaviour
 
         else if(!maxPressure && !overheat.IsPullingRope() && angleDifference1 <= 0.09f)
         {
-            pinTrans.localRotation = nonPullRotation;
+            pinTrans.RotateAround(centerTrans.position, Vector3.forward, 180);
             MaxPressureEvent();
         }
 
@@ -97,7 +97,7 @@ public class OverheatMeter : MonoBehaviour
             }
             SkyboxScroll.SetScroll(newSpeedLerp2);
             CamShake.shakecamera();
-            maxPressure = false;
+            //maxPressure = false;
         } 
         else if(overheat.IsPullingRope() && angleDifference2 <= 0.09f)
         {
@@ -116,7 +116,9 @@ public class OverheatMeter : MonoBehaviour
     /// </summary>
     void MaxPressureEvent()
     {
-        maxPressure = true;
+        Fuel.GET_POWER_TEMP().LeverSlam(); // same thing as when run out of fuel, reset lever
+
+        maxPressure = false;
         CamShake.shakecamera();
     }
 

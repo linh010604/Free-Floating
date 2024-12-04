@@ -50,7 +50,7 @@ public class Fuel : MonoBehaviour
     /// If increase fuel consumption activated, NEEDS TO BE SET TO FALSE SOMEWHERE! in update once meter complete? Watch out for these.
     bool increaseFuel = false;
 
-    /// Power lever for resetting.
+    /// Power lever for resetting. TEMP PUBLIC FOR OVERHEAT METER
     Power powerLever;
 
 
@@ -322,6 +322,15 @@ public class Fuel : MonoBehaviour
     static public void SetOldSpeed(float oldSpeed)
     {
         S.oldSpeed = oldSpeed;
+    }
+
+    /// <summary>
+    /// TEMP FOR OVERHEAT METER
+    /// </summary>
+    /// <returns></returns>
+    static public Power GET_POWER_TEMP()
+    {
+        return S.powerLever;
     }
 
 

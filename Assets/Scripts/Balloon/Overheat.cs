@@ -139,7 +139,7 @@ public class Overheat : Interactable
     void ReleaseRope()
     {
         ActivateBarrier(false); //activate barrier
-        power.EnableInteraction(true); //enable lever interaction
+        //power.EnableInteraction(true); //enable lever interaction
         PlayerMovement.SetPlayerSpeed(oldPlayerSpeed); // reset player speed
         PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Jump.Enable(); // allow player to jump
         pullingRope = false; // indicate we are no longer pulling rope
@@ -156,7 +156,7 @@ public class Overheat : Interactable
         line.enabled = true;
         ActivateBarrier(true);
         ropeMap.Enable();
-        power.EnableInteraction(false); // stop player from interacting with lever
+        //power.EnableInteraction(false); // stop player from interacting with lever
         oldPlayerSpeed = PlayerMovement.GetPlayerSpeed(); // retrieve curr player speed to set back to later
         PlayerMovement.SetPlayerSpeed(playerPullSpeed); // set player speed to pull speed
         PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Jump.Disable(); // disable player jump

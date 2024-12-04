@@ -197,6 +197,15 @@ public class Power : Interactable
     }
 
     /// <summary>
+    /// Called by overheat meter when reach max pressure
+    /// </summary>
+    public void LeverSlam()
+    {
+       leverTrans.rotation = nonPullRotation;
+       Powering(false);
+    }
+
+    /// <summary>
     /// Turn off ability to use lever.
     /// Temp fix for making it so you cannot use lever while rope pulling.
     /// </summary>
