@@ -122,7 +122,7 @@ public class Power : Interactable
         if(angleDiff1 > 5 && canPull)
         {
             leverTrans.Rotate(0,0, rotSpeed);
-        } else
+        } else if(canPull) // bool check added to stop lever consistently being set
         {
             leverTrans.rotation = fullPullRotation;
             canPull = false; // This stops bug where lever starts going past desired angle.
@@ -149,7 +149,7 @@ public class Power : Interactable
         {
             //Debug.Log("FIGHT me!");
             leverTrans.Rotate(0,0, -rotSpeed);
-        } else
+        } else if(leverResetting) // bool check added to stop lever consistently being set
         {
             leverTrans.rotation = nonPullRotation;
             Powering(false);
@@ -171,7 +171,7 @@ public class Power : Interactable
         {
             gears.EnableSystem(true);
             gears2.EnableSystem(true);
-            
+
             Fuel.FuelDrainOverTime();
             onSwitch = false;
         }
