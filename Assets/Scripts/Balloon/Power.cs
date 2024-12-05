@@ -62,6 +62,7 @@ public class Power : Interactable
     [Header("Sounds")]
     [SerializeField] private AK.Wwise.Event burnerStart;
     [SerializeField] private AK.Wwise.Event burnerStop;
+    [SerializeField] private GameObject soundTarget;
 
     
 
@@ -97,13 +98,13 @@ public class Power : Interactable
 
         if (playerPull.WasPressedThisFrame())
         {
-            burnerStart.Post(gameObject);
+            burnerStart.Post(soundTarget);
         }
 
         if(playerPull.WasReleasedThisFrame())
         {
             LeverReleased();
-            burnerStop.Post(gameObject);
+            burnerStop.Post(soundTarget);
         }
 
         if(!beingPulled)
