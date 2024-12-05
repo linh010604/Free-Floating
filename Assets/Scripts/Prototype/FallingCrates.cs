@@ -49,8 +49,8 @@ public class FallingCrates : MonoBehaviour
             {
                 randomX = Random.Range(-spawnRangeRock,0);
             }
-            
-            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 30, -3);
+            // -3 z for jayb scene
+            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 30, -2f);
 
             GameObject rockObject = Instantiate(rock, spawnPosition, Quaternion.identity);
             Crate crate = rockObject.GetComponent<Crate>();
@@ -60,7 +60,7 @@ public class FallingCrates : MonoBehaviour
         if(Time.time >= crateTime + crateInterval && crateSpawning) // Crate spawn
         {
             randomX = Random.Range(-spawnRangeCrate, spawnRangeCrate);
-            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 20, -3);
+            Vector3 spawnPosition = new Vector3(Camera.main.transform.position.x + randomX, Camera.main.transform.position.y + 20, -2f);
             Instantiate(crate, spawnPosition, Quaternion.identity);
             crateTime = Time.time;
         }

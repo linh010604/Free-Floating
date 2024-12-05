@@ -26,7 +26,7 @@ public class Item : MonoBehaviour
         itemRigid.detectCollisions = true; // turn it back on here 
         PlayerMovement.PLAYER_MOVEMENT.heldItem = null;
         this.transform.parent = null;
-        this.transform.position = new Vector3(this.transform.position.x, this.transform.position.y, 0);
+        this.transform.position = new Vector3(this.transform.position.x, this.transform.position.y, transform.position.z + 0.5f);
 
     }
 
