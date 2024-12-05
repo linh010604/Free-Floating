@@ -86,8 +86,15 @@ public class GrapplerHook : MonoBehaviour
     public IEnumerator HookShoot()
     {
         bool shooting = true;
+        //Quaternion rot = new Quaternion();
+        //rot.SetLookRotation(myRigid.velocity);
+        //transform.rotation = Quaternion.Euler(myRigid.velocity);
+
         while (shooting)
         {
+
+            //transform.rotation = Quaternion.Euler(myRigid.velocity);
+
             yield return null;
             if (Vector3.Distance(transform.position, hookOrigin.transform.position) > hookRange)
             {
@@ -130,5 +137,10 @@ public class GrapplerHook : MonoBehaviour
         {
             Destroy(heldCrate.gameObject);
         }
+    }
+
+    public void UpdateRotation(Transform target)
+    {
+        transform.LookAt(target);
     }
 }

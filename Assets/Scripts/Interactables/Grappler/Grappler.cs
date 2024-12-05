@@ -165,5 +165,7 @@ public class Grappler : Interactable
         }
 
         cursor.transform.position = newPos;
+
+        grapplerHookScript.UpdateRotation(cursor.transform);
     }
 }
