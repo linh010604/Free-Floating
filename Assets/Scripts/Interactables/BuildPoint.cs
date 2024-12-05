@@ -19,7 +19,6 @@ public class BuildPoint : Interactable
     private void Start()
     {
         buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
-
     }
 
     public override void SimpleInteract()
@@ -30,8 +29,8 @@ public class BuildPoint : Interactable
         {
             buildCompleted.Invoke();
             PayCost();
-            Destroy(this.gameObject);
-            buildCounterScript.UpdateCounter();
+            this.gameObject.SetActive(false);
+            buildCounterScript.AddCounter();
         }
         else
         {
