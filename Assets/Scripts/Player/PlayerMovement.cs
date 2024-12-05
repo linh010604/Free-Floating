@@ -122,6 +122,9 @@ public class PlayerMovement : MonoBehaviour
         ladderMap.Enable();
 
         pointDirection = Vector3.forward;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
 
@@ -714,7 +717,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (bottomTrueTopFalse)
         {
-            currentLadderClimbPercent = 0.00000001f;
+            currentLadderClimbPercent = 0.1f;
             transform.position = currentLadder.GetLadderClimbPosition(currentLadderClimbPercent);
         }
         else

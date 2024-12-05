@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{EF614D0B-EB59-765C-7676-FBA164658C59}",
+    "Hash": "{401792D1-8700-B36D-6193-EB585E1797AB}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -29,7 +29,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "FireStart.wav",
-      "CachePath": "F7/{F780801A-F94E-76AE-EF5C-49379362879B}.wem"
+      "CachePath": "04/{04AF33A8-849E-7482-D24A-9C9EF5AFCFB4}.wem"
      },
      {
       "Id": "349014911",
@@ -37,7 +37,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "FireCrackle.wav",
-      "CachePath": "6E/{6ED9039F-E012-A228-7E36-45852C263B7E}.wem"
+      "CachePath": "CB/{CB5C4A65-9B7C-9EC9-7496-FAA008D032E2}.wem"
      },
      {
       "Id": "349014912",
@@ -45,7 +45,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "FireCrackle.wav",
-      "CachePath": "F9/{F93CA35F-A2DC-0E87-3EB2-2A03BA27573D}.wem"
+      "CachePath": "AB/{ABBC5D85-9837-D51A-FEB8-C382022C777C}.wem"
      },
      {
       "Id": "453131899",
@@ -53,7 +53,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "RocketEngine.wav",
-      "CachePath": "49/{49BC5B3F-D7F9-974E-5ED7-BFA409DA1C21}.wem"
+      "CachePath": "4F/{4F3AE8AD-3E8B-93D9-0D7A-FA801CD9D810}.wem"
      },
      {
       "Id": "499203162",
@@ -69,7 +69,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "FireCrackle.wav",
-      "CachePath": "FF/{FF7DB0E3-74D8-FA25-FE07-00EBAED606BD}.wem"
+      "CachePath": "08/{086F11E4-368B-50F0-E4FC-71533C58F9F2}.wem"
      },
      {
       "Id": "624203877",
@@ -77,7 +77,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "RocketEngine.wav",
-      "CachePath": "08/{08F44921-A45A-6291-68AC-39EAEF93EF8C}.wem"
+      "CachePath": "4A/{4AF41173-F610-3762-E7F9-668725954034}.wem"
      },
      {
       "Id": "681465565",
@@ -85,7 +85,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "RocketEngine.wav",
-      "CachePath": "F8/{F885DF65-C71D-20A1-6627-122E21AD281E}.wem"
+      "CachePath": "69/{690AA89D-0991-64A2-FA35-13842FB9BF31}.wem"
      }
     ],
     "Events": [
@@ -169,6 +169,6 @@
     ]
    }
   ],
-  "FileHash": "{AF97667B-6F32-97DB-6EA2-FA1D51608F2B}"
+  "FileHash": "{2D1F0A9E-6B8E-853B-BA0A-E520DC6D3181}"
  }
 }

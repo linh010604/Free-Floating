@@ -15,6 +15,8 @@ public class Ladder : MonoBehaviour
     public Collider ladderTopCollider;
     public Collider ladderBottomCollider;
 
+    [HideInInspector] private float ladderHeight;
+
     public Vector3 GetLadderClimbPosition(float ladderClimbPercent)
     {
         Vector3 point = Vector3.Lerp(ladderBottom.position, ladderTop.position, ladderClimbPercent);
