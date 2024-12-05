@@ -137,3 +137,4 @@ $RECYCLE.BIN/
 .vscode/settings.json
 .vscode/launch.json
 .vscode/extensions.json
+Assets/Wwise/Editor/ProjectData/AkWwiseProjectData.asset
