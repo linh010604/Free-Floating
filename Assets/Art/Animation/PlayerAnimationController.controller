@@ -210,10 +210,10 @@ AnimatorStateMachine:
     m_Position: {x: 470, y: 70, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2900908914264189785}
-    m_Position: {x: 360, y: 190, z: 0}
+    m_Position: {x: 280, y: 200, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2469360360700034498}
-    m_Position: {x: 642.18713, y: 194.72147, z: 0}
+    m_Position: {x: 630, y: 210, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -294,9 +294,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0
+  m_TransitionDuration: 0.1
   m_TransitionOffset: 0
-  m_ExitTime: 0
+  m_ExitTime: 0.000000024873522
   m_HasExitTime: 0
   m_HasFixedDuration: 0
   m_InterruptionSource: 2
