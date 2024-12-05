@@ -9,6 +9,7 @@ public class ItemDumpBox : Interactable
 
     public override void SimpleInteract()
     {
+        clunkSoundEvent.Post(gameObject);
         base.SimpleInteract();
         InventoryManager.eItemType itemType = PlayerMovement.PLAYER_MOVEMENT.heldItem.itemType;
         PlayerMovement.PLAYER_MOVEMENT.RemovePlayerHeldItem();
