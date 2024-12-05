@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 349e740dc5ce04963b547473371a0450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemType: 1
+  itemType: 2
   pickupPromptText: Press "F" to pick up Coal
   dropPromptText: Press "F" to drop Coal
   itemRigid: {fileID: 5019479342473996290}
