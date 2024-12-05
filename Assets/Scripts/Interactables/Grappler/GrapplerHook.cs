@@ -14,6 +14,7 @@ public class GrapplerHook : MonoBehaviour
     [SerializeField] private Transform hookOrigin;
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
+    [SerializeField] private GameObject hookCollider;
     private IEnumerator shootHookRoutine;
     private IEnumerator retractHookRoutine;
 
@@ -25,6 +26,7 @@ public class GrapplerHook : MonoBehaviour
     private void Start()
     {
         hasCrate = false;
+        hookCollider.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -59,6 +61,7 @@ public class GrapplerHook : MonoBehaviour
         dir.Normalize();
         dir = dir * hookSpeed;
         hasCrate = false;
+        hookCollider.SetActive(true);
 
         myRigid.isKinematic = false;
         myRigid.AddForce(dir, ForceMode.Impulse);
@@ -118,6 +121,7 @@ public class GrapplerHook : MonoBehaviour
         myGrappler.ResetHook();
         retractHookRoutine = null;
         shootHookRoutine = null;
+        hookCollider.SetActive(false);
     }
 
     public void DestroyCrate()
