@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Wwise;
 
 
 public class Power : Interactable
@@ -58,6 +59,10 @@ public class Power : Interactable
     public GearSystem gears;
     public GearSystem gears2;
 
+    [Header("Sounds")]
+    [SerializeField] private AK.Wwise.Event burnerStart;
+    [SerializeField] private AK.Wwise.Event burnerStop;
+
     
 
     void Awake()
@@ -90,9 +95,15 @@ public class Power : Interactable
             PullingLever(Time.deltaTime * pullSpeed);
         }
 
+        if (playerPull.WasPressedThisFrame())
+        {
+            burnerStart.Post(gameObject);
+        }
+
         if(playerPull.WasReleasedThisFrame())
         {
             LeverReleased();
+            burnerStop.Post(gameObject);
         }
 
         if(!beingPulled)
