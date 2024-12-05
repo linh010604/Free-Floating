@@ -357,14 +357,14 @@ public class PlayerMovement : MonoBehaviour
         //quick little capsulecast in the direction of the playermovement so the player doesn't stick to walls
         //works by casting a small sphere where the player would be moving, and then if that moves into a wall, it stops the player moving in that direction
         //otherwise the player would be able to stick to walls by constantly running into them
-        if (Physics.CapsuleCast(transform.position - Vector3.up * (0.5f * wallAvoidanceHeight), transform.position + Vector3.up * (0.5f * wallAvoidanceHeight), playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
-        {
-            return;
-        }
-        else
-        {
+        // if (Physics.CapsuleCast(transform.position - Vector3.up * (0.5f * wallAvoidanceHeight), transform.position + Vector3.up * (0.5f * wallAvoidanceHeight), playerCollider.radius, transform.right * leftRightMovement, wallAvoidanceSize, playerCollisionLayers))
+        // {
+        //     return;
+        // }
+        // else
+        // {
             playerRigid.velocity = playerRigid.velocity + Vector3.right * leftRightMovement * moveSpeed;
-        }
+        //}
     }
 
     //interacts with nearby objects

@@ -22,6 +22,7 @@ public class BuildPointCounter : MonoBehaviour
             {
                 foreach (GameObject obj in objectDestroy)
                 {
+                    if (obj != null)
                     obj.SetActive(false);
                 }
             }
