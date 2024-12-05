@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Driller : Interactable
 {
@@ -14,7 +15,9 @@ public class Driller : Interactable
     private float drillingTime = 0f;
     [Tooltip("Drilling period")]
     public float spawnInterval = 5f;
+    public Image countdownImage;
     private string startText;
+
 
     private void Update()
     {
@@ -23,6 +26,10 @@ public class Driller : Interactable
         if (isDrilling)
         {
             drillingTime += Time.deltaTime;
+            if (countdownImage != null)
+            {
+                countdownImage.fillAmount = drillingTime / spawnInterval;
+            }
 
             // Check if it's time to spawn a small block
             if (drillingTime >= spawnInterval)
@@ -30,6 +37,7 @@ public class Driller : Interactable
                 SpawnSmallBlock();
                 drillingTime = 0f; // Reset the timer
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                
             }
         }
     }
@@ -41,6 +49,7 @@ public class Driller : Interactable
         startText = interactionPrompt;
         interactionPrompt = stopInteractionPrompt;
         PlayerMovement.PLAYER_MOVEMENT.ShowTextForEndInteract(stopInteractionPrompt);
+        PlayerMovement.PLAYER_MOVEMENT.heldItem.DestroyItem();
         isDrilling = true;
         drillingTime = 0f; // Reset the timer
         Debug.Log("Player is now sticking to the block.");
@@ -53,6 +62,10 @@ public class Driller : Interactable
     {
         isDrilling = false;
         drillingTime = 0f; // Reset the timer
+        if (countdownImage != null)
+        {
+            countdownImage.fillAmount = 0; // Reset fill amount
+        }
         interactionPrompt = startText;
         Debug.Log("Player has exited the stick status.");
         PlayerMovement.PLAYER_MOVEMENT.ShowPromptText();

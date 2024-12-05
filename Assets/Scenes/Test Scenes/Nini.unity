@@ -238,11 +238,6 @@ MonoBehaviour:
   unloadTriggerList: 958ca0ea
   bankNameInternal: 
   valueGuidInternal: 
---- !u!1 &262671150 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1016233747362205773, guid: b2b288c959fa545df9b3eabde3ca3d97, type: 3}
-  m_PrefabInstance: {fileID: 1351432866}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &319602301
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,7 +655,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 836818745}
-  - component: {fileID: 836818744}
   - component: {fileID: 836818746}
   m_Layer: 0
   m_Name: WwiseGlobal
@@ -669,31 +663,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &836818744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 836818743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc272f0f8f16a4ffa98e3a4e6ad51360, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  InitializationSettings: {fileID: 11400000, guid: b7015ee26ad2d483dbc5242aade81e91, type: 2}
-  basePath: 
-  language: 
-  defaultPoolSize: 0
-  lowerPoolSize: 0
-  streamingPoolSize: 0
-  memoryCutoffThreshold: 0
-  monitorPoolSize: 0
-  monitorQueuePoolSize: 0
-  callbackManagerBufferSize: 0
-  spatialAudioPoolSize: 0
-  maxSoundPropagationDepth: 0
-  engineLogging: 0
 --- !u!4 &836818745
 Transform:
   m_ObjectHideFlags: 0
@@ -1342,6 +1311,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f158f4a46a7644e2aed3a3a9f17d9e0, type: 3}
+--- !u!1001 &4389249071765524558
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.1711564
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4505251623586654085, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4593299032837408478, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
+      propertyPath: m_Name
+      value: Rock Item
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ebd220619c1788c4093779fb8bcf79dc, type: 3}
 --- !u!1001 &6094110110666852725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1364,7 +1390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1472,14 +1498,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1119830034127750437, guid: 31bc597a0af78d746a312614ccec25c4, type: 3}
-      propertyPath: materialPrefab
-      value: 
-      objectReference: {fileID: 262671150}
-    - target: {fileID: 1119830034127750437, guid: 31bc597a0af78d746a312614ccec25c4, type: 3}
-      propertyPath: interactionPrompt
-      value: Press "E" and wait 5s to Drill
-      objectReference: {fileID: 0}
     - target: {fileID: 1716788373064705298, guid: 31bc597a0af78d746a312614ccec25c4, type: 3}
       propertyPath: m_Name
       value: Driller
@@ -1540,6 +1558,7 @@ SceneRoots:
   - {fileID: 6094110110666852725}
   - {fileID: 1468594688724322426}
   - {fileID: 1351432866}
+  - {fileID: 4389249071765524558}
   - {fileID: 2248715555919254413}
   - {fileID: 756479539}
   - {fileID: 7222954342323596260}

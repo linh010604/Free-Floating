@@ -60,9 +60,13 @@ public class OverheatMeter : MonoBehaviour
         {
             pinTrans.RotateAround(centerTrans.position, Vector3.back, Time.deltaTime * meterIncreaseSpeed);
             float angleProgress = Mathf.Clamp01((totalAngleDif1 - angleDifference1) / totalAngleDif1); 
-            newSpeedLerp = Climb.GetMinClimb() + ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * angleProgress);
+            // Stop progressing once we reach halfway mark on meter
+            if(angleProgress <= 0.5f)
+            {
+            newSpeedLerp = Climb.GetMinClimb() + (Climb.GetMaxClimb() - Climb.GetMinClimb()) * (angleProgress); 
             Climb.SetClimb(newSpeedLerp); 
             SkyboxScroll.SetScroll(newSpeedLerp);
+            }
             zeroPressure = false;
         } 
 
@@ -85,14 +89,14 @@ public class OverheatMeter : MonoBehaviour
             // only adjust speed if greater than min, active adjustment
             if(Climb.GetClimb() > Climb.GetMinClimb())
             {
-                newSpeedLerp2 = Climb.GetMaxClimb() - ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * angleProgress2);
+                newSpeedLerp2 = Climb.GetMaxClimb() - ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * (angleProgress2));
                 Climb.SetClimb(newSpeedLerp2);
             }
             
             // if releasing pressure but at 0 climb speed, i.e. out of fuel or lever not pulled. invisible adjustment
             else if(Climb.GetClimb() <= 0)
             {
-                newSpeedLerp2 = Climb.GetMaxClimb() - ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * angleProgress2);
+                newSpeedLerp2 = Climb.GetMaxClimb() - ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * (angleProgress2));
                 Fuel.SetOldSpeed(newSpeedLerp2);
             }
             SkyboxScroll.SetScroll(newSpeedLerp2);

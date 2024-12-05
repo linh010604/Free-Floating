@@ -12,8 +12,8 @@ public class InventoryManager : MonoBehaviour
         wood,
         scrap,
         coal,
-        item1,
-        item2
+        rock,
+        metal
     }
 
     [Header("Text Panels")]
