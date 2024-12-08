@@ -2189,6 +2189,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7031522548449435502, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 7031522548449435502, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.98
+      objectReference: {fileID: 0}
     - target: {fileID: 7218014674296871024, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_fontAsset
       value: 
