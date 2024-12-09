@@ -5,6 +5,7 @@ using UnityEngine;
 public class CraftingBench : Interactable
 {
     [SerializeField] private GameObject recipePanel;
+    [SerializeField] private Transform itemDropPoint;
 
     private IEnumerator craftingRoutine = null;
 
@@ -72,6 +73,6 @@ public class CraftingBench : Interactable
 
     private void EndCrafting(InventoryManager.eItemType product)
     {
-
+        InventoryManager.INVENTORY_MANAGER.CreateItem(product, itemDropPoint.position);
     }
 }

@@ -67,6 +67,7 @@ public class Interactable : MonoBehaviour
             {
                 return false;
             }
+            
             if(itemsAccepted.Contains(PlayerMovement.PLAYER_MOVEMENT.heldItem.itemType) == false)
             {
                 return false;
