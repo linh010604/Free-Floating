@@ -44,10 +44,10 @@ public class CameraControl : MonoBehaviour
 
     private IEnumerator MainCameraZoomRoutine(float targetZ)
     {
-        Vector3 startPos = mainCameraHolder.transform.localPosition;
-        Vector3 targetPos = new Vector3(mainCameraHolder.transform.localPosition.x, mainCameraHolder.transform.localPosition.y, targetZ);
-        Debug.Log(startPos);
-        Debug.Log(targetPos);
+        float startZ = mainCameraHolder.transform.localPosition.z;
+        //float targetZ = new Vector3(mainCameraHolder.transform.localPosition.x, mainCameraHolder.transform.localPosition.y, targetZ);
+        //Debug.Log(startPos);
+        //Debug.Log(targetPos);
 
         bool zooming = true;
         float timer = 0;
@@ -55,18 +55,29 @@ public class CameraControl : MonoBehaviour
         {
             timer = timer + Time.deltaTime;
             float lerpVal = timer / cameraZoomTime;
+            float dist = targetZ - startZ;
             //Debug.Log(lerpVal);
-            Vector3 pos = Vector3.Lerp(startPos, targetPos, lerpVal);
-            Debug.Log(pos);
+            float zPos = (dist * lerpVal) + startZ;
+            //Debug.Log(pos);
+            Vector3 pos = new Vector3(mainCameraHolder.transform.localPosition.x, mainCameraHolder.transform.localPosition.y, zPos);
             mainCameraHolder.transform.localPosition = pos;
 
             if(timer >= cameraZoomTime)
             {
                 zooming = false;
-                mainCameraHolder.transform.localPosition = targetPos;
+                Vector3 finalPos = new Vector3(mainCameraHolder.transform.localPosition.x, mainCameraHolder.transform.localPosition.y, targetZ);
+                mainCameraHolder.transform.localPosition = finalPos;
             }
 
             yield return null;
         }
     }
+
+    /*
+    private IEnumerator MainCameraDollyYRoutine(float targetY)
+    {
+        Vector3 startPos = mainCameraHolder.transform.localPosition;
+        Vector3 targetPos = new Vector3(mainCameraHolder.transform.localPosition.)
+    }
+    */
 }

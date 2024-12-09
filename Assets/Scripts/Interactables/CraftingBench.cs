@@ -4,5 +4,74 @@ using UnityEngine;
 
 public class CraftingBench : Interactable
 {
-    
+    [SerializeField] private GameObject recipePanel;
+
+    private IEnumerator craftingRoutine = null;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        recipePanel.SetActive(false);
+    }
+
+    public override bool CanInteractCheck()
+    {
+        if(craftingRoutine != null)
+        {
+            return false;
+        }
+
+        return base.CanInteractCheck();
+    }
+
+    public override void PlayerStartInteraction()
+    {
+        base.PlayerStartInteraction();
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
+        recipePanel.SetActive(true);
+    }
+
+    public override void PlayerEndInteraction()
+    {
+        base.PlayerEndInteraction();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        recipePanel.SetActive(false);
+    }
+
+    public void StartCrafting(InventoryManager.eItemType product, float timeToCraft)
+    {
+        if(craftingRoutine == null)
+        {
+            craftingRoutine = CraftingRoutine(product, timeToCraft);
+            StartCoroutine(craftingRoutine);
+        }
+        else
+        {
+            Debug.LogWarning("Tried to start crafting while a recipe is already being made!");
+        }
+    }
+
+    private IEnumerator CraftingRoutine(InventoryManager.eItemType product, float timeToCraft)
+    {
+        PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+        float timer = 0;
+        bool crafting = true;
+        while (crafting)
+        {
+            yield return null;
+            timer = timer + Time.deltaTime;
+            if(timer >= timeToCraft)
+            {
+                crafting = false;
+            }
+        }
+        EndCrafting(product);
+    }
+
+    private void EndCrafting(InventoryManager.eItemType product)
+    {
+
+    }
 }

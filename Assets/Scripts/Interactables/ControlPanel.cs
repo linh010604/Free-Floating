@@ -21,6 +21,9 @@ public class ControlPanel : Interactable
     [SerializeField] private float handlePullLength;
     [SerializeField] private float handleReturnTime;
 
+    [Header("Extra")]
+    [SerializeField] private float cameraZoomZ;
+
     private int vertPos = 2;
     private int horizPos = 2;
 
@@ -40,6 +43,7 @@ public class ControlPanel : Interactable
     {
         base.PlayerStartInteraction();
         cursor.SetActive(true);
+        CameraControl.CAMERA_CONTROL.StartCameraZoom(cameraZoomZ);
         //fullPanel.SetActive(true);
         //Cursor.visible = true;
     }
@@ -49,6 +53,7 @@ public class ControlPanel : Interactable
         base.PlayerEndInteraction();
         cursor.transform.position = cursorDefaultPos.position;
         cursor.SetActive(false);
+        CameraControl.CAMERA_CONTROL.ResetCameraZoom();
         //fullPanel.SetActive(false);
         //Cursor.visible = false;
         holdingHandle = false;

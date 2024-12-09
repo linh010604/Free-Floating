@@ -59,7 +59,7 @@ public class Interactable : MonoBehaviour
         PlayerMovement.PLAYER_MOVEMENT.ShowPromptText();
     }
 
-    public bool CanInteractCheck()
+    public virtual bool CanInteractCheck()
     {
         if(PlayerMovement.PLAYER_MOVEMENT.heldItem != null)
         {

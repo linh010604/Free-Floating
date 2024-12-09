@@ -11,9 +11,9 @@ public class Grappler : Interactable
     private GameObject mainCamera;
     //[SerializeField] private float hookCooldown;
     public Transform hookOrigin;
-    [SerializeField] private float hookRange;
-    [SerializeField] private float hookSpeed;
-    [SerializeField] private float hookResetDistance;
+    //[SerializeField] private float hookRange;
+    //[SerializeField] private float hookSpeed;
+    //41[SerializeField] private float hookResetDistance;
     [SerializeField] private bool hookFired;
     [SerializeField] private float cursorRange;
     [SerializeField] private Transform cursorOrigin;
