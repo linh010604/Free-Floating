@@ -5,33 +5,61 @@ using UnityEngine;
 public class BuildPointCounter : MonoBehaviour
 {
     [SerializeField] private int buildCounter = 0;
-    [SerializeField] private List<GameObject> objectCreate;
-    [SerializeField] private List<GameObject> objectDestroy;
+    [SerializeField] private List<GameObject> room;
+    [SerializeField] private List<GameObject> buildPoint;
 
-
-    private void Update()
+    private void ActivateRoom()
     {
-        if (buildCounter == 2) 
+        int index = buildCounter - 1;
+        if (buildCounter == 3)
         {
-            foreach (GameObject obj in objectCreate)
-            {
-                obj.SetActive(true);
-            }
-        }
-        else if (buildCounter == 3)
-            {
-                foreach (GameObject obj in objectDestroy)
-                {
-                    if (obj != null)
-                    obj.SetActive(false);
-                }
-            }
+            /// Creation of room
+            room[index].SetActive(true);
 
+            ///Deactivation of the 2 build points
+            if (buildPoint[index].activeSelf)
+            {
+                buildPoint[index].SetActive(false);
+            }
+            else
+            {
+                buildPoint[index + 1].SetActive(false);
+            }
+            
+        }
+        else if (buildCounter == 2)
+        {
+            room[index].SetActive(true);
+
+            buildPoint[index].SetActive(true);
+            buildPoint[index+1].SetActive(true);
+        }
+        else if (buildCounter == 1)
+        {
+            room[index].SetActive(true);
+            
+            buildPoint[index + 1].SetActive(true);
+        }
     }
-    public void UpdateCounter()
+    private void DeactivateRoom()
+    {
+        room[buildCounter].SetActive(false);
+        buildPoint[buildCounter].SetActive(true);
+        
+    }
+    public void AddCounter()
     {
         buildCounter++;
+        ActivateRoom();
     }
+    public void RemoveCounter()
+    {
+        buildCounter--;
+        DeactivateRoom();
+    }
+
+
+
 
 
 }

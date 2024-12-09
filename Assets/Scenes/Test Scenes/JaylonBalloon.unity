@@ -287,7 +287,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &172825054
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2188,6 +2188,14 @@ PrefabInstance:
     - target: {fileID: 6973409029707123792, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7031522548449435502, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 7031522548449435502, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.98
       objectReference: {fileID: 0}
     - target: {fileID: 7218014674296871024, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_fontAsset
