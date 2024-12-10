@@ -10,9 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 8592343032884865014}
   - component: {fileID: 534962502627451635}
-  m_Layer: 0
+  - component: {fileID: -5581902858735199743}
+  - component: {fileID: 1448450947651062744}
+  m_Layer: 15
   m_Name: NewCrate
-  m_TagString: Crate
+  m_TagString: Grabbable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -52,6 +54,60 @@ MonoBehaviour:
   playerBalloon: {fileID: 0}
   destroyDistance: 999
   myIcon: {fileID: 3626565645946124492}
+  rb: {fileID: -5581902858735199743}
+  dropKeys: 000000000200000001000000
+  dropValues:
+  - {x: 1, y: 3}
+  - {x: 1, y: 3}
+  - {x: 0, y: 2}
+--- !u!54 &-5581902858735199743
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654444934835637104}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!65 &1448450947651062744
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654444934835637104}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1955865786401148614
 GameObject:
   m_ObjectHideFlags: 0
@@ -62,7 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2507391894732177637}
   - component: {fileID: 7164076847116995169}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146,7 +202,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4199002999531601}
   - component: {fileID: 3626565645946124492}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: CrateIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,7 +249,7 @@ GameObject:
   - component: {fileID: 3555098459606994595}
   - component: {fileID: 4379296200666277257}
   - component: {fileID: 2756556937159610192}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,7 +354,7 @@ GameObject:
   - component: {fileID: 400365181421306732}
   - component: {fileID: 6839633458962401110}
   - component: {fileID: 7907327315248631988}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -403,7 +459,7 @@ GameObject:
   - component: {fileID: 7686147290273176517}
   - component: {fileID: 6152443916003759124}
   - component: {fileID: 4471583340944882476}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}

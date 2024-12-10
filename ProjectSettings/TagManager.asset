@@ -7,9 +7,9 @@ TagManager:
   - Ground
   - Interactable
   - Item
-  - Crate
   - Handle
   - Ladder
+  - Grabbable
   layers:
   - Default
   - TransparentFX

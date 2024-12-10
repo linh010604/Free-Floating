@@ -9,7 +9,7 @@ public class Item : MonoBehaviour
     public string pickupPromptText;
     public string dropPromptText;
 
-    [SerializeField] private Rigidbody itemRigid;
+    public Rigidbody itemRigid;
 
     public void PickUpItem()
     {

@@ -12,29 +12,34 @@ public class InventoryManager : MonoBehaviour
         wood,
         scrap,
         coal,
-        rock,
-        metal
+        metal,
+        asteroid
     }
 
     [Header("Text Panels")]
     [SerializeField] private TextMeshProUGUI woodTextPanel;
     [SerializeField] private TextMeshProUGUI scrapTextPanel;
     [SerializeField] private TextMeshProUGUI coalTextPanel;
+    [SerializeField] private TextMeshProUGUI metalTextPanel;
 
     [Header("Prefixes")]
     [SerializeField] private string woodTextPrefix;
     [SerializeField] private string scrapTextPrefix;
     [SerializeField] private string coalTextPrefix;
+    [SerializeField] private string metalTextPrefix;
 
     [Header("Prefabs")]
     public GameObject woodItemPrefab;
     public GameObject scrapItemPrefab;
     public GameObject coalItemPrefab;
+    public GameObject metalItemPrefab;
+    public GameObject asteroidItemPrefab;
 
     //item totals
     [HideInInspector] public int woodCount;
     [HideInInspector] public int scrapCount;
     [HideInInspector] public int coalCount;
+    [HideInInspector] public int metalCount;
 
     private void Awake()
     {
@@ -66,6 +71,10 @@ public class InventoryManager : MonoBehaviour
             case eItemType.coal:
                 coalCount = coalCount + numberToChange;
                 coalTextPanel.text = new string(coalTextPrefix + " " + coalCount);
+                break;
+            case eItemType.metal:
+                metalCount = metalCount + numberToChange;
+                metalTextPanel.text = new string(metalTextPrefix + " " + metalCount);
                 break;
         }
     }
@@ -101,6 +110,15 @@ public class InventoryManager : MonoBehaviour
                 {
                     return false;
                 }
+            case eItemType.metal:
+                if(numberToCheck >= metalCount)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
         }
 
         Debug.LogWarning("Trying to check a type of item that isn't established in the CheckEnoughItems function");
@@ -120,6 +138,12 @@ public class InventoryManager : MonoBehaviour
                 break;
             case eItemType.coal:
                 item = Instantiate<GameObject>(coalItemPrefab);
+                break;
+            case eItemType.metal:
+                item = Instantiate<GameObject>(metalItemPrefab);
+                break;
+            case eItemType.asteroid:
+                item = Instantiate<GameObject>(asteroidItemPrefab);
                 break;
         }
 

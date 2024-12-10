@@ -6,7 +6,7 @@ using NaughtyAttributes;
 public class GrapplerHook : MonoBehaviour
 {
     [HideInInspector] public bool hasCrate;
-    private Crate heldCrate;
+    public Grabbable heldCrate;
 
     [Required] [SerializeField] private Rigidbody myRigid;
     [Required] [SerializeField] private Grappler myGrappler;
@@ -31,26 +31,19 @@ public class GrapplerHook : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Crate"))
+        if (other.gameObject.CompareTag("Grabbable"))
         {
             Debug.Log("caught crate");
             other.transform.parent = this.gameObject.transform;
             hasCrate = true;
-            heldCrate = other.gameObject.GetComponent<Crate>();
+            heldCrate = other.gameObject.GetComponent<Grabbable>();
+            heldCrate.rb.isKinematic = true;
             if(heldCrate == null)
             {
                 Debug.LogWarning("Caught a crate with no Crate script. Fix that pls");
             }
 
-            heldCrate.TurnOffRB();
-        }
-    }
-
-    public void CatchHook()
-    {
-        if(heldCrate != null)
-        {
-            Destroy(heldCrate.gameObject);
+            //heldCrate.TurnOffRB();
         }
     }
 
@@ -135,7 +128,7 @@ public class GrapplerHook : MonoBehaviour
     {
         if(heldCrate != null)
         {
-            Destroy(heldCrate.gameObject);
+            heldCrate.DestroySelf();
         }
     }
 
