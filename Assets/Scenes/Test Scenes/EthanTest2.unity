@@ -521,6 +521,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1582139045618565684, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
   m_PrefabInstance: {fileID: 2688996554905261923}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1169779716 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7917633170513043053, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+  m_PrefabInstance: {fileID: 2688996554905261923}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1225181666 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2815433035329626886, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
@@ -960,6 +965,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: balloonCenterTransform
+      value: 
+      objectReference: {fileID: 1169779716}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

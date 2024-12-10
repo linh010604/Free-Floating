@@ -44,6 +44,10 @@ public class CraftingRecipe : MonoBehaviour
         if (CheckIfCanCraft())
         {
             craftingBench.StartCrafting(product, timeToCraft);
+            foreach(KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
+            {
+                InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(pair.Key, pair.Value * -1);
+            }
         }
         else
         {
