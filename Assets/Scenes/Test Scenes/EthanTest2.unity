@@ -1039,6 +1039,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: BalloonShip
       objectReference: {fileID: 0}
+    - target: {fileID: 3684391543224427679, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: itemXForceMinMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3684391543224427679, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: itemXForceMinMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3684391543224427679, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: itemYForceMinMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3684391543224427679, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: itemYForceMinMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5183289183264870121, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: gears
       value: 
