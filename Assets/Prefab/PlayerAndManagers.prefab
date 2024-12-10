@@ -266,7 +266,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 30647
+    m_Bits: 63415
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -3569,8 +3569,8 @@ MonoBehaviour:
   balloonCenterTransform: {fileID: 0}
   grabbableCounter: 0
   grabbableMax: 5
-  xMinMax: {x: 7, y: 15}
-  aboveBalloonYMinMax: {x: 10, y: 25}
+  xMinMax: {x: -7, y: -15}
+  aboveBalloonYMinMax: {x: 5, y: 25}
   belowBalloonYMinMax: {x: 10, y: 25}
   zValue: 0
   spawnMinimumY: 0
