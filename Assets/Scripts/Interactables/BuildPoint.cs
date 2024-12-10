@@ -18,7 +18,6 @@ public class BuildPoint : Interactable
 
     private void Start()
     {
-        Debug.Log("wowie");
         buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
     }
 

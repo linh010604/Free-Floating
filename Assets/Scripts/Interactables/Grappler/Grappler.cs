@@ -109,16 +109,16 @@ public class Grappler : Interactable
         Debug.Log(maxAltitude*.66f);
         if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .66f))
         {
-            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
+            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.coal);
             PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
             Debug.Log("1");
         }
         else if (grapplerHookScript.hasCrate && (currentAltitude >= maxAltitude * .33f))
         {
-            float x = Random.value < 0.5f ? -1 : 1;
-            if (x == -1)
+            int randomValue = Random.Range(0, 2);
+            if (randomValue == 0)
             {
-                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.coal);
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
                 Debug.Log("2");
             }
@@ -131,10 +131,16 @@ public class Grappler : Interactable
         }
         else if (grapplerHookScript.hasCrate)
         {
-            float y = Random.value < 0.5f ? -1 : 1;
-            if (y == -1)
+            int randomValue = Random.Range(0, 3);
+            if (randomValue == 0)
             {
                 PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.wood);
+                PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
+                Debug.Log("2");
+            }
+            if (randomValue == 1)
+            {
+                PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.scrap);
                 PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
                 Debug.Log("2");
             }

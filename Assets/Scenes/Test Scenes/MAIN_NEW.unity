@@ -2500,6 +2500,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 459237300665504012, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
+      propertyPath: interactCooldownTime
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 757700427531081278, guid: aabbc45f6ebdfb24fa7dc14e51d91c9c, type: 3}
       propertyPath: itemsAccepted.Array.data[0]
       value: 2
