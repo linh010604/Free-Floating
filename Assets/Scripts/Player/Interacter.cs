@@ -44,6 +44,10 @@ public class Interacter : MonoBehaviour
             if (collider.gameObject.CompareTag("Interactable"))
             {
                 Interactable interactable = collider.gameObject.GetComponent<Interactable>();
+                if(interactable == null)
+                {
+                    Debug.LogWarning("this thingy doesn't have an interactable script, but is getting picked up by the Interacter script! " + collider.gameObject);
+                }
                 easyInteractablesInRange.Add(interactable);
             }
         }
