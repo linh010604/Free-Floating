@@ -28,6 +28,8 @@ public class UIManager : MonoBehaviour
     public int pausePageIndex = 1;
     [Tooltip("Whether or not to allow pausing")]
     public bool allowPause = true;
+    [Tooltip("Pause Icon")]
+    public GameObject pauseIcon;
 
     [Header("Input Actions & Controls")]
     public InputAction pauseAction;
@@ -168,16 +170,22 @@ public class UIManager : MonoBehaviour
                     CursorManager.instance.ChangeCursorMode(CursorManager.CursorState.InGame);
                 }
                 GoToPage(defaultPage);
+                pages[pausePageIndex].TogglePauseMenu(true);
                 Time.timeScale = 1;
+                if (pauseIcon)
+                    pauseIcon.SetActive(false);
                 isPaused = false;
             }
             else
             {
+                pages[pausePageIndex].TogglePauseMenu(false);
                 if (CursorManager.instance != null)
                 {
                     CursorManager.instance.ChangeCursorMode(CursorManager.CursorState.Menu);
                 }
                 GoToPage(pausePageIndex);
+                if (pauseIcon) 
+                    pauseIcon.SetActive(true);
                 Time.timeScale = 0;
                 isPaused = true;
             }
@@ -228,6 +236,8 @@ public class UIManager : MonoBehaviour
         SetUpUIElements();
         InitilizeFirstPage();
         UpdateUI();
+        if (pauseIcon)
+            pauseIcon.SetActive(false);
     }
 
     /// <summary>
@@ -280,13 +290,16 @@ public class UIManager : MonoBehaviour
     /// void (no return)
     /// </summary>
     /// <param name="pageIndex">The index in the page list to go to</param>
+    /// <param name="pausePageIndex">The index in the page list to go to</param>
     public void GoToPage(int pageIndex)
     {
         if (pageIndex < pages.Count && pages[pageIndex] != null)
         {
             SetActiveAllPages(false);
-            pages[pageIndex].gameObject.SetActive(true);
+            if (pages[pageIndex].name != "PausePage")
+                pages[pageIndex].gameObject.SetActive(true);
             pages[pageIndex].SetSelectedUIToDefault();
+
         }
     }
 
@@ -321,7 +334,7 @@ public class UIManager : MonoBehaviour
         {
             foreach (UIPage page in pages)
             {
-                if (page != null)
+                if (page != null && page.name != "PausePage")
                     page.gameObject.SetActive(activated);
             }
         }
