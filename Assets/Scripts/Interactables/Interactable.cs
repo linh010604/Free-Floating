@@ -115,7 +115,7 @@ public class Interactable : MonoBehaviour
 
     private IEnumerator SimpleInteractCooldownRoutine()
     {
-        canInteract = false;
+        //canInteract = false;
         yield return new WaitForSeconds(interactCooldownTime);
         canInteract = true;
         simpleInteractCooldownRoutine = null;

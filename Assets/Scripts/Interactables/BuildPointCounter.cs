@@ -46,6 +46,7 @@ public class BuildPointCounter : MonoBehaviour
 
             buildPoint[index].SetActive(false);
             buildPoint[index+1].SetActive(true);
+            buildPoint[index+2].SetActive(true);
         }
         else if (buildCounter == 1)
         {
