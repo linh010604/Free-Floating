@@ -206,7 +206,7 @@ public class Grappler : Interactable
 
         cursor.transform.position = newPos;
 
-        grapplerHookScript.UpdateRotation(cursor.transform);
+        //grapplerHookScript.UpdateRotation(cursor.transform);
     }
 
     private void EjectItem(InventoryManager.eItemType itemType)
