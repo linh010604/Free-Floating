@@ -1873,7 +1873,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -239.99994, y: 101.7}
+  m_AnchoredPosition: {x: -239.99994, y: 79.3}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8265541736565681565
@@ -3565,7 +3565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cratePrefab: {fileID: 1654444934835637104, guid: 3c10774b2f18f44e28b7f648c55546e6, type: 3}
-  asteroidPrefab: {fileID: 0}
+  asteroidPrefab: {fileID: 1654444934835637104, guid: 2fd2002e1d87042adb591da43ca9722f, type: 3}
   balloonCenterTransform: {fileID: 0}
   grabbableCounter: 0
   grabbableMax: 5

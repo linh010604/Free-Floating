@@ -12,6 +12,10 @@ public class CraftingRecipe : MonoBehaviour
     [SerializeField] private CraftingBench craftingBench;
     [SerializeField] private float timeToCraft;
 
+    [SerializeField] private bool antennaRecipe;
+    [SerializeField] private bool radioControllerRecipe;
+    [SerializeField] private bool shieldingRecipe;
+
     private void Awake()
     {
         int counter = 0;
