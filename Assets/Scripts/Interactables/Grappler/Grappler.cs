@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Wwise;
 
 public class Grappler : Interactable
 {
@@ -23,6 +24,19 @@ public class Grappler : Interactable
     [Header("Cursor")]
     [SerializeField] private float cursorMargin;
 
+    [Header("Item Ejection Info")]
+    [SerializeField] private Vector2 itemXForceMinMax;
+    [SerializeField] private Vector2 itemYForceMinMax;
+    [SerializeField] private Transform ejectionPoint;
+
+    [Header("Line Renderer Info")]
+    [SerializeField] private LineRenderer ropeRenderer;
+    [SerializeField] private Transform ropeOrigin;
+    [SerializeField] private Transform ropeTarget;
+
+    [Header("Sound")]
+    [SerializeField]
+
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
@@ -34,6 +48,8 @@ public class Grappler : Interactable
         grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
         mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
+        HideRopeRenderer();
+        UpdateRopeRenderer();
     }
 
     public override void PlayerStartInteraction()
@@ -74,33 +90,47 @@ public class Grappler : Interactable
         {
             hookFired = true;
             grapplerHookScript.FireHook(cursor.transform.position);
+            ShowRopeRenderer();
         }
     }
 
-    /*
-    private IEnumerator ShootHookRoutine()
-    {
-        Vector3 dir = cursor.transform.position - hookOrigin.position;
-        dir.z = 0;
-        dir.Normalize();
-        dir = dir * hookSpeed;
-        grapplerHookScript.FireHook(dir);
-
-        //grapplerHook.transform.parent = null;
-        grapplerHook.transform.forward = dir;
-
-        grapplerHookScript.StartRetractHook();
-    }
-    */
-
     public void ResetHook()
     {
-        grapplerHookScript.CatchHook();
+        //checks for and spawns items
+        if(grapplerHookScript.heldCrate != null)
+        {
+            switch (grapplerHookScript.heldCrate.grabbableType)
+            {
+                case Grabbable.eGrabbableType.Crate:
+                    foreach(KeyValuePair<InventoryManager.eItemType, int> key in grapplerHookScript.heldCrate.drops)
+                    {
+                        for(int i = 0; i < key.Value; i++)
+                        {
+                            EjectItem(key.Key);
+                            Debug.Log("Item spawned");
+                        }
+                    }
+                    break;
+                case Grabbable.eGrabbableType.Asteroid:
+                    PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.asteroid);
+                    break;
+            }
+
+            grapplerHookScript.heldCrate.DestroySelf();
+        }
+        else
+        {
+            //do nothing
+        }
+
+        //finalizes the hook's position
         grapplerHook.transform.parent = this.gameObject.transform;
         grapplerHook.transform.position = hookOrigin.transform.position;
         grapplerHook.transform.rotation = hookOrigin.transform.rotation;
+        HideRopeRenderer();
         hookFired = false;
 
+        /*
         Altitude altitude = FindAnyObjectByType<Altitude>();
         float maxAltitude = altitude.GetMaxAltitude();
         float currentAltitude = altitude.GetCurrentAltitude();
@@ -151,6 +181,7 @@ public class Grappler : Interactable
                 Debug.Log("2");
             }
         }
+        */
     }
 
     private void MoveCursor(Vector2 playerInput)
@@ -172,6 +203,37 @@ public class Grappler : Interactable
 
         cursor.transform.position = newPos;
 
-        grapplerHookScript.UpdateRotation(cursor.transform);
+        //grapplerHookScript.UpdateRotation(cursor.transform);
+    }
+
+    private void EjectItem(InventoryManager.eItemType itemType)
+    {
+        if(PlayerMovement.PLAYER_MOVEMENT.heldItem == null && PlayerMovement.PLAYER_MOVEMENT.activeInteractable == this)
+        {
+            PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(itemType);
+        }
+        else
+        {
+            Item item = InventoryManager.INVENTORY_MANAGER.CreateItem(itemType, ejectionPoint.position);
+            Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
+            item.itemRigid.AddForce(force, ForceMode.Impulse);
+        }
+    }
+
+    public void UpdateRopeRenderer()
+    {
+        ropeRenderer.positionCount = 2;
+        ropeRenderer.SetPosition(0, ropeOrigin.position);
+        ropeRenderer.SetPosition(1, ropeTarget.position);
+    }
+
+    private void HideRopeRenderer()
+    {
+        ropeRenderer.gameObject.SetActive(false);
+    }
+
+    private void ShowRopeRenderer()
+    {
+        ropeRenderer.gameObject.SetActive(true);
     }
 }

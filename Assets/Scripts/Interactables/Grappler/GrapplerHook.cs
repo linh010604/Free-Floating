@@ -6,7 +6,7 @@ using NaughtyAttributes;
 public class GrapplerHook : MonoBehaviour
 {
     [HideInInspector] public bool hasCrate;
-    private Crate heldCrate;
+    public Grabbable heldCrate;
 
     [Required] [SerializeField] private Rigidbody myRigid;
     [Required] [SerializeField] private Grappler myGrappler;
@@ -27,30 +27,26 @@ public class GrapplerHook : MonoBehaviour
     {
         hasCrate = false;
         hookCollider.SetActive(false);
+        transform.rotation = Quaternion.LookRotation(Vector3.left);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Crate"))
+        if (other.gameObject.CompareTag("Grabbable"))
         {
             Debug.Log("caught crate");
             other.transform.parent = this.gameObject.transform;
             hasCrate = true;
-            heldCrate = other.gameObject.GetComponent<Crate>();
+            heldCrate = other.gameObject.GetComponent<Grabbable>();
+            heldCrate.rb.isKinematic = true;
             if(heldCrate == null)
             {
                 Debug.LogWarning("Caught a crate with no Crate script. Fix that pls");
             }
+            StartRetractHook(transform.position);
+            hookCollider.SetActive(false);
 
-            heldCrate.TurnOffRB();
-        }
-    }
-
-    public void CatchHook()
-    {
-        if(heldCrate != null)
-        {
-            Destroy(heldCrate.gameObject);
+            //heldCrate.TurnOffRB();
         }
     }
 
@@ -73,38 +69,39 @@ public class GrapplerHook : MonoBehaviour
         }
     }
 
-    public void StartRetractHook()
+    public void StartRetractHook(Vector3 retractStartPos)
     {
         myRigid.isKinematic = true;
+        if(shootHookRoutine != null)
+        {
+            StopCoroutine(shootHookRoutine);
+            shootHookRoutine = null;
+        }
         if(retractHookRoutine == null)
         {
-            retractHookRoutine = HookRetract();
+            retractHookRoutine = HookRetract(retractStartPos);
             StartCoroutine(retractHookRoutine);
         }
     }
 
     public IEnumerator HookShoot()
     {
+        Vector3 retractStartPos;
         bool shooting = true;
-        //Quaternion rot = new Quaternion();
-        //rot.SetLookRotation(myRigid.velocity);
-        //transform.rotation = Quaternion.Euler(myRigid.velocity);
-
         while (shooting)
         {
-
-            //transform.rotation = Quaternion.Euler(myRigid.velocity);
-
+            transform.rotation = Quaternion.LookRotation(myRigid.velocity);
+            myGrappler.UpdateRopeRenderer();
             yield return null;
             if (Vector3.Distance(transform.position, hookOrigin.transform.position) > hookRange)
             {
                 shooting = false;
             }
         }
-        StartRetractHook();
+        StartRetractHook(transform.position);
     }
 
-    private IEnumerator HookRetract()
+    private IEnumerator HookRetract(Vector3 retractStartPos)
     {
         Vector3 startRetractPos = transform.position;
         bool returning = true;
@@ -114,6 +111,8 @@ public class GrapplerHook : MonoBehaviour
             timer = timer + Time.deltaTime;
             float t = timer / hookRetractTime;
             transform.position = Vector3.Lerp(startRetractPos, myGrappler.hookOrigin.transform.position, t);
+            transform.LookAt(retractStartPos);
+            myGrappler.UpdateRopeRenderer();
             if(timer >= hookRetractTime)
             {
                 returning = false;
@@ -129,18 +128,21 @@ public class GrapplerHook : MonoBehaviour
         retractHookRoutine = null;
         shootHookRoutine = null;
         hookCollider.SetActive(false);
+        transform.rotation = Quaternion.LookRotation(Vector3.left);
     }
 
     public void DestroyCrate()
     {
         if(heldCrate != null)
         {
-            Destroy(heldCrate.gameObject);
+            heldCrate.DestroySelf();
         }
     }
 
+    /*
     public void UpdateRotation(Transform target)
     {
         transform.LookAt(target);
     }
+    */
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 
 public class Overheat : Interactable
 {
@@ -27,10 +28,21 @@ public class Overheat : Interactable
     /// Player speed before pull
     float oldPlayerSpeed;
 
-    /// Speed at which pressure is released, passed to the meter.
-    [Header("Pressure release speed")]
-    float pressReleaseSpeed;
+    /// Distance between pressure box and invisible barrier on X axis.
+    //float barrierX = 0;
 
+    /// Speed at which pressure is released.
+    [Header("Max pressure release speed")]
+    [SerializeField] float maxPressSpeed = 0;
+    // Calculated speed relative to rope length for pressure release
+    float pressReleaseCalc = 0;
+    // Curve that sets how fast we reach max pressure release relative to rope
+    public AnimationCurve curveToMaxReleaseSpeed;
+
+    // Smoke VEffect, increase rate with meter drop.
+    public VisualEffect smoke;
+    // Smoke switch so not called to play/stop many frames.
+    bool smokeOn = true;
     // Temp 
     Power power;
 
@@ -44,8 +56,7 @@ public class Overheat : Interactable
         pullBarrier = transform.GetChild(1).GetComponent<BoxCollider>();
         Transform bTr = pullBarrier.transform;
         bTr.transform.position = new Vector3(bTr.position.x + maxLineLength, bTr.position.y, bTr.position.z);
-        //
-
+        //barrierX = bTr.transform.position.x;
         power = transform.parent.GetChild(3).GetComponent<Power>();
         
     }
@@ -63,10 +74,7 @@ public class Overheat : Interactable
         }
     }
 
-    public override void PlayerEndInteraction()
-    {
-       
-    }
+    public override void PlayerEndInteraction(){}
 
     float timeElapsed = 0f;
     Vector3 retractingPos;
@@ -92,16 +100,37 @@ public class Overheat : Interactable
         // Attach one end of line to player, other to box.
         line.SetPosition(0, transform.position);
         line.SetPosition(1, PlayerMovement.PLAYER_MOVEMENT.transform.position);
-        // if(pullingRope && lineToPlayerLength + 0.5f < maxLineLength)
-        // {
-
-        // } 
-        // else if(pullingRope && lineToPlayerLength > maxLineLength)
-        // {
-        //     Debug.Log(lineLength);   
-        //     // Single call to stop player right movement
+        
+        /*
+        * When the line gets far enough away from starting point, begin dropping
+        * pressure. The longer the line, the faster pressure is released.
+        */
+        if(lineLength > 1.5f && pullingRope)
+        {   /* lineLength/MaxLength gives us the progress of line length normalized 0-1
+            * thus, when it reaches its max length we also get max release speed
+            */
+            pressReleaseCalc = curveToMaxReleaseSpeed.Evaluate((lineLength + 0.3f) / (maxLineLength)) * maxPressSpeed;
+            smoke.playRate = curveToMaxReleaseSpeed.Evaluate((lineLength + 0.3f) / (maxLineLength)) * 4;
+            if(!smokeOn)
+            {
+                smoke.Play();
+                smokeOn = true;
+            }
             
-        // }
+        } else
+        {
+            if(smokeOn)
+            {
+                smoke.Stop();
+                smokeOn = false;
+            }
+            pressReleaseCalc = 0;
+        }
+
+        // Distance between the player end of rope and barrier end point (max pull)
+        // float playerToMaxDist = barrierX - line.GetPosition(1).x;
+        //Debug.Log(lineLength);
+
         // Release rope on E press and are pulling the rope.
         if(playerRopePull.WasPressedThisFrame() && pullingRope)
         {
@@ -187,5 +216,16 @@ public class Overheat : Interactable
     public bool IsPullingRope()
     {
         return pullingRope;
+    }
+    /// <summary>
+    /// Get pressure release speed calculation, based on length 
+    /// of pulled rope.
+    /// </summary>
+    /// <returns>
+    /// Pressure release speed.
+    /// </returns>
+    public float GetPressReleaseSpeed()
+    {
+        return pressReleaseCalc;
     }
 }

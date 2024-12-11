@@ -616,6 +616,10 @@ public class PlayerMovement : MonoBehaviour
 
     public void ForceStopInteract()
     {
+        if(activeInteractable == null)
+        {
+            return;
+        }
         SwitchPlayerState(ePlayerState.moving);
         activeInteractable.PlayerEndInteraction();
         if(activeInteractable != null)

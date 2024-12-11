@@ -20,10 +20,6 @@ public class Altitude : MonoBehaviour
 
     /// Balloon transform.
     Transform balloonTrans;
-    /// Balloon rigidbody. Used to make balloon fly.
-    Rigidbody balloonRigid;
-    /// Player rigidbody. Keep player moving with balloon.
-    Rigidbody playerRigid;
     /// Dial text to display altitude
     TMP_Text dialText;
     

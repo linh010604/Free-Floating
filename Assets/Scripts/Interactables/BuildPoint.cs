@@ -11,14 +11,15 @@ public class BuildPoint : Interactable
 
     [SerializeField] private int woodCost;
     [SerializeField] private int coalCost;
+    [SerializeField] private int scrapCost;
 
     public UnityEvent buildCompleted;
-    private BuildPointCounter buildCounterScript;
+    //private BuildPointCounter buildCounterScript;
 
 
     private void Start()
     {
-        buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
+        //buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
     }
 
     public override void SimpleInteract()
@@ -30,7 +31,7 @@ public class BuildPoint : Interactable
             buildCompleted.Invoke();
             PayCost();
             this.gameObject.SetActive(false);
-            buildCounterScript.AddCounter();
+            //buildCounterScript.AddCounter();
         }
         else
         {
@@ -49,7 +50,10 @@ public class BuildPoint : Interactable
         {
             return false;
         }
-
+        if(scrapCost > InventoryManager.INVENTORY_MANAGER.scrapCount)
+        {
+            return false;
+        }
         return true;
     }
 

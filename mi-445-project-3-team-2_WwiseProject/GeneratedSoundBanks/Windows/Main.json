@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{C0F0DCEA-2138-35E2-49CA-E4BDDC1347D8}",
+    "Hash": "{5DDDE4E0-85E1-DDC4-7500-EDCC212B51C8}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
     "Media": [
+     {
+      "Id": "12181945",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleCrunch.wav",
+      "CachePath": "EB/{EB7F03F3-6CDD-7A7D-95E3-182DF32AA486}.wem"
+     },
      {
       "Id": "60181643",
       "Language": "SFX",
@@ -80,15 +88,105 @@
       "CachePath": "4A/{4AF41173-F610-3762-E7F9-668725954034}.wem"
      },
      {
+      "Id": "647435963",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleReel.wav",
+      "CachePath": "53/{534DE641-7F30-9A1F-E4FF-6BDE388C9AE9}.wem"
+     },
+     {
+      "Id": "675074011",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CrateSmash.wav",
+      "CachePath": "7E/{7E027E1A-AF33-C9D3-7F91-E44EFE0838C0}.wem"
+     },
+     {
       "Id": "681465565",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "RocketEngine.wav",
       "CachePath": "69/{690AA89D-0991-64A2-FA35-13842FB9BF31}.wem"
+     },
+     {
+      "Id": "981859597",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleFire.app.wav",
+      "CachePath": "5E/{5E9693A9-EA7E-847A-0EA8-5706FB5AC2DD}.wem"
      }
     ],
     "Events": [
+     {
+      "Id": "810614267",
+      "Name": "GrapplerCrateSmash",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerCrateSmash",
+      "GUID": "{29258AD1-4B12-4101-AF1B-964D6F4A22CF}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.7451928",
+      "DurationMax": "1.7451928",
+      "MediaRefs": [
+       {
+        "Id": "675074011"
+       }
+      ]
+     },
+     {
+      "Id": "4087660461",
+      "Name": "GrapplerFinish",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerFinish",
+      "GUID": "{837BC489-08D4-42BE-9472-03CC8AAA38E8}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.45300367",
+      "DurationMax": "0.45300367",
+      "MediaRefs": [
+       {
+        "Id": "647435963"
+       }
+      ]
+     },
+     {
+      "Id": "2073406548",
+      "Name": "GrapplerFire",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerFire",
+      "GUID": "{62E6F8D7-E757-47BE-A52E-A96D0A47EA50}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.4159656",
+      "DurationMax": "0.4159656",
+      "MediaRefs": [
+       {
+        "Id": "981859597"
+       }
+      ]
+     },
+     {
+      "Id": "966077054",
+      "Name": "GrapplerImpact",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpact",
+      "GUID": "{75BEDAF3-3828-442C-AE77-FC9E4D071DB4}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.35575965",
+      "DurationMax": "0.35575965",
+      "MediaRefs": [
+       {
+        "Id": "12181945"
+       }
+      ]
+     },
+     {
+      "Id": "1275313847",
+      "Name": "GrapplerRecall",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerRecall",
+      "GUID": "{980705EE-BFFF-4628-86DA-9A4791473B98}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
      {
       "Id": "620606246",
       "Name": "PlayObjectThunk",
@@ -169,6 +267,6 @@
     ]
    }
   ],
-  "FileHash": "{97CA2858-ECF1-C1C8-A164-7EF14F052D7C}"
+  "FileHash": "{6ACACF17-6DA2-8C56-DE71-4776357D3E4F}"
  }
 }
