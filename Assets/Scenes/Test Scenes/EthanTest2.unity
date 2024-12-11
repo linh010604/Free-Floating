@@ -965,6 +965,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1474489208333425004, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: timeToCraft
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1474489208333425004, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: craftingBench
+      value: 
+      objectReference: {fileID: 572544589}
+    - target: {fileID: 1944583596633618920, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: timeToCraft
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1944583596633618920, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: craftingBench
+      value: 
+      objectReference: {fileID: 572544589}
+    - target: {fileID: 3827275920496244476, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: timeToCraft
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827275920496244476, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: craftingBench
+      value: 
+      objectReference: {fileID: 572544589}
+    - target: {fileID: 3827275920496244476, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: housingRecipe
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827275920496244476, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: thrusterRecipe
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: balloonCenterTransform
       value: 
