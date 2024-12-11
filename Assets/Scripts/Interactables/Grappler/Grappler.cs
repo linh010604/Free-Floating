@@ -45,6 +45,7 @@ public class Grappler : Interactable
         mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
         HideRopeRenderer();
+        UpdateRopeRenderer();
     }
 
     public override void PlayerStartInteraction()
