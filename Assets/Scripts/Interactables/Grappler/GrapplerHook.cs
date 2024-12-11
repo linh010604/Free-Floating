@@ -27,6 +27,7 @@ public class GrapplerHook : MonoBehaviour
     {
         hasCrate = false;
         hookCollider.SetActive(false);
+        transform.rotation = Quaternion.LookRotation(Vector3.left);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -42,6 +43,8 @@ public class GrapplerHook : MonoBehaviour
             {
                 Debug.LogWarning("Caught a crate with no Crate script. Fix that pls");
             }
+            StartRetractHook(transform.position);
+            hookCollider.SetActive(false);
 
             //heldCrate.TurnOffRB();
         }
@@ -66,38 +69,38 @@ public class GrapplerHook : MonoBehaviour
         }
     }
 
-    public void StartRetractHook()
+    public void StartRetractHook(Vector3 retractStartPos)
     {
         myRigid.isKinematic = true;
+        if(shootHookRoutine != null)
+        {
+            StopCoroutine(shootHookRoutine);
+            shootHookRoutine = null;
+        }
         if(retractHookRoutine == null)
         {
-            retractHookRoutine = HookRetract();
+            retractHookRoutine = HookRetract(retractStartPos);
             StartCoroutine(retractHookRoutine);
         }
     }
 
     public IEnumerator HookShoot()
     {
+        Vector3 retractStartPos;
         bool shooting = true;
-        //Quaternion rot = new Quaternion();
-        //rot.SetLookRotation(myRigid.velocity);
-        //transform.rotation = Quaternion.Euler(myRigid.velocity);
-
         while (shooting)
         {
-
-            //transform.rotation = Quaternion.Euler(myRigid.velocity);
-
+            transform.rotation = Quaternion.LookRotation(myRigid.velocity);
             yield return null;
             if (Vector3.Distance(transform.position, hookOrigin.transform.position) > hookRange)
             {
                 shooting = false;
             }
         }
-        StartRetractHook();
+        StartRetractHook(transform.position);
     }
 
-    private IEnumerator HookRetract()
+    private IEnumerator HookRetract(Vector3 retractStartPos)
     {
         Vector3 startRetractPos = transform.position;
         bool returning = true;
@@ -107,6 +110,7 @@ public class GrapplerHook : MonoBehaviour
             timer = timer + Time.deltaTime;
             float t = timer / hookRetractTime;
             transform.position = Vector3.Lerp(startRetractPos, myGrappler.hookOrigin.transform.position, t);
+            transform.LookAt(retractStartPos);
             if(timer >= hookRetractTime)
             {
                 returning = false;
@@ -122,6 +126,7 @@ public class GrapplerHook : MonoBehaviour
         retractHookRoutine = null;
         shootHookRoutine = null;
         hookCollider.SetActive(false);
+        transform.rotation = Quaternion.LookRotation(Vector3.left);
     }
 
     public void DestroyCrate()
@@ -132,8 +137,10 @@ public class GrapplerHook : MonoBehaviour
         }
     }
 
+    /*
     public void UpdateRotation(Transform target)
     {
         transform.LookAt(target);
     }
+    */
 }
