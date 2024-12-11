@@ -13,12 +13,12 @@ public class BuildPoint : Interactable
     [SerializeField] private int coalCost;
 
     public UnityEvent buildCompleted;
-    private BuildPointCounter buildCounterScript;
+    //private BuildPointCounter buildCounterScript;
 
 
     private void Start()
     {
-        buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
+        //buildCounterScript = GameObject.Find("EventSystem").GetComponent<BuildPointCounter>();
     }
 
     public override void SimpleInteract()
@@ -30,7 +30,7 @@ public class BuildPoint : Interactable
             buildCompleted.Invoke();
             PayCost();
             this.gameObject.SetActive(false);
-            buildCounterScript.AddCounter();
+            //buildCounterScript.AddCounter();
         }
         else
         {

@@ -33,6 +33,9 @@ public class Grappler : Interactable
     [SerializeField] private Transform ropeOrigin;
     [SerializeField] private Transform ropeTarget;
 
+    [Header("Sound")]
+    [SerializeField]
+
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
