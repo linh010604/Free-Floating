@@ -61,6 +61,6 @@ public class WinManager : MonoBehaviour
 
     private void WinGame()
     {
-
+        Debug.Log("You win :)");
     }
 }
