@@ -8,8 +8,6 @@ public class Driller : Interactable
     [Header("Spawn Material")]
     [Tooltip("The material prefab")]
     public GameObject materialPrefab;
-    [Tooltip("Spawning location")]
-    public Transform spawnPoint;
 
     private bool isDrilling = false;
     private float drillingTime = 0f;
@@ -18,7 +16,15 @@ public class Driller : Interactable
     public Image countdownImage;
     private string startText;
 
+    //Ethan's Changes
+    private IEnumerator drillingRoutine;
+    [SerializeField] private Vector2 drillTimeMinMax;
+    [SerializeField] private float itemInterval;
+    [SerializeField] private float coalChance;
+    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private GameObject showAsteroid;
 
+    /*
     private void Update()
     {
 
@@ -70,7 +76,27 @@ public class Driller : Interactable
         Debug.Log("Player has exited the stick status.");
         PlayerMovement.PLAYER_MOVEMENT.ShowPromptText();
     }
+    */
 
+    public override void SimpleInteract()
+    {
+        base.SimpleInteract();
+        StartDrilling();
+    }
+
+    public override bool CanInteractCheck()
+    {
+        if(drillingRoutine != null)
+        {
+            return false;
+        }
+        else
+        {
+            return base.CanInteractCheck();
+        }
+    }
+
+    /*
     void SpawnSmallBlock()
     {
         if (materialPrefab != null && spawnPoint != null)
@@ -83,5 +109,64 @@ public class Driller : Interactable
             Debug.LogWarning("materialPrefab or SpawnPoint is not set.");
         }
     }
+    */
 
+    private void StartDrilling()
+    {
+        if (drillingRoutine == null)
+        {
+            float drillTime = Random.Range(drillTimeMinMax.x, drillTimeMinMax.y);
+            drillingRoutine = DrillObjectRoutine(drillTime);
+            showAsteroid.SetActive(true);
+            PlayerMovement.PLAYER_MOVEMENT.RemovePlayerHeldItem();
+        }
+        else
+        {
+            Debug.LogWarning("Player managed to start drilling an asteroid while it was already going. Ooops.");
+        }
+    }
+
+    private void StopDrilling()
+    {
+        showAsteroid.SetActive(false);
+    }
+
+    private IEnumerator DrillObjectRoutine(float timeToDrill)
+    {
+        float timer = 0;
+        float itemTimer = 0;
+        bool drilling = true;
+        while (drilling)
+        {
+            yield return null;
+            timer = timer + Time.deltaTime;
+            itemTimer = itemTimer + Time.deltaTime;
+
+            if(itemTimer >= itemInterval)
+            {
+                itemTimer = 0;
+                SpawnItem();
+            }
+            if(timer >= timeToDrill)
+            {
+                drilling = false;
+                SpawnItem();
+            }
+        }
+        drillingRoutine = null;
+        StopDrilling();
+    }
+
+    private void SpawnItem()
+    {
+        bool metal = Random.Range(0f, 1f) >= coalChance ? true : false;
+        if (metal)
+        {
+            InventoryManager.INVENTORY_MANAGER.CreateItem(InventoryManager.eItemType.metal, spawnPoint.position);
+        }
+        else
+        {
+            InventoryManager.INVENTORY_MANAGER.CreateItem(InventoryManager.eItemType.coal, spawnPoint.position);
+        }
+    }
 }
