@@ -38,6 +38,9 @@ public class Interactable : MonoBehaviour
     //interaction cooldown
     [HideInInspector] public bool canInteract = true;
     private IEnumerator simpleInteractCooldownRoutine;
+    
+    // whether the player is current in front of the interactable
+    [HideInInspector] public bool playerInFront;
 
     protected float cursorSpeed;
 

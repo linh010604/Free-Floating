@@ -766,7 +766,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionExit(Collision collision)
     {
-        Debug.LogWarning("NOT GROUNDED");
         GameObject collisionOb = collision.collider.gameObject;
         if (collisionOb.CompareTag("Ground")) isGrounded = false;
     }

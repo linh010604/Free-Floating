@@ -30,6 +30,7 @@ public class BuildPoint : Interactable
         {
             buildCompleted.Invoke();
             PayCost();
+            Debug.Log("Built at:" + gameObject.name);
             this.gameObject.SetActive(false);
             //buildCounterScript.AddCounter();
         }
