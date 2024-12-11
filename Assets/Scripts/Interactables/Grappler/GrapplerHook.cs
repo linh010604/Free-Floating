@@ -38,6 +38,7 @@ public class GrapplerHook : MonoBehaviour
             other.transform.parent = this.gameObject.transform;
             hasCrate = true;
             heldCrate = other.gameObject.GetComponent<Grabbable>();
+            myGrappler.PlayGrapplerImpactSound(heldCrate.grabbableType);
             heldCrate.rb.isKinematic = true;
             if(heldCrate == null)
             {
@@ -103,6 +104,7 @@ public class GrapplerHook : MonoBehaviour
 
     private IEnumerator HookRetract(Vector3 retractStartPos)
     {
+        myGrappler.StartHookRetractSound();
         Vector3 startRetractPos = transform.position;
         bool returning = true;
         float timer = 0;

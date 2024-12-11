@@ -35,7 +35,13 @@ public class Grappler : Interactable
     [SerializeField] private Transform ropeTarget;
 
     [Header("Sound")]
-    [SerializeField]
+    [SerializeField] private GameObject soundTarget;
+    [SerializeField] private AK.Wwise.Event grapplerFire;
+    [SerializeField] private AK.Wwise.Event grapplerRetract;
+    [SerializeField] private AK.Wwise.Event grapplerFinish;
+    [SerializeField] private AK.Wwise.Event grapplerImpactCrate;
+    [SerializeField] private AK.Wwise.Event grapplerCrushCrate;
+    [SerializeField] private AK.Wwise.Event grapplerImpactRock;
 
     private bool cameraLerp = false;
 
@@ -91,6 +97,7 @@ public class Grappler : Interactable
             hookFired = true;
             grapplerHookScript.FireHook(cursor.transform.position);
             ShowRopeRenderer();
+            grapplerFire.Post(this.gameObject);
         }
     }
 
@@ -102,6 +109,7 @@ public class Grappler : Interactable
             switch (grapplerHookScript.heldCrate.grabbableType)
             {
                 case Grabbable.eGrabbableType.Crate:
+                    grapplerCrushCrate.Post(this.gameObject);
                     foreach(KeyValuePair<InventoryManager.eItemType, int> key in grapplerHookScript.heldCrate.drops)
                     {
                         for(int i = 0; i < key.Value; i++)
@@ -127,6 +135,7 @@ public class Grappler : Interactable
         grapplerHook.transform.parent = this.gameObject.transform;
         grapplerHook.transform.position = hookOrigin.transform.position;
         grapplerHook.transform.rotation = hookOrigin.transform.rotation;
+        grapplerFinish.Post(this.gameObject);
         HideRopeRenderer();
         hookFired = false;
 
@@ -235,5 +244,23 @@ public class Grappler : Interactable
     private void ShowRopeRenderer()
     {
         ropeRenderer.gameObject.SetActive(true);
+    }
+
+    public void StartHookRetractSound()
+    {
+        grapplerRetract.Post(this.gameObject);
+    }
+
+    public void PlayGrapplerImpactSound(Grabbable.eGrabbableType grabbableType)
+    {
+        switch (grabbableType)
+        {
+            case Grabbable.eGrabbableType.Crate:
+                grapplerImpactCrate.Post(grapplerHook);
+                break;
+            case Grabbable.eGrabbableType.Asteroid:
+                grapplerImpactRock.Post(grapplerHook);
+                break;
+        }
     }
 }

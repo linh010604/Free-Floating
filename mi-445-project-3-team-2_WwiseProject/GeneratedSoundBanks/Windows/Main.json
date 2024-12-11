@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{5DDDE4E0-85E1-DDC4-7500-EDCC212B51C8}",
+    "Hash": "{FB08E02C-B150-B475-21FD-EEC38BE46A3F}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -54,6 +54,14 @@
       "Location": "Memory",
       "ShortName": "FireCrackle.wav",
       "CachePath": "AB/{ABBC5D85-9837-D51A-FEB8-C382022C777C}.wem"
+     },
+     {
+      "Id": "415942024",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrapplerRockClink.wav",
+      "CachePath": "98/{981C70A4-6246-0B53-6628-D31D7DC024EC}.wem"
      },
      {
       "Id": "453131899",
@@ -164,9 +172,9 @@
       ]
      },
      {
-      "Id": "966077054",
-      "Name": "GrapplerImpact",
-      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpact",
+      "Id": "663989659",
+      "Name": "GrapplerImpactCrate",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpactCrate",
       "GUID": "{75BEDAF3-3828-442C-AE77-FC9E4D071DB4}",
       "DurationType": "OneShot",
       "DurationMin": "0.35575965",
@@ -174,6 +182,20 @@
       "MediaRefs": [
        {
         "Id": "12181945"
+       }
+      ]
+     },
+     {
+      "Id": "2802164105",
+      "Name": "GrapplerImpactRock",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpactRock",
+      "GUID": "{8B0FDC8D-358B-4604-AF7B-CC1320B33400}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5693504",
+      "DurationMax": "0.5693504",
+      "MediaRefs": [
+       {
+        "Id": "415942024"
        }
       ]
      },
@@ -267,6 +289,6 @@
     ]
    }
   ],
-  "FileHash": "{6ACACF17-6DA2-8C56-DE71-4776357D3E4F}"
+  "FileHash": "{5AC7ECC1-3AAB-0B28-14AD-EB90223207CE}"
  }
 }

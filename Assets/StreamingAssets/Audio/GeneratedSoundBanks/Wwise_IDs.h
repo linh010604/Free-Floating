@@ -16,7 +16,8 @@ namespace AK
         static const AkUniqueID GRAPPLERCRATESMASH = 810614267U;
         static const AkUniqueID GRAPPLERFINISH = 4087660461U;
         static const AkUniqueID GRAPPLERFIRE = 2073406548U;
-        static const AkUniqueID GRAPPLERIMPACT = 966077054U;
+        static const AkUniqueID GRAPPLERIMPACTCRATE = 663989659U;
+        static const AkUniqueID GRAPPLERIMPACTROCK = 2802164105U;
         static const AkUniqueID GRAPPLERRECALL = 1275313847U;
         static const AkUniqueID PLAYOBJECTTHUNK = 620606246U;
         static const AkUniqueID PLAYSIMPLETRACK = 279474882U;
