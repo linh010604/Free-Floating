@@ -3069,6 +3069,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1803894215}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &181169273 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4766534234513034084, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+  m_PrefabInstance: {fileID: 2138683647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &196280725
 Mesh:
   m_ObjectHideFlags: 0
@@ -18791,6 +18796,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1839650293}
   m_Mesh: {fileID: -8499764293728032097, guid: 164894ab9cbbc4fff8d034f74e19a334, type: 3}
+--- !u!1 &1840933746
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1840933747}
+  m_Layer: 0
+  m_Name: Widget
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1840933747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840933746}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.09, y: 3.53, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1121856556033103800}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1849917856
 GameObject:
   m_ObjectHideFlags: 0
@@ -22569,6 +22605,18 @@ PrefabInstance:
     - target: {fileID: 3903710600537831124, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: zValue
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: xMinMax.x
+      value: -9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: xMinMax.y
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: balloonCenterTransform
@@ -28340,7 +28388,7 @@ MonoBehaviour:
   simpleInteractable: 0
   interactCooldownTime: 0
   canInteract: 1
-  recipePanel: {fileID: 0}
+  recipePanel: {fileID: 181169273}
   itemDropPoint: {fileID: 2137180750517460268}
 --- !u!1 &1038158993640740272
 GameObject:
@@ -28771,6 +28819,7 @@ Transform:
   m_Children:
   - {fileID: 703176539841547966}
   - {fileID: 6939042274536921965}
+  - {fileID: 1840933747}
   m_Father: {fileID: 1213082428476262679}
   m_LocalEulerAnglesHint: {x: 0, y: -9.865, z: 0}
 --- !u!33 &1130662049049474049
@@ -34203,7 +34252,7 @@ MonoBehaviour:
   myGrappler: {fileID: 3123853495215611787}
   hookRetractTime: 1
   hookOrigin: {fileID: 17768770346744459}
-  hookRange: 5
+  hookRange: 20
   hookSpeed: 15
   hookCollider: {fileID: 2400557486039384835}
 --- !u!33 &2701572738265126608
