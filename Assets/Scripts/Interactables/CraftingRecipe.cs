@@ -12,9 +12,9 @@ public class CraftingRecipe : MonoBehaviour
     [SerializeField] private CraftingBench craftingBench;
     [SerializeField] private float timeToCraft;
 
-    [SerializeField] private bool antennaRecipe;
-    [SerializeField] private bool radioControllerRecipe;
-    [SerializeField] private bool shieldingRecipe;
+    [SerializeField] private bool dishRecipe;
+    [SerializeField] private bool housingRecipe;
+    [SerializeField] private bool thrusterRecipe;
 
     private void Awake()
     {
@@ -47,6 +47,18 @@ public class CraftingRecipe : MonoBehaviour
     {
         if (CheckIfCanCraft())
         {
+            if (dishRecipe)
+            {
+                craftingBench.StartEndgameItem(false, true, false, timeToCraft);
+            }
+            if (housingRecipe)
+            {
+                craftingBench.StartEndgameItem(false, false, true, timeToCraft);
+            }
+            if (thrusterRecipe)
+            {
+                craftingBench.StartEndgameItem(true, false, false, timeToCraft);
+            }
             craftingBench.StartCrafting(product, timeToCraft);
             foreach(KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
             {

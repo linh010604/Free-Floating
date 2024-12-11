@@ -102,15 +102,15 @@ public class CraftingBench : Interactable
 
         if (thruster)
         {
-
+            WinManager.WIN_MANAGER.BuildThruster();
         }
         if (dish)
         {
-
+            WinManager.WIN_MANAGER.BuildDish();
         }
         if (housing)
         {
-
+            WinManager.WIN_MANAGER.BuildDish();
         }
     }
 }
