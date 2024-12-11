@@ -94,8 +94,42 @@ MonoBehaviour:
     ParentPath: Events/Default Work Unit
     guid: 25d717039415c64dbd4fd7e57d88fc70
     GuidInternal: 
-    m_lastTime: -8584676480399815475
+    m_lastTime: -8584676466714227901
     List:
+    - name: DrillStart
+      guid: e4f8d759f81d984cac67baa0be77b686
+      id: 3958122092
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 25d717039415c64dbd4fd7e57d88fc70
+      - ElementName: DrillStart
+        ObjectType: 3
+        guid: e4f8d759f81d984cac67baa0be77b686
+      Path: Events/Default Work Unit/DrillStart
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: DrillStop
+      guid: a3d2fb7664d95646a833ae310d2e622e
+      id: 2998491776
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 25d717039415c64dbd4fd7e57d88fc70
+      - ElementName: DrillStop
+        ObjectType: 3
+        guid: a3d2fb7664d95646a833ae310d2e622e
+      Path: Events/Default Work Unit/DrillStop
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: GrapplerCrateSmash
       guid: d18a2529124b0141af1b964d6f4a22cf
       id: 810614267
