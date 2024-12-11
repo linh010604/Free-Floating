@@ -29,5 +29,5 @@ public class UIPage : MonoBehaviour
 
     }
 
-    public virtual void TogglePauseMenu() { }
+    public virtual void TogglePauseMenu(bool isPaused) { }
 }
