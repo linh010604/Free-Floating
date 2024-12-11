@@ -3378,9 +3378,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sourceRotSpeed: 10
   circles:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8142820613319922818}
+  - {fileID: 7876591457135765617}
+  - {fileID: 6912061011718631650}
 --- !u!43 &645301192
 Mesh:
   m_ObjectHideFlags: 0
@@ -3770,15 +3770,15 @@ PrefabInstance:
     - target: {fileID: 3021659791709971010, guid: bff43c5a260b57b4bbea53395c0ba88d, type: 3}
       propertyPath: circles.Array.data[0]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 4809835074762824415}
     - target: {fileID: 3021659791709971010, guid: bff43c5a260b57b4bbea53395c0ba88d, type: 3}
       propertyPath: circles.Array.data[1]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 190832344425174153}
     - target: {fileID: 3021659791709971010, guid: bff43c5a260b57b4bbea53395c0ba88d, type: 3}
       propertyPath: circles.Array.data[2]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3617394848445740754}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59415,7 +59415,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 533264276}
 --- !u!1 &8733170008837121986
