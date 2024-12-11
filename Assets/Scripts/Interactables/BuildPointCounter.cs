@@ -74,9 +74,4 @@ public class BuildPointCounter : MonoBehaviour
         buildCounter--;
         DeactivateRoom();
     }
-
-
-
-
-
 }

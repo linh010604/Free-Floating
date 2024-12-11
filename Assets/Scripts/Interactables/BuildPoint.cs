@@ -11,6 +11,7 @@ public class BuildPoint : Interactable
 
     [SerializeField] private int woodCost;
     [SerializeField] private int coalCost;
+    [SerializeField] private int scrapCost;
 
     public UnityEvent buildCompleted;
     //private BuildPointCounter buildCounterScript;
@@ -49,7 +50,10 @@ public class BuildPoint : Interactable
         {
             return false;
         }
-
+        if(scrapCost > InventoryManager.INVENTORY_MANAGER.scrapCount)
+        {
+            return false;
+        }
         return true;
     }
 
