@@ -28,6 +28,11 @@ public class Grappler : Interactable
     [SerializeField] private Vector2 itemYForceMinMax;
     [SerializeField] private Transform ejectionPoint;
 
+    [Header("Line Renderer Info")]
+    [SerializeField] private LineRenderer ropeRenderer;
+    [SerializeField] private Transform ropeOrigin;
+    [SerializeField] private Transform ropeTarget;
+
     private bool cameraLerp = false;
 
     private IEnumerator shootHookRoutine;
@@ -39,6 +44,7 @@ public class Grappler : Interactable
         grapplerHookScript = grapplerHook.GetComponent<GrapplerHook>();
         mainCamera = Camera.main.gameObject;
         grapplerHook.transform.position = hookOrigin.transform.position;
+        HideRopeRenderer();
     }
 
     public override void PlayerStartInteraction()
@@ -79,24 +85,9 @@ public class Grappler : Interactable
         {
             hookFired = true;
             grapplerHookScript.FireHook(cursor.transform.position);
+            ShowRopeRenderer();
         }
     }
-
-    /*
-    private IEnumerator ShootHookRoutine()
-    {
-        Vector3 dir = cursor.transform.position - hookOrigin.position;
-        dir.z = 0;
-        dir.Normalize();
-        dir = dir * hookSpeed;
-        grapplerHookScript.FireHook(dir);
-
-        //grapplerHook.transform.parent = null;
-        grapplerHook.transform.forward = dir;
-
-        grapplerHookScript.StartRetractHook();
-    }
-    */
 
     public void ResetHook()
     {
@@ -131,6 +122,7 @@ public class Grappler : Interactable
         grapplerHook.transform.parent = this.gameObject.transform;
         grapplerHook.transform.position = hookOrigin.transform.position;
         grapplerHook.transform.rotation = hookOrigin.transform.rotation;
+        HideRopeRenderer();
         hookFired = false;
 
         /*
@@ -211,7 +203,7 @@ public class Grappler : Interactable
 
     private void EjectItem(InventoryManager.eItemType itemType)
     {
-        if(PlayerMovement.PLAYER_MOVEMENT.heldItem == null)
+        if(PlayerMovement.PLAYER_MOVEMENT.heldItem == null && PlayerMovement.PLAYER_MOVEMENT.activeInteractable == this)
         {
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(itemType);
         }
@@ -221,5 +213,22 @@ public class Grappler : Interactable
             Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
             item.itemRigid.AddForce(force, ForceMode.Impulse);
         }
+    }
+
+    public void UpdateRopeRenderer()
+    {
+        ropeRenderer.positionCount = 2;
+        ropeRenderer.SetPosition(0, ropeOrigin.position);
+        ropeRenderer.SetPosition(1, ropeTarget.position);
+    }
+
+    private void HideRopeRenderer()
+    {
+        ropeRenderer.gameObject.SetActive(false);
+    }
+
+    private void ShowRopeRenderer()
+    {
+        ropeRenderer.gameObject.SetActive(true);
     }
 }

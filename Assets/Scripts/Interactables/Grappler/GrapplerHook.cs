@@ -91,6 +91,7 @@ public class GrapplerHook : MonoBehaviour
         while (shooting)
         {
             transform.rotation = Quaternion.LookRotation(myRigid.velocity);
+            myGrappler.UpdateRopeRenderer();
             yield return null;
             if (Vector3.Distance(transform.position, hookOrigin.transform.position) > hookRange)
             {
@@ -111,6 +112,7 @@ public class GrapplerHook : MonoBehaviour
             float t = timer / hookRetractTime;
             transform.position = Vector3.Lerp(startRetractPos, myGrappler.hookOrigin.transform.position, t);
             transform.LookAt(retractStartPos);
+            myGrappler.UpdateRopeRenderer();
             if(timer >= hookRetractTime)
             {
                 returning = false;
