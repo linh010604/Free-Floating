@@ -150,13 +150,6 @@
 								</Reference>
 							</ReferenceList>
 						</Action>
-						<Action Name="" ID="{A65FEAEF-15FD-48D6-8D50-D222E73D6562}" ShortID="529368892">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Grappler_Reel_End" ID="{38D69778-F8C0-4FDF-B8B3-9B742C76E7C4}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
 					</ChildrenList>
 				</Event>
 				<Event Name="GrapplerCrateSmash" ID="{29258AD1-4B12-4101-AF1B-964D6F4A22CF}">
@@ -184,6 +177,46 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Grappler_RockHit" ID="{7162E331-1BD9-472D-91B4-D5847FE951D1}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="DrillStart" ID="{59D7F8E4-1DF8-4C98-AC67-BAA0BE77B686}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{4FFDA400-A67F-40C5-B7BC-47D15EBFBD2C}" ShortID="311697153">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Drill_Grind" ID="{F71F9EE1-958F-4146-9811-587C95B0AF47}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="DrillStop" ID="{76FBD2A3-D964-4656-A833-AE310D2E622E}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="1"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{DC420431-DB04-4B04-A36B-79AE79391605}" ShortID="197755029">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Drill_Grind" ID="{F71F9EE1-958F-4146-9811-587C95B0AF47}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{C5FA6585-B4CB-4FB1-A145-791A774C5BC0}" ShortID="340828800">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Drill_Stop" ID="{037E63E8-9B41-4EBD-A60F-C1DA150E200F}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
