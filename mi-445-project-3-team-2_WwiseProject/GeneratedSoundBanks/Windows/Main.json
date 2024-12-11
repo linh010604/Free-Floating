@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{FB08E02C-B150-B475-21FD-EEC38BE46A3F}",
+    "Hash": "{B97B73DD-0ED6-A607-A971-FBA7BC405632}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -101,7 +101,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "GrappleReel.wav",
-      "CachePath": "53/{534DE641-7F30-9A1F-E4FF-6BDE388C9AE9}.wem"
+      "CachePath": "28/{289D39A1-82BF-FB58-A56E-CFD1A979D3B2}.wem"
+     },
+     {
+      "Id": "673979260",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleReel.wav",
+      "CachePath": "01/{012D9307-3596-D87A-388B-24E56E400ED3}.wem"
      },
      {
       "Id": "675074011",
@@ -148,14 +156,10 @@
       "Name": "GrapplerFinish",
       "ObjectPath": "\\Events\\Default Work Unit\\GrapplerFinish",
       "GUID": "{837BC489-08D4-42BE-9472-03CC8AAA38E8}",
+      "MaxAttenuation": "0",
       "DurationType": "OneShot",
-      "DurationMin": "0.45300367",
-      "DurationMax": "0.45300367",
-      "MediaRefs": [
-       {
-        "Id": "647435963"
-       }
-      ]
+      "DurationMin": "0",
+      "DurationMax": "0"
      },
      {
       "Id": "2073406548",
@@ -204,10 +208,15 @@
       "Name": "GrapplerRecall",
       "ObjectPath": "\\Events\\Default Work Unit\\GrapplerRecall",
       "GUID": "{980705EE-BFFF-4628-86DA-9A4791473B98}",
-      "MaxAttenuation": "0",
-      "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "647435963"
+       },
+       {
+        "Id": "673979260"
+       }
+      ]
      },
      {
       "Id": "620606246",
@@ -289,6 +298,6 @@
     ]
    }
   ],
-  "FileHash": "{5AC7ECC1-3AAB-0B28-14AD-EB90223207CE}"
+  "FileHash": "{259898DE-1A9A-5486-0E7A-2D43BC014568}"
  }
 }

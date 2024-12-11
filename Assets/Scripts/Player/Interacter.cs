@@ -35,7 +35,7 @@ public class Interacter : MonoBehaviour
     private void EasyUpdateInteractable()
     {
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, interactRange, interactLayers);
-        Debug.Log(hitColliders);
+        //Debug.Log(hitColliders);
         //Gizmos.DrawWireSphere(transform.position, interactRange);
 
         List<Interactable> easyInteractablesInRange = new List<Interactable>();

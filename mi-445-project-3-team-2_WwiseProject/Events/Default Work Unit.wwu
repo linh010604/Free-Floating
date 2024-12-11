@@ -59,25 +59,17 @@
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Fire_Crackle_Loop" ID="{052BFF74-18D4-49BD-9C21-2DE51CB53B82}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+									<ObjectRef Name="RocketBurner" ID="{4E96D6EC-B996-43FD-ACAE-FB7DFFA53090}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
-						<Action Name="" ID="{C30C4EFB-A5CF-4E94-BCAF-A05E80E1673A}" ShortID="524195624">
+						<Action Name="" ID="{8553F1FC-0BC0-46FB-9E71-BFBD464865AC}" ShortID="908827152">
 							<PropertyList>
 								<Property Name="ActionType" Type="int16" Value="2"/>
-								<Property Name="Delay" Type="Real64" Value="0.25"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Rocket_Loop" ID="{4D8331B5-A745-4B78-8485-CAC14617FD5B}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-						<Action Name="" ID="{BD58A947-F3DA-44D0-950F-B1197397091B}" ShortID="958703953">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Fire_Crackle_End" ID="{536B7775-E737-409F-AAA1-DBDAE5173358}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+									<ObjectRef Name="FireCrackle" ID="{21EFBD3F-A2B9-4C70-8B94-EC60C2F96B6C}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -85,6 +77,113 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Rocket_End" ID="{FF0DFDC7-377B-45F9-AA36-10FBFCD9F323}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{1A74CCE8-2546-47FC-A0F0-63A9A6CAA6BE}" ShortID="448397695">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fire_Crackle_End" ID="{536B7775-E737-409F-AAA1-DBDAE5173358}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerFire" ID="{62E6F8D7-E757-47BE-A52E-A96D0A47EA50}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{80E8FABD-DDB0-4A20-9F05-A6E1D6413548}" ShortID="119201679">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_Fire" ID="{70E7B0E8-D499-4399-8AFD-46E64579390C}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerImpactCrate" ID="{75BEDAF3-3828-442C-AE77-FC9E4D071DB4}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{73E846F3-5EC8-4F44-AC00-2C21BB147D9A}" ShortID="395357166">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_CrateHit" ID="{212182BF-43CC-4738-8CAB-C0184AF6D0C1}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerRecall" ID="{980705EE-BFFF-4628-86DA-9A4791473B98}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{D0A2EB63-780C-4724-8BD9-316F0ED2B431}" ShortID="975798912">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_Retract" ID="{03AB6793-862A-443D-8645-93A9D620BB39}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerFinish" ID="{837BC489-08D4-42BE-9472-03CC8AAA38E8}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{DFC4E16E-2411-4D23-999F-371DB963E798}" ShortID="300784426">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_Retract" ID="{03AB6793-862A-443D-8645-93A9D620BB39}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{A65FEAEF-15FD-48D6-8D50-D222E73D6562}" ShortID="529368892">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_Reel_End" ID="{38D69778-F8C0-4FDF-B8B3-9B742C76E7C4}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerCrateSmash" ID="{29258AD1-4B12-4101-AF1B-964D6F4A22CF}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{87DA3203-59ED-4636-8EF4-29D1AD90CC93}" ShortID="710887335">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_CrateSmash" ID="{303CB201-9B1E-4966-85EE-EDE995A2C563}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="GrapplerImpactRock" ID="{8B0FDC8D-358B-4604-AF7B-CC1320B33400}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="20"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{335FD2D4-CDB5-4B73-B0ED-BB909B49F5D7}" ShortID="780934856">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Grappler_RockHit" ID="{7162E331-1BD9-472D-91B4-D5847FE951D1}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
