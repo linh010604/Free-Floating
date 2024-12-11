@@ -1,7 +1,13 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Wwise/ScriptableObjects/Event/29258AD1-4B12-4101-AF1B-964D6F4A22CF.asset.meta
+guid: 0a5828f68d04f490eb98e3d7813fec78
+NativeFormatImporter:
+========
 guid: ec284a35214042e409d9d46cc06263df
 DefaultImporter:
+>>>>>>>> 58778dea07a8b9001a2b6a957f3a6948febb798e:Assets/Scenes/Test Scenes/Menu 1.unity.meta
   externalObjects: {}
+  mainObjectFileID: 11400000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

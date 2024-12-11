@@ -6,7 +6,13 @@
 				<SoundBank Name="Main" ID="{48AD9BF8-B913-43FE-9864-826F9F1E21AE}">
 					<ObjectInclusionList>
 						<ObjectRef Name="StopBurner" ID="{9641CE6E-9C98-40BC-9C49-689D303FA1B0}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerCrateSmash" ID="{29258AD1-4B12-4101-AF1B-964D6F4A22CF}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerFinish" ID="{837BC489-08D4-42BE-9472-03CC8AAA38E8}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerImpactCrate" ID="{75BEDAF3-3828-442C-AE77-FC9E4D071DB4}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="PlaySimpleTrack" ID="{35B3382C-1803-4510-8917-D7A0C0FA212E}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerImpactRock" ID="{8B0FDC8D-358B-4604-AF7B-CC1320B33400}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerRecall" ID="{980705EE-BFFF-4628-86DA-9A4791473B98}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="GrapplerFire" ID="{62E6F8D7-E757-47BE-A52E-A96D0A47EA50}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="StartBurner" ID="{C9C8832D-713F-4AFD-BB7D-10720F5D500A}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="PlayObjectThunk" ID="{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}" WorkUnitID="{0317D725-1594-4DC6-BD4F-D7E57D88FC70}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>

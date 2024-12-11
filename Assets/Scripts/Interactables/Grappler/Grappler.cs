@@ -35,7 +35,6 @@ public class Grappler : Interactable
     [SerializeField] private Transform ropeTarget;
 
     [Header("Sound")]
-    [SerializeField] private GameObject soundTarget;
     [SerializeField] private AK.Wwise.Event grapplerFire;
     [SerializeField] private AK.Wwise.Event grapplerRetract;
     [SerializeField] private AK.Wwise.Event grapplerFinish;

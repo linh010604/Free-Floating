@@ -19905,6 +19905,7 @@ MonoBehaviour:
   playerInFront: 0
   woodCost: 0
   coalCost: 0
+  scrapCost: 0
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -25237,7 +25238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 136.2
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.z
@@ -31665,6 +31666,7 @@ MonoBehaviour:
   playerInFront: 0
   woodCost: 0
   coalCost: 0
+  scrapCost: 0
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -32294,6 +32296,7 @@ MonoBehaviour:
   playerInFront: 0
   woodCost: 0
   coalCost: 0
+  scrapCost: 0
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -36033,7 +36036,7 @@ Transform:
   m_GameObject: {fileID: 3119380208600513242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.39, y: 137, z: 15.030732}
+  m_LocalPosition: {x: 1.39, y: 10, z: 15.030732}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47514,7 +47517,7 @@ MonoBehaviour:
   inputsUsed: -1
   interactionPrompt: Press "E" to use Grappling Hook
   stopInteractionPrompt: Press "E" to stop using Grappling Hook
-  needsEmptyHands: 1
+  needsEmptyHands: 0
   needsFullHands: 0
   itemsAccepted: 
   simpleInteractable: 0
@@ -47536,7 +47539,30 @@ MonoBehaviour:
   ropeRenderer: {fileID: 2015016906}
   ropeOrigin: {fileID: 17768770346744459}
   ropeTarget: {fileID: 329124850}
-  cameraLerp: 0
+  grapplerFire:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: a8bd342f36a194e448cb9be509b0f799, type: 2}
+  grapplerRetract:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 27312e103e0b84de696e31eccf4ce894, type: 2}
+  grapplerFinish:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: cde7e04028bfd44d7b712a25ea897ad5, type: 2}
+  grapplerImpactCrate:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: c7b177d8e06404115b2c892c07c01435, type: 2}
+  grapplerCrushCrate:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 5905121f093b44d1990cf5ab32b10615, type: 2}
+  grapplerImpactRock:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 3c1fc0f5fc73d4173b3f29c3ddc6357d, type: 2}
 --- !u!1 &3141352123000943203
 GameObject:
   m_ObjectHideFlags: 0
@@ -67568,6 +67594,7 @@ MonoBehaviour:
   playerInFront: 0
   woodCost: 0
   coalCost: 0
+  scrapCost: 0
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
