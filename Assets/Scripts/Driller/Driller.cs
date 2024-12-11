@@ -78,6 +78,11 @@ public class Driller : Interactable
     }
     */
 
+    private void Awake()
+    {
+        showAsteroid.SetActive(false);
+    }
+
     public override void SimpleInteract()
     {
         base.SimpleInteract();
@@ -117,6 +122,7 @@ public class Driller : Interactable
         {
             float drillTime = Random.Range(drillTimeMinMax.x, drillTimeMinMax.y);
             drillingRoutine = DrillObjectRoutine(drillTime);
+            StartCoroutine(drillingRoutine);
             showAsteroid.SetActive(true);
             PlayerMovement.PLAYER_MOVEMENT.RemovePlayerHeldItem();
         }

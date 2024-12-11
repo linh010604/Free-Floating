@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using NaughtyAttributes;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -40,6 +41,14 @@ public class InventoryManager : MonoBehaviour
     [HideInInspector] public int scrapCount;
     [HideInInspector] public int coalCount;
     [HideInInspector] public int metalCount;
+
+    [Header("Testing")]
+    [SerializeField] private Transform testSpawnPosition;
+    [Button]
+    private void TestSpawnAsteroid()
+    {
+        INVENTORY_MANAGER.CreateItem(eItemType.asteroid, testSpawnPosition.position);
+    }
 
     private void Awake()
     {
