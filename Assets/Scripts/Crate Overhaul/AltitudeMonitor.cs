@@ -47,7 +47,7 @@ public class AltitudeMonitor : MonoBehaviour
         float meterYOffset = lerpPos.y - meterCenter.position.y;
 
         Vector3 pos = new Vector3(meterCenter.position.x, meterCenter.position.y, meterCenter.position.z + iconZOffset);
-        Vector3 pos2 = pos + (Vector3.up * meterYOffset);
+        Vector3 pos2 = pos + (meterCenter.up * meterYOffset);
         //Debug.Log(pos.y);
         return pos2;
     }
