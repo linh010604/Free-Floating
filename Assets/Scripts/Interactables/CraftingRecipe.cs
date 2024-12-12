@@ -32,10 +32,11 @@ public class CraftingRecipe : MonoBehaviour
         {
             if(InventoryManager.INVENTORY_MANAGER.CheckEnoughItems(pair.Key, pair.Value))
             {
-
+                //nothin' lol
             }
             else
             {
+                Debug.Log("Not enough stuff");
                 return false;
             }
         }
@@ -50,15 +51,31 @@ public class CraftingRecipe : MonoBehaviour
             if (dishRecipe)
             {
                 craftingBench.StartEndgameItem(false, true, false, timeToCraft);
+                foreach (KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
+                {
+                    InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(pair.Key, pair.Value * -1);
+                }
+                return;
             }
             if (housingRecipe)
             {
                 craftingBench.StartEndgameItem(false, false, true, timeToCraft);
+                foreach (KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
+                {
+                    InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(pair.Key, pair.Value * -1);
+                }
+                return;
             }
             if (thrusterRecipe)
             {
                 craftingBench.StartEndgameItem(true, false, false, timeToCraft);
+                foreach (KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
+                {
+                    InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(pair.Key, pair.Value * -1);
+                }
+                return;
             }
+
             craftingBench.StartCrafting(product, timeToCraft);
             foreach(KeyValuePair<InventoryManager.eItemType, int> pair in itemsToUse)
             {

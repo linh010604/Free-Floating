@@ -58,6 +58,7 @@ public class CraftingBench : Interactable
     {
         if(craftingRoutine == null)
         {
+            Debug.Log("Started endgame item");
             craftingRoutine = MakeEndgameItemRoutine(thruster, dish, housing, timeToCraft);
             StartCoroutine(craftingRoutine);
         }
@@ -86,8 +87,14 @@ public class CraftingBench : Interactable
         InventoryManager.INVENTORY_MANAGER.CreateItem(product, itemDropPoint.position);
     }
 
+    private void EndCraftingNoProduct()
+    {
+
+    }
+
     private IEnumerator MakeEndgameItemRoutine(bool thruster, bool dish, bool housing, float timeToCraft)
     {
+        PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         float timer = 0;
         bool crafting = true;
         while (crafting)
@@ -102,15 +109,20 @@ public class CraftingBench : Interactable
 
         if (thruster)
         {
+            Debug.Log("built thruster");
             WinManager.WIN_MANAGER.BuildThruster();
         }
         if (dish)
         {
+            Debug.Log("built dish");
             WinManager.WIN_MANAGER.BuildDish();
         }
         if (housing)
         {
-            WinManager.WIN_MANAGER.BuildDish();
+            Debug.Log("built housing");
+            WinManager.WIN_MANAGER.BuildHousing();
         }
+        EndCraftingNoProduct();
+        craftingRoutine = null;
     }
 }

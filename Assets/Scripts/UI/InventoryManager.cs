@@ -106,7 +106,7 @@ public class InventoryManager : MonoBehaviour
                     return false;
                 }
             case eItemType.scrap:
-                if(numberToCheck >= scrapCount)
+                if(numberToCheck <= scrapCount)
                 {
                     return true;
                 }
@@ -115,7 +115,7 @@ public class InventoryManager : MonoBehaviour
                     return false;
                 }
             case eItemType.coal:
-                if(numberToCheck >= coalCount)
+                if(numberToCheck <= coalCount)
                 {
                     return true;
                 }
@@ -124,7 +124,7 @@ public class InventoryManager : MonoBehaviour
                     return false;
                 }
             case eItemType.metal:
-                if(numberToCheck >= metalCount)
+                if(numberToCheck <= metalCount)
                 {
                     return true;
                 }

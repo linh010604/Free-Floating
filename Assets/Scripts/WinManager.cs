@@ -71,7 +71,7 @@ public class WinManager : MonoBehaviour
         }
     }
 
-    private void WinGame()
+    public void WinGame()
     {
         Debug.Log("You win :)");
         winGameEvent.Invoke();
