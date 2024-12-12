@@ -12,6 +12,7 @@ public class AltitudeMonitor : MonoBehaviour
     [SerializeField] private float meterRange;
 
     [SerializeField] float iconZOffset;
+    [SerializeField] private Transform loseBar;
 
     private float meterHeight;
 
@@ -28,6 +29,11 @@ public class AltitudeMonitor : MonoBehaviour
 
         meterHeight = meterTop.position.y - meterBottom.position.y;
         meterCenter.transform.position = Vector3.Lerp(meterTop.position, meterBottom.position, 0.5f);
+    }
+
+    private void Update()
+    {
+        loseBar.transform.position = GetPositionOnMeter(CrateManager.CRATE_MANAGER.balloonCenterTransform.position.z * -1);
     }
 
     public Vector3 GetPositionOnMeter(float relativeHeight)
@@ -50,5 +56,17 @@ public class AltitudeMonitor : MonoBehaviour
         Vector3 pos2 = pos + (meterCenter.up * meterYOffset);
         //Debug.Log(pos.y);
         return pos2;
+    }
+
+    public bool IsOnMeter(Transform thingToCheck)
+    {
+        if(Vector3.Distance(meterCenter.position, thingToCheck.position) > Vector3.Distance(meterCenter.position, meterTop.position))
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 }

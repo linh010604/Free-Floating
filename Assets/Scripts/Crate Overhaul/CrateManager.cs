@@ -9,7 +9,7 @@ public class CrateManager : MonoBehaviour
 
     [SerializeField] private GameObject cratePrefab;
     [SerializeField] private GameObject asteroidPrefab;
-    [SerializeField] private Transform balloonCenterTransform;
+    public Transform balloonCenterTransform;
 
     public int grabbableCounter = 0;
 
