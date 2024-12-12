@@ -16,6 +16,7 @@ namespace AK
         static const AkUniqueID BUILDSOMETHING = 2052122233U;
         static const AkUniqueID DRILLSTART = 3958122092U;
         static const AkUniqueID DRILLSTOP = 2998491776U;
+        static const AkUniqueID EXPLODESHIP = 1357517646U;
         static const AkUniqueID GRAPPLERCRATESMASH = 810614267U;
         static const AkUniqueID GRAPPLERFINISH = 4087660461U;
         static const AkUniqueID GRAPPLERFIRE = 2073406548U;

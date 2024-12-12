@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{5E74658B-0450-08CD-1168-B1385AA6CC6D}",
+    "Hash": "{3F6C7A83-8F3A-7FB2-65B4-100AEEF52ECE}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -168,6 +168,14 @@
       "CachePath": "7F/{7FF2AEDE-6926-2458-66E2-E2BE51A05FE8}.wem"
      },
      {
+      "Id": "952837200",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "ShipExplosion2.wav",
+      "CachePath": "6C/{6C78A9FB-E652-5730-AF98-70CCE20A0EC1}.wem"
+     },
+     {
       "Id": "981859597",
       "Language": "SFX",
       "Streaming": "false",
@@ -218,6 +226,20 @@
       "MediaRefs": [
        {
         "Id": "788622124"
+       }
+      ]
+     },
+     {
+      "Id": "1357517646",
+      "Name": "ExplodeShip",
+      "ObjectPath": "\\Events\\Default Work Unit\\ExplodeShip",
+      "GUID": "{D47D7429-2099-422F-99FD-46754911DE26}",
+      "DurationType": "OneShot",
+      "DurationMin": "58.924103",
+      "DurationMax": "58.924103",
+      "MediaRefs": [
+       {
+        "Id": "952837200"
        }
       ]
      },
@@ -419,6 +441,6 @@
     ]
    }
   ],
-  "FileHash": "{A8490895-032F-C8CB-0880-AFDCE444646D}"
+  "FileHash": "{FCCE1988-504F-DE6D-A140-B1EA842E7D14}"
  }
 }

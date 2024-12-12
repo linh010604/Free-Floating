@@ -33,6 +33,7 @@ public class AltitudeMonitor : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(CrateManager.CRATE_MANAGER.balloonCenterTransform.position.z);
         loseBar.transform.position = GetPositionOnMeter(CrateManager.CRATE_MANAGER.balloonCenterTransform.position.z * -1);
     }
 
