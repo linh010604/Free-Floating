@@ -15,6 +15,7 @@ public class GrapplerHook : MonoBehaviour
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
     [SerializeField] private GameObject hookCollider;
+    [SerializeField] private Rigidbody shipRigid;
     private IEnumerator shootHookRoutine;
     private IEnumerator retractHookRoutine;
 
@@ -61,6 +62,7 @@ public class GrapplerHook : MonoBehaviour
         hookCollider.SetActive(true);
         transform.parent = null;
         myRigid.isKinematic = false;
+        myRigid.velocity = shipRigid.velocity;
         myRigid.AddForce(dir, ForceMode.Impulse);
         if(shootHookRoutine == null)
         {
