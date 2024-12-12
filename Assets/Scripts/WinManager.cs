@@ -61,7 +61,7 @@ public class WinManager : MonoBehaviour
 
     public bool CheckWin()
     {
-        if(hasDish || hasHousing || hasThruster)
+        if(hasDish && hasHousing && hasThruster)
         {
             return true;
         }
