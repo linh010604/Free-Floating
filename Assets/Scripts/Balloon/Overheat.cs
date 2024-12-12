@@ -43,11 +43,14 @@ public class Overheat : Interactable
     public VisualEffect smoke;
     // Smoke switch so not called to play/stop many frames.
     bool smokeOn = true;
+    /// Position to pull from
+    Transform pullPos;
     // Temp 
     Power power;
 
     void Start()
-    {
+    {   pullPos = transform.GetChild(2).transform;
+    
         ropeMap = PlayerMovement.PLAYER_MOVEMENT.playerControls.RopePull;
         playerRopePull = PlayerMovement.PLAYER_MOVEMENT.playerControls.RopePull.RopePull;
         line = transform.GetChild(0).GetComponent<LineRenderer>();
@@ -55,9 +58,11 @@ public class Overheat : Interactable
         // Setup barrier and place it at maxLineLength
         pullBarrier = transform.GetChild(1).GetComponent<BoxCollider>();
         Transform bTr = pullBarrier.transform;
-        bTr.transform.position = new Vector3(bTr.position.x + maxLineLength, bTr.position.y, bTr.position.z);
+        bTr.transform.position = new Vector3(pullPos.position.x + maxLineLength, bTr.position.y, bTr.position.z);
         //barrierX = bTr.transform.position.x;
         power = transform.parent.GetChild(3).GetComponent<Power>();
+
+        
         
     }
 
@@ -98,7 +103,7 @@ public class Overheat : Interactable
         lineToPlayerLength = (PlayerMovement.PLAYER_MOVEMENT.transform.position - line.GetPosition(0)).magnitude;
 
         // Attach one end of line to player, other to box.
-        line.SetPosition(0, transform.position);
+        line.SetPosition(0, pullPos.position);
         line.SetPosition(1, PlayerMovement.PLAYER_MOVEMENT.transform.position);
         
         /*
