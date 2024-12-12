@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Wwise;
 
 public class WinManager : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class WinManager : MonoBehaviour
 
     public UnityEvent winGameEvent;
 
+    [Header("Ambient")]
+    [SerializeField] private AK.Wwise.Event windStartEvent;
     void Awake()
     {
         if(WIN_MANAGER == null)
@@ -33,32 +36,38 @@ public class WinManager : MonoBehaviour
         thrusterObject.SetActive(false);
     }
 
+    private void Start()
+    {
+        windStartEvent.Post(this.gameObject);
+    }
+
     public void BuildDish()
     {
         dishObject.SetActive(true);
         hasDish = true;
-        CheckWin();
     }
 
     public void BuildHousing()
     {
         housingObject.SetActive(true);
         hasHousing = true;
-        CheckWin();
     }
 
     public void BuildThruster()
     {
         thrusterObject.SetActive(true);
         hasThruster = true;
-        CheckWin();
     }
 
-    private void CheckWin()
+    public bool CheckWin()
     {
         if(hasDish || hasHousing || hasThruster)
         {
-            WinGame();
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 

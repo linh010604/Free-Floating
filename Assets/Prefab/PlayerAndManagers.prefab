@@ -748,6 +748,10 @@ MonoBehaviour:
           m_StringArgument: WinScene
           m_BoolArgument: 0
         m_CallState: 2
+  windStartEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 0fdd41b8326ac4adebf1af5ecee6d527, type: 2}
 --- !u!1 &603240007513542520
 GameObject:
   m_ObjectHideFlags: 0
