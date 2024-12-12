@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{6301410D-8DBA-3740-1E66-28CABF3E95DD}",
+    "Hash": "{B42B8123-CEC6-20DD-A57A-BB624A1434E5}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -38,6 +38,14 @@
       "Location": "Memory",
       "ShortName": "FireStart.wav",
       "CachePath": "04/{04AF33A8-849E-7482-D24A-9C9EF5AFCFB4}.wem"
+     },
+     {
+      "Id": "330818216",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "WindAmbient.wav",
+      "CachePath": "70/{70F191CA-6629-5CC8-651B-8C10117D296B}.wem"
      },
      {
       "Id": "349014911",
@@ -157,7 +165,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Alarm.wav",
-      "CachePath": "57/{57FC03C0-8F7A-CBDC-C994-23811AD7E775}.wem"
+      "CachePath": "7F/{7FF2AEDE-6926-2458-66E2-E2BE51A05FE8}.wem"
      },
      {
       "Id": "981859597",
@@ -328,10 +336,24 @@
       "ObjectPath": "\\Events\\Default Work Unit\\StartAlarm",
       "GUID": "{45049488-6937-44D5-81AD-6E6DB26BC152}",
       "MaxAttenuation": "20",
-      "DurationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.9309998",
+      "DurationMax": "0.9309998",
       "MediaRefs": [
        {
         "Id": "938281768"
+       }
+      ]
+     },
+     {
+      "Id": "1907768767",
+      "Name": "StartAmbientWind",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartAmbientWind",
+      "GUID": "{ED51F397-A719-4812-ADAD-5C6AA388FEF3}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "330818216"
        }
       ]
      },
@@ -397,6 +419,6 @@
     ]
    }
   ],
-  "FileHash": "{8B18B849-451C-A64F-E3E9-DC7E1903B9C3}"
+  "FileHash": "{BCCC0F39-1653-DF73-8CED-7C9AE2B5BCC6}"
  }
 }

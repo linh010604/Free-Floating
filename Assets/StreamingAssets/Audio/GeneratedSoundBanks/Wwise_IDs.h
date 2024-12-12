@@ -25,6 +25,7 @@ namespace AK
         static const AkUniqueID PLAYOBJECTTHUNK = 620606246U;
         static const AkUniqueID PLAYSIMPLETRACK = 279474882U;
         static const AkUniqueID STARTALARM = 2629799598U;
+        static const AkUniqueID STARTAMBIENTWIND = 1907768767U;
         static const AkUniqueID STARTBURNER = 1870101637U;
         static const AkUniqueID STOPALARM = 1152732452U;
         static const AkUniqueID STOPBURNER = 97110419U;

@@ -298,8 +298,8 @@ MonoBehaviour:
         guid: 889404453769d54481ad6e6db26bc152
       Path: Events/Default Work Unit/StartAlarm
       maxAttenuation: 20
-      maxDuration: 0
-      minDuration: 0
+      maxDuration: 0.9309998
+      minDuration: 0.9309998
     - name: StartBurner
       guid: 2d83c8c93f71fd4abb7d10720f5d500a
       id: 1870101637

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using NaughtyAttributes;
+using Wwise;
 
 public class BuildPoint : Interactable
 {
@@ -13,6 +14,8 @@ public class BuildPoint : Interactable
     [SerializeField] private int woodCost;
     [SerializeField] private int coalCost;
     [SerializeField] private int scrapCost;
+
+    [SerializeField] private AK.Wwise.Event buildSoundEvent;
 
     public UnityEvent buildCompleted;
     //private BuildPointCounter buildCounterScript;
@@ -36,6 +39,7 @@ public class BuildPoint : Interactable
         if (CheckCost())
         {
             buildCompleted.Invoke();
+            buildSoundEvent.Post(this.gameObject);
             PayCost();
             Debug.Log("Built at:" + gameObject.name);
             this.gameObject.SetActive(false);

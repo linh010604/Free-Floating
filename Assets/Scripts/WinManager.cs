@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Wwise;
 
 public class WinManager : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class WinManager : MonoBehaviour
 
     public UnityEvent winGameEvent;
 
+    [Header("Ambient")]
+    [SerializeField] private AK.Wwise.Event windStartEvent;
     void Awake()
     {
         if(WIN_MANAGER == null)
@@ -31,6 +34,11 @@ public class WinManager : MonoBehaviour
         dishObject.SetActive(false);
         housingObject.SetActive(false);
         thrusterObject.SetActive(false);
+    }
+
+    private void Start()
+    {
+        windStartEvent.Post(this.gameObject);
     }
 
     public void BuildDish()
