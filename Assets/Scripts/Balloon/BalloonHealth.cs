@@ -1,24 +1,34 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 
 public enum RoomType
 {
     Control,
     Drill,
-    Craft
+    Craft,
+    Satellite
 }
 
 [Serializable]
 public class Room
 {
+    [ReadOnly]
     public RoomType room;
     public float health;
     [Header("Room takes % less damage. 0.1 = 10%")]
     public float resistance;
-    
-    private GameObject roomOb;
+
+    public BuildPoint roomBuildPt;
+    public BuildPoint satelliteOnly;
+
+    // Constructor for explicity setting room.
+    public Room(RoomType setRoom)
+    {
+        room = setRoom;
+    }
 
     public void DeductHealth(float deduction)
     {
@@ -26,25 +36,38 @@ public class Room
 
         if(health < 0)
         {
-
+            DestroyRoom();
         }
     }
 
     void DestroyRoom()
     {
-        roomOb.SetActive(false);
+        //roomOb.SetActive(false);
     }
-    public void SetRoom()
+    public void SetRoom(RoomType roomType)
     {
-
+        room = roomType;
     }
+}
+
+[Serializable]
+public class BuildPointPair
+{
+    public BuildPoint mainPoint;
+    public BuildPoint connectedDoor;
 }
 
 public class BalloonHealth : MonoBehaviour
 {
-    /// Editor accessible list for setting rooms & their respective health.
+    /// Editor accessible list for setting the attributes associated with each room.
+    /// Defaults to match the RoomType enum order.
     [SerializeField]
-    List<Room> roomHealthList = new List<Room>();
+    Room[] roomHealthList = new Room[] {
+        new Room((RoomType)0),
+        new Room((RoomType)1),
+        new Room((RoomType)2),
+        new Room((RoomType)3),
+     } ;
 
     /// Hpw many seconds pass until next damage tick.
     [Header("Time between applying damage tick")]
@@ -53,18 +76,27 @@ public class BalloonHealth : MonoBehaviour
     /// Recording how much time has passed since last damage tick.
     float timeElapsed = 0f;
 
+    /// Array holding the damage at each altitude level.
+    [Header("Damage at each altitude level")]
     [SerializeField] 
-    private float[] damageAtLevelArr = new float[3];
+    float[] damageAtLevelArr = new float[4];
+
+    /// Array holding each room. Indicies MUST correspond to RoomType enum.
+    [SerializeField]
+    GameObject[] rooms = new GameObject[4];
 
     Dictionary<AltitudeLevel, float> LevelDamageDict = new Dictionary<AltitudeLevel, float>();
 
     void Awake()
     {   
-        // Create dict that stores damage at each level.
+        // Create dict that stores damage at each level and sets room objects to their own
+        // room class.
         for(int i = 0; i < damageAtLevelArr.Length; i++)
         {
             AltitudeLevel level = (AltitudeLevel)i;
             LevelDamageDict[level] = damageAtLevelArr[i]; 
+            RoomType rm = (RoomType)i;
+            roomHealthList[i].SetRoom(rm);
         }
         
 
