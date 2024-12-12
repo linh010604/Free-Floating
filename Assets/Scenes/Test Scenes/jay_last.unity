@@ -24490,6 +24490,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -24516,6 +24520,33 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  buildDeleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8139715606819848838}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 16045799196833979}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!135 &1789574747
 SphereCollider:
@@ -38108,6 +38139,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -38123,6 +38158,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  buildDeleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1232466906592134053
 GameObject:
   m_ObjectHideFlags: 0
@@ -38236,6 +38274,7 @@ MonoBehaviour:
   meterCenter: {fileID: 4472155206195463732}
   meterRange: 50
   iconZOffset: -0.55
+  loseBar: {fileID: 0}
 --- !u!65 &1267897795750458366
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -38738,6 +38777,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -38752,6 +38795,21 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  buildDeleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1634096884939010098}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &1406379342608177557
 GameObject:
@@ -43298,6 +43356,8 @@ MonoBehaviour:
   hookRange: 20
   hookSpeed: 15
   hookCollider: {fileID: 2400557486039384835}
+  shipRigid: {fileID: 0}
+  hookYAssist: 0
 --- !u!33 &2701572738265126608
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -57820,6 +57880,7 @@ MonoBehaviour:
   currentAltitude: 0
   maxAltitude: 100
   minAltitude: 0
+  alarmAltitude: 0
   level1Alt: 0
   level2Alt: 50
   level3Alt: 100
@@ -74085,6 +74146,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -74111,6 +74176,33 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  buildDeleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2293716657008806460}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8849167857614562819}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!224 &7776611904801366951
 RectTransform:

@@ -19,7 +19,11 @@ public class BuildPoint : Interactable
     //[SerializeField] private BuildEffect myBuildEffect;
 
     public UnityEvent buildCompleted;
+
+    public UnityEvent buildDeleted;
+
     //private BuildPointCounter buildCounterScript;
+    //private BuildPoint bal;
 
     [Button]
     private void DebugBuild()
@@ -36,7 +40,7 @@ public class BuildPoint : Interactable
     public override void SimpleInteract()
     {
         base.SimpleInteract();
-
+        
         if (CheckCost())
         {
             buildCompleted.Invoke();

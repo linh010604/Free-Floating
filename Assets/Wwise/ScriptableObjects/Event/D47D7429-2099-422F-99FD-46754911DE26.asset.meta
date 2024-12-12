@@ -1,6 +1,11 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Wwise/ScriptableObjects/Event/D47D7429-2099-422F-99FD-46754911DE26.asset.meta
 guid: 46264c63595694e6abea14acc44c000a
 NativeFormatImporter:
+========
+guid: 16093584a1269a8408a22b282681cd43
+DefaultImporter:
+>>>>>>>> 4c69fbf044d399619d68d18789c5286f5b6ac346:Assets/Scenes/Test Scenes/Cutscene.unity.meta
   externalObjects: {}
   mainObjectFileID: 11400000
   userData: 
