@@ -1933,6 +1933,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3244099933374474282, guid: 70466cd3bdeeb6545955606d576ed90c, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1184699400}
     - target: {fileID: 4947356677580241280, guid: 70466cd3bdeeb6545955606d576ed90c, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -13102,6 +13106,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 15824644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1184699400 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6941159256946575058, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+  m_PrefabInstance: {fileID: 2138683647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1198111827
 GameObject:
   m_ObjectHideFlags: 0
