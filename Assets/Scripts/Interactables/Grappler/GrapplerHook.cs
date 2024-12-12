@@ -59,10 +59,9 @@ public class GrapplerHook : MonoBehaviour
         dir = dir * hookSpeed;
         hasCrate = false;
         hookCollider.SetActive(true);
-
+        transform.parent = null;
         myRigid.isKinematic = false;
         myRigid.AddForce(dir, ForceMode.Impulse);
-        transform.parent = null;
         if(shootHookRoutine == null)
         {
             shootHookRoutine = HookShoot();
