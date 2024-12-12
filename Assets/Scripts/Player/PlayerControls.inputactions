@@ -358,6 +358,34 @@
                     "isPartOfComposite": true
                 }
             ]
+        },
+        {
+            "name": "ShipZoom",
+            "id": "9fa0facb-0226-469e-a8ae-b3fb211074e5",
+            "actions": [
+                {
+                    "name": "Zoom",
+                    "type": "PassThrough",
+                    "id": "5575abb3-7b7d-4f49-9f66-4eca987b6dba",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "8ebc6999-e204-47ca-acbb-131ada2ce612",
+                    "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

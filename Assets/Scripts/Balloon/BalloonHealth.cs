@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public enum RoomType
@@ -18,6 +17,7 @@ public class Room
 {
     [ReadOnly]
     public RoomType room;
+    public float maxHealth;
     public float health;
     [Header("Room takes % less damage. 0.1 = 10%")]
     public float resistance;
@@ -26,7 +26,6 @@ public class Room
     public BuildPoint satelliteOnly;
 
 
- 
     // Constructor for explicity setting room.
     public Room(RoomType setRoom)
     {
@@ -43,11 +42,20 @@ public class Room
         }
     }
 
+    public void IncreaseHealth(float increase)
+    {
+        if(health + increase <= maxHealth)
+        {
+            health += increase;
+        } else
+        {
+            health = maxHealth;
+        }
+    }
+
     void DestroyRoom()
     {
-        roomBuildPt.gameObject.SetActive(true);
-        roomBuildPt.buildDeleted.Invoke();
-        
+        //roomOb.SetActive(false);
     }
     public void SetRoom(RoomType roomType)
     {
@@ -55,12 +63,6 @@ public class Room
     }
 }
 
-[Serializable]
-public class BuildPointPair
-{
-    public BuildPoint mainPoint;
-    public BuildPoint connectedDoor;
-}
 
 public class BalloonHealth : MonoBehaviour
 {
@@ -117,6 +119,37 @@ public class BalloonHealth : MonoBehaviour
         {
             rm.DeductHealth(deduction);
         }
+    }
+
+    /// <summary>
+    /// Attached to "build point" unity event to initiate a repair on a
+    /// given room type.
+    /// </summary>
+    /// <param name="roomTypeIndex">
+    /// Index of room type to repair.
+    /// </param>
+    public void Repair(int roomTypeIndex)
+    {
+        RoomType roomType = (RoomType)roomTypeIndex;
+
+        switch(roomType)
+        {
+            case RoomType.Control:
+                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                break;
+            case RoomType.Drill:
+                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                break;
+            case RoomType.Craft:
+                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                break;
+            case RoomType.Satellite:
+                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                break;
+            default:
+                return;
+        }
+    
     }
 
     // Update is called once per frame

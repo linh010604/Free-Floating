@@ -16392,6 +16392,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isDefaultListener: 1
   listenerId: 0
+--- !u!114 &1129649046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129649038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8857925af8197204181768e63079d5a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!43 &1135940475
 Mesh:
   m_ObjectHideFlags: 0
@@ -22507,6 +22519,7 @@ GameObject:
   - component: {fileID: 1675671870}
   - component: {fileID: 1675671869}
   - component: {fileID: 1675671871}
+  - component: {fileID: 1675671872}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -22614,6 +22627,18 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!114 &1675671872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675671868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8857925af8197204181768e63079d5a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1687503964
 GameObject:
   m_ObjectHideFlags: 0
@@ -32520,6 +32545,10 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7706145076007635411, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7752995532469835157, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: room.Array.size
       value: 3
@@ -32639,6 +32668,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 329094965316930128, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1129649040}
+    - targetCorrespondingSourceObject: {fileID: 329094965316930128, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1129649046}
   m_SourcePrefab: {fileID: 100100000, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
 --- !u!54 &2139266846 stripped
 Rigidbody:
@@ -59604,21 +59636,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   roomHealthList:
   - room: 0
+    maxHealth: 0
     health: 0
     resistance: 0
     roomBuildPt: {fileID: 0}
     satelliteOnly: {fileID: 0}
   - room: 1
+    maxHealth: 0
     health: 0
     resistance: 0
     roomBuildPt: {fileID: 7775019584314361112}
     satelliteOnly: {fileID: 0}
   - room: 2
+    maxHealth: 0
     health: 0
     resistance: 0
     roomBuildPt: {fileID: 1789574746}
     satelliteOnly: {fileID: 0}
   - room: 3
+    maxHealth: 0
     health: 0
     resistance: 0
     roomBuildPt: {fileID: 1397272240723687809}

@@ -380,6 +380,34 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 }
             ]
+        },
+        {
+            ""name"": ""ShipZoom"",
+            ""id"": ""9fa0facb-0226-469e-a8ae-b3fb211074e5"",
+            ""actions"": [
+                {
+                    ""name"": ""Zoom"",
+                    ""type"": ""PassThrough"",
+                    ""id"": ""5575abb3-7b7d-4f49-9f66-4eca987b6dba"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""8ebc6999-e204-47ca-acbb-131ada2ce612"",
+                    ""path"": ""<Mouse>/scroll"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Zoom"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -411,6 +439,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // LadderClimbing
         m_LadderClimbing = asset.FindActionMap("LadderClimbing", throwIfNotFound: true);
         m_LadderClimbing_ClimbUpDown = m_LadderClimbing.FindAction("ClimbUpDown", throwIfNotFound: true);
+        // ShipZoom
+        m_ShipZoom = asset.FindActionMap("ShipZoom", throwIfNotFound: true);
+        m_ShipZoom_Zoom = m_ShipZoom.FindAction("Zoom", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -838,6 +869,52 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         }
     }
     public LadderClimbingActions @LadderClimbing => new LadderClimbingActions(this);
+
+    // ShipZoom
+    private readonly InputActionMap m_ShipZoom;
+    private List<IShipZoomActions> m_ShipZoomActionsCallbackInterfaces = new List<IShipZoomActions>();
+    private readonly InputAction m_ShipZoom_Zoom;
+    public struct ShipZoomActions
+    {
+        private @PlayerControls m_Wrapper;
+        public ShipZoomActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Zoom => m_Wrapper.m_ShipZoom_Zoom;
+        public InputActionMap Get() { return m_Wrapper.m_ShipZoom; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(ShipZoomActions set) { return set.Get(); }
+        public void AddCallbacks(IShipZoomActions instance)
+        {
+            if (instance == null || m_Wrapper.m_ShipZoomActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_ShipZoomActionsCallbackInterfaces.Add(instance);
+            @Zoom.started += instance.OnZoom;
+            @Zoom.performed += instance.OnZoom;
+            @Zoom.canceled += instance.OnZoom;
+        }
+
+        private void UnregisterCallbacks(IShipZoomActions instance)
+        {
+            @Zoom.started -= instance.OnZoom;
+            @Zoom.performed -= instance.OnZoom;
+            @Zoom.canceled -= instance.OnZoom;
+        }
+
+        public void RemoveCallbacks(IShipZoomActions instance)
+        {
+            if (m_Wrapper.m_ShipZoomActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IShipZoomActions instance)
+        {
+            foreach (var item in m_Wrapper.m_ShipZoomActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_ShipZoomActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public ShipZoomActions @ShipZoom => new ShipZoomActions(this);
     public interface IMovementActions
     {
         void OnMoveLeftRight(InputAction.CallbackContext context);
@@ -871,5 +948,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     public interface ILadderClimbingActions
     {
         void OnClimbUpDown(InputAction.CallbackContext context);
+    }
+    public interface IShipZoomActions
+    {
+        void OnZoom(InputAction.CallbackContext context);
     }
 }
