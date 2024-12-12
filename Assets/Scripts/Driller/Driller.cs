@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Wwise;
 
 public class Driller : Interactable
 {
@@ -23,6 +24,10 @@ public class Driller : Interactable
     [SerializeField] private float coalChance;
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private GameObject showAsteroid;
+
+    [Header("Sound")]
+    [SerializeField] private AK.Wwise.Event startDrill;
+    [SerializeField] private AK.Wwise.Event stopDrill;
 
     /*
     private void Update()
@@ -124,6 +129,7 @@ public class Driller : Interactable
             drillingRoutine = DrillObjectRoutine(drillTime);
             StartCoroutine(drillingRoutine);
             showAsteroid.SetActive(true);
+            startDrill.Post(this.gameObject);
             PlayerMovement.PLAYER_MOVEMENT.RemovePlayerHeldItem();
         }
         else
@@ -135,6 +141,7 @@ public class Driller : Interactable
     private void StopDrilling()
     {
         showAsteroid.SetActive(false);
+        stopDrill.Post(this.gameObject);
     }
 
     private IEnumerator DrillObjectRoutine(float timeToDrill)
