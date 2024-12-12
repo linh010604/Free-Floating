@@ -16,6 +16,7 @@ public class BuildPoint : Interactable
     [SerializeField] private int scrapCost;
 
     [SerializeField] private AK.Wwise.Event buildSoundEvent;
+    //[SerializeField] private BuildEffect myBuildEffect;
 
     public UnityEvent buildCompleted;
     //private BuildPointCounter buildCounterScript;
