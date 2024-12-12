@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Wwise;
+using UnityEngine.VFX;
 
 public class Driller : Interactable
 {
@@ -28,6 +29,9 @@ public class Driller : Interactable
     [Header("Sound")]
     [SerializeField] private AK.Wwise.Event startDrill;
     [SerializeField] private AK.Wwise.Event stopDrill;
+
+    [Header("VFX")]
+    [SerializeField] private VisualEffect drillSparks;
 
     /*
     private void Update()
@@ -86,6 +90,7 @@ public class Driller : Interactable
     private void Awake()
     {
         showAsteroid.SetActive(false);
+        drillSparks.Stop();
     }
 
     public override void SimpleInteract()
@@ -130,6 +135,7 @@ public class Driller : Interactable
             StartCoroutine(drillingRoutine);
             showAsteroid.SetActive(true);
             startDrill.Post(this.gameObject);
+            drillSparks.Play();
             PlayerMovement.PLAYER_MOVEMENT.RemovePlayerHeldItem();
         }
         else
@@ -142,6 +148,7 @@ public class Driller : Interactable
     {
         showAsteroid.SetActive(false);
         stopDrill.Post(this.gameObject);
+        drillSparks.Stop();
     }
 
     private IEnumerator DrillObjectRoutine(float timeToDrill)

@@ -3463,7 +3463,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7463093421602482713, guid: 17064c96fd8e1b64f9b26e06c9196053, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Playtesting
+      value: INTEGRATED
       objectReference: {fileID: 0}
     - target: {fileID: 8125277023175956124, guid: 17064c96fd8e1b64f9b26e06c9196053, type: 3}
       propertyPath: m_MatchWidthOrHeight

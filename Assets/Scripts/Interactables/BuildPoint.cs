@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using NaughtyAttributes;
 
 public class BuildPoint : Interactable
 {
@@ -15,6 +16,12 @@ public class BuildPoint : Interactable
 
     public UnityEvent buildCompleted;
     //private BuildPointCounter buildCounterScript;
+
+    [Button]
+    private void DebugBuild()
+    {
+        buildCompleted.Invoke();
+    }
 
 
     private void Start()

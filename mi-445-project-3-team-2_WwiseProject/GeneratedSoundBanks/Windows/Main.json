@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
     "Language": "SFX",
-    "Hash": "{9D7A849F-3EF6-5765-567D-CC17116B6E85}",
+    "Hash": "{6301410D-8DBA-3740-1E66-28CABF3E95DD}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
@@ -61,7 +61,23 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "GrapplerRockClink.wav",
-      "CachePath": "98/{981C70A4-6246-0B53-6628-D31D7DC024EC}.wem"
+      "CachePath": "9D/{9D0601E5-E102-2562-97C8-87BD3EE29A86}.wem"
+     },
+     {
+      "Id": "431726570",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "DrillGrind.wav",
+      "CachePath": "29/{295EE748-EAC3-6042-A690-D65A2EEDC062}.wem"
+     },
+     {
+      "Id": "444145830",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleReel.wav",
+      "CachePath": "ED/{ED9ED0C2-6C21-088D-B90D-961FF3EBA218}.wem"
      },
      {
       "Id": "453131899",
@@ -96,12 +112,12 @@
       "CachePath": "4A/{4AF41173-F610-3762-E7F9-668725954034}.wem"
      },
      {
-      "Id": "647435963",
+      "Id": "632311103",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "GrappleReel.wav",
-      "CachePath": "28/{289D39A1-82BF-FB58-A56E-CFD1A979D3B2}.wem"
+      "ShortName": "BuildingSounds.wav",
+      "CachePath": "69/{695E6265-B009-D468-8148-35F141C46750}.wem"
      },
      {
       "Id": "673979260",
@@ -109,7 +125,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "GrappleReel.wav",
-      "CachePath": "01/{012D9307-3596-D87A-388B-24E56E400ED3}.wem"
+      "CachePath": "6F/{6FE48B96-5C59-7128-AB44-6377E30788B5}.wem"
      },
      {
       "Id": "675074011",
@@ -128,15 +144,75 @@
       "CachePath": "69/{690AA89D-0991-64A2-FA35-13842FB9BF31}.wem"
      },
      {
+      "Id": "788622124",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "DrillGrind.wav",
+      "CachePath": "BD/{BD6712E6-6044-8176-D454-789AE7E69CCE}.wem"
+     },
+     {
+      "Id": "938281768",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Alarm.wav",
+      "CachePath": "57/{57FC03C0-8F7A-CBDC-C994-23811AD7E775}.wem"
+     },
+     {
       "Id": "981859597",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "GrappleFire.app.wav",
-      "CachePath": "5E/{5E9693A9-EA7E-847A-0EA8-5706FB5AC2DD}.wem"
+      "CachePath": "7D/{7D944837-0616-3667-AFF2-174587ED272A}.wem"
      }
     ],
     "Events": [
+     {
+      "Id": "2052122233",
+      "Name": "BuildSomething",
+      "ObjectPath": "\\Events\\Default Work Unit\\BuildSomething",
+      "GUID": "{82E6C264-B413-4080-87E1-53F678640D39}",
+      "DurationType": "OneShot",
+      "DurationMin": "3.2946484",
+      "DurationMax": "3.2946484",
+      "MediaRefs": [
+       {
+        "Id": "632311103"
+       }
+      ]
+     },
+     {
+      "Id": "3958122092",
+      "Name": "DrillStart",
+      "ObjectPath": "\\Events\\Default Work Unit\\DrillStart",
+      "GUID": "{59D7F8E4-1DF8-4C98-AC67-BAA0BE77B686}",
+      "MaxAttenuation": "7",
+      "DurationType": "OneShot",
+      "DurationMin": "10.30985",
+      "DurationMax": "10.30985",
+      "MediaRefs": [
+       {
+        "Id": "431726570"
+       }
+      ]
+     },
+     {
+      "Id": "2998491776",
+      "Name": "DrillStop",
+      "ObjectPath": "\\Events\\Default Work Unit\\DrillStop",
+      "GUID": "{76FBD2A3-D964-4656-A833-AE310D2E622E}",
+      "MaxAttenuation": "7",
+      "DurationType": "OneShot",
+      "DurationMin": "1.445982",
+      "DurationMax": "1.445982",
+      "MediaRefs": [
+       {
+        "Id": "788622124"
+       }
+      ]
+     },
      {
       "Id": "810614267",
       "Name": "GrapplerCrateSmash",
@@ -211,7 +287,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "647435963"
+        "Id": "444145830"
        },
        {
         "Id": "673979260"
@@ -247,6 +323,19 @@
       ]
      },
      {
+      "Id": "2629799598",
+      "Name": "StartAlarm",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartAlarm",
+      "GUID": "{45049488-6937-44D5-81AD-6E6DB26BC152}",
+      "MaxAttenuation": "20",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "938281768"
+       }
+      ]
+     },
+     {
       "Id": "1870101637",
       "Name": "StartBurner",
       "ObjectPath": "\\Events\\Default Work Unit\\StartBurner",
@@ -269,6 +358,16 @@
         "Id": "681465565"
        }
       ]
+     },
+     {
+      "Id": "1152732452",
+      "Name": "StopAlarm",
+      "ObjectPath": "\\Events\\Default Work Unit\\StopAlarm",
+      "GUID": "{AC5CB65D-A0CF-437B-B2E6-24EE70822EEF}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
      },
      {
       "Id": "97110419",
@@ -298,6 +397,6 @@
     ]
    }
   ],
-  "FileHash": "{1A719F6D-CF99-14CB-E6D9-E22A8DE9BB0B}"
+  "FileHash": "{8B18B849-451C-A64F-E3E9-DC7E1903B9C3}"
  }
 }
