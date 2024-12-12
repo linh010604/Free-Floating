@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using NaughtyAttributes;
 using Wwise;
 
 public class AlarmControl : MonoBehaviour
@@ -21,6 +22,8 @@ public class AlarmControl : MonoBehaviour
         }
     }
 
+
+    [Button]
     public void StartAlarm()
     {
         foreach(Alarm alarm in alarms)
@@ -32,6 +35,7 @@ public class AlarmControl : MonoBehaviour
         }
     }
 
+    [Button]
     public void StopAlarm()
     {
         foreach(Alarm alarm in alarms)
