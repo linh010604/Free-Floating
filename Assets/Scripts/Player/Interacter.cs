@@ -60,7 +60,6 @@ public class Interacter : MonoBehaviour
             if (closestInteractable.CanInteractCheck())
             {
                 interactPromptText.text = closestInteractable.interactionPrompt;
-                closestInteractable.playerInFront = true;
             }
             else
             {

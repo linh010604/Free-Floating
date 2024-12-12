@@ -64,7 +64,7 @@ public class OverheatMeter : MonoBehaviour
             {
             newSpeedChange = Climb.GetMinClimb() + (Climb.GetMaxClimb() - Climb.GetMinClimb()) * (angleProgress); 
             Climb.SetClimb(newSpeedChange); 
-            SkyboxScroll.SetScroll(newSpeedChange);
+            //SkyboxScroll.SetScroll(newSpeedChange);
             }
             zeroPressure = false;
         } 
@@ -100,7 +100,7 @@ public class OverheatMeter : MonoBehaviour
                 newSpeedChange2 = Climb.GetMaxClimb() - ((Climb.GetMaxClimb() - Climb.GetMinClimb()) * (angleProgress2));
                 Fuel.SetOldSpeed(newSpeedChange2);
             }
-            SkyboxScroll.SetScroll(newSpeedChange2);
+            //SkyboxScroll.SetScroll(newSpeedChange2);
             //CamShake.shakecamera();
             //maxPressure = false;
         } 

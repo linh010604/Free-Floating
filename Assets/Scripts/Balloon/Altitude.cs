@@ -1,9 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+
+/// <summary>
+/// Altitude levels associated with respective y position.
+/// </summary>
+public enum AltitudeLevel
+{
+    Level1,
+    Level2,
+    Level3
+}
 
 public class Altitude : MonoBehaviour
 {
@@ -17,6 +28,16 @@ public class Altitude : MonoBehaviour
 
     [Header("Adjust the min altitude able to be reached.")]
     [SerializeField] float minAltitude;
+
+    [Header("Level 1 altitude")]
+    [SerializeField] float level1Alt = 0;
+    [Header("Level 2 altitude")] 
+    [SerializeField] float level2Alt = 0;
+    [Header("Level 3 altitude")]
+    [SerializeField] float level3Alt = 0;
+
+    [ShowNonSerializedField]
+    AltitudeLevel currentLevel = AltitudeLevel.Level1;
 
     /// Balloon transform.
     Transform balloonTrans;
@@ -34,12 +55,17 @@ public class Altitude : MonoBehaviour
         
     }
 
-    void Update()
+    void FixedUpdate()
     {
         currentAltitude = balloonTrans.position.y;
         int displayInt = (int)currentAltitude;
         dialText.text = displayInt.ToString();
 
+        WatchLevel(currentAltitude);
+    }
+
+    void Update()
+    {
         //Back and forth rotation for fun.
         float angle = Mathf.Sin(Time.time * 0.3f) * 5f;
         balloonTrans.localRotation = Quaternion.Euler(balloonTrans.localRotation.eulerAngles.x, balloonTrans.eulerAngles.y, angle );
@@ -99,6 +125,38 @@ public class Altitude : MonoBehaviour
             return false;
         }
 
+    }
+
+    /// <summary>
+    /// Updates the altitude level based on the current altitude y.
+    /// </summary>
+    /// <param name="altitude">
+    /// Current altitude y pos
+    /// </param>
+    void WatchLevel(float altitude)
+    {
+        if(currentAltitude > level3Alt)
+        {
+            currentLevel = AltitudeLevel.Level3;
+        }
+        else if(currentAltitude > level2Alt)
+        {
+            currentLevel = AltitudeLevel.Level2;
+        } else
+        {
+            currentLevel = AltitudeLevel.Level1;
+        }
+    }
+
+    /// <summary>
+    /// Gets the current altitude level the ship is at.
+    /// </summary>
+    /// <returns>
+    /// Current altitude level.
+    /// </returns>
+    static public AltitudeLevel GetAltLevel()
+    {
+        return S.currentLevel;
     }
 
     public float GetCurrentAltitude()
