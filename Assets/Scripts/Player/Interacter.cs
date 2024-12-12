@@ -10,6 +10,7 @@ public class Interacter : MonoBehaviour
     [SerializeField] private float interactRange;
     [SerializeField] private LayerMask interactLayers;
     [SerializeField] private TextMeshProUGUI interactPromptText;
+    private Interactable lastInteractable;
 
     private void Update()
     {
@@ -60,15 +61,19 @@ public class Interacter : MonoBehaviour
             if (closestInteractable.CanInteractCheck())
             {
                 interactPromptText.text = closestInteractable.interactionPrompt;
+                closestInteractable.playerInFront = true;
             }
             else
             {
                 interactPromptText.text = " ";
+                closestInteractable.playerInFront = false;
             }
+            lastInteractable = closestInteractable;
         }
         else
         {
             interactPromptText.text = " ";
+            if (lastInteractable != null) lastInteractable.playerInFront = false;
         }
     }
 
