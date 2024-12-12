@@ -25,12 +25,8 @@ public class Room
     public BuildPoint roomBuildPt;
     public BuildPoint satelliteOnly;
 
-    private BuildPoint bal;
 
-    private void Start()
-    {
-        bal = GameObject.Find("EventSystem").GetComponent<BuildPoint>();
-    }
+ 
     // Constructor for explicity setting room.
     public Room(RoomType setRoom)
     {
@@ -49,7 +45,9 @@ public class Room
 
     void DestroyRoom()
     {
-        bal.buildDeleted.Invoke();
+        roomBuildPt.gameObject.SetActive(true);
+        roomBuildPt.buildDeleted.Invoke();
+        
     }
     public void SetRoom(RoomType roomType)
     {
