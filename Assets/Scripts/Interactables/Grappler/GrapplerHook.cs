@@ -55,16 +55,16 @@ public class GrapplerHook : MonoBehaviour
 
     public void FireHook(Vector3 cursorPos)
     {
-        Vector3 dir = cursorPos - hookOrigin.position;
+        Vector3 dir = cursorPos - myGrappler.cursorOrigin.position;
         dir.z = 0;
         dir.Normalize();
         dir = dir * hookSpeed;
-        dir.y = dir.y + hookYAssist;
+        //dir.y = dir.y * dir.y;
         hasCrate = false;
         hookCollider.SetActive(true);
         transform.parent = null;
         myRigid.isKinematic = false;
-        myRigid.velocity = shipRigid.velocity;
+        //myRigid.velocity = shipRigid.velocity;
         myRigid.AddForce(dir, ForceMode.Impulse);
         if(shootHookRoutine == null)
         {

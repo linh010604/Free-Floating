@@ -72,7 +72,8 @@ public class CrateManager : MonoBehaviour
             {
                 //gets a random position relative to where the balloon is currently
                 Vector3 posBlnRelative = new Vector3();
-                bool spawnAbove = Random.Range(0f, 1f) > 0.5 ? true : false;
+                //bool spawnAbove = Random.Range(0f, 1f) > 0.5 ? true : false;
+                bool spawnAbove = true;
                 if (spawnAbove)
                 {
                     posBlnRelative.x = Random.Range(xMinMax.x, xMinMax.y);

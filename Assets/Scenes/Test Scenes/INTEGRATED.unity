@@ -2235,6 +2235,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4714855dda75254eb1354268326e2af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destroyShipSound:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 46264c63595694e6abea14acc44c000a, type: 2}
 --- !u!43 &97076656
 Mesh:
   m_ObjectHideFlags: 0
@@ -21949,11 +21953,11 @@ Transform:
   m_GameObject: {fileID: 1840933746}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.09, y: 3.53, z: -0}
+  m_LocalPosition: {x: -18, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1121856556033103800}
+  m_Father: {fileID: 5937986035367520739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1849917856
 GameObject:
@@ -26830,9 +26834,45 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1924879199}
     - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: xMinMax.x
+      value: -18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: xMinMax.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: grabbableMax
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: spawnMaximumY
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: aboveBalloonYMinMax.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: aboveBalloonYMinMax.y
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: belowBalloonYMinMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: belowBalloonYMinMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: balloonCenterTransform
       value: 
       objectReference: {fileID: 1121856556033103800}
+    - target: {fileID: 4474860790840446693, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+      propertyPath: asteroidStartSpawningHeight
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 4531436545185641103, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.02
@@ -27804,7 +27844,7 @@ Transform:
   m_GameObject: {fileID: 5588214611174251933}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.29, y: 5.53, z: 0}
+  m_LocalPosition: {x: -1.58, y: 4.99, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33040,7 +33080,6 @@ Transform:
   m_Children:
   - {fileID: 703176539841547966}
   - {fileID: 6939042274536921965}
-  - {fileID: 1840933747}
   m_Father: {fileID: 1213082428476262679}
   m_LocalEulerAnglesHint: {x: 0, y: -9.865, z: 0}
 --- !u!33 &1130662049049474049
@@ -33346,7 +33385,7 @@ MonoBehaviour:
   meterTop: {fileID: 7649845805680028231}
   meterBottom: {fileID: 6269919109506585250}
   meterCenter: {fileID: 4472155206195463732}
-  meterRange: 50
+  meterRange: 150
   iconZOffset: -0.55
   loseBar: {fileID: 668275513}
 --- !u!65 &1267897795750458366
@@ -38665,6 +38704,8 @@ MonoBehaviour:
   hookRange: 20
   hookSpeed: 15
   hookCollider: {fileID: 2400557486039384835}
+  shipRigid: {fileID: 4773307514049339953}
+  hookYAssist: 20
 --- !u!33 &2701572738265126608
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -49371,7 +49412,7 @@ MonoBehaviour:
   grapplerCrushCrate:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 5905121f093b44d1990cf5ab32b10615, type: 2}
+    WwiseObjectReference: {fileID: 11400000, guid: 7430c78631828f54e9baaa1a00a13227, type: 2}
   grapplerImpactRock:
     idInternal: 0
     valueGuidInternal: 
@@ -53341,11 +53382,10 @@ MonoBehaviour:
   currentAltitude: 0
   maxAltitude: 100
   minAltitude: 0
-  alarmAltitude: 15
+  alarmAltitude: 50
   level1Alt: 0
   level2Alt: 0
   level3Alt: 0
-  alarmManager: {fileID: 2138683649}
 --- !u!4 &4266249105182504452
 Transform:
   m_ObjectHideFlags: 0
@@ -62231,7 +62271,8 @@ Transform:
   m_LocalPosition: {x: -4.57, y: -0.67, z: -14.261639}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1840933747}
   m_Father: {fileID: 2506974306305435746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5940327828315678481
@@ -67462,7 +67503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentSpeed: 0
-  maxSpeed: 40
+  maxSpeed: 80
   minSpeed: 0
   fallSpeed: -10
 --- !u!64 &7209158736171611288
@@ -74741,7 +74782,7 @@ Transform:
   m_GameObject: {fileID: 108341222068921401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.896, y: -0.1, z: 0}
+  m_LocalPosition: {x: 1.82, y: 1.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -42,6 +42,8 @@ public class InventoryManager : MonoBehaviour
     [HideInInspector] public int coalCount;
     [HideInInspector] public int metalCount;
 
+    [SerializeField] private int startingCoal;
+
     [Header("Testing")]
     [SerializeField] private Transform testSpawnPosition;
     [Button]
@@ -60,9 +62,11 @@ public class InventoryManager : MonoBehaviour
         {
             Debug.LogWarning("There are two InventoryManagers in the scene. Ignoring the one on " + this.gameObject);
         }
+        coalCount = startingCoal;
         woodTextPanel.text = woodTextPrefix + " " + woodCount;
         scrapTextPanel.text = scrapTextPrefix + " " + scrapCount;
         coalTextPanel.text = coalTextPrefix + " " + coalCount;
+        metalTextPanel.text = metalTextPrefix + " " + metalCount;
     }
 
     public void ChangeItemTotal(eItemType itemType, int numberToChange)
