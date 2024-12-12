@@ -103,7 +103,7 @@ public class Fuel : MonoBehaviour
             S.fuelConsumeGoal = 0;
             S.speedChange = true;
             S.newSpeed = -5;
-            SkyboxScroll.ReverseScroll();
+            //SkyboxScroll.ReverseScroll();
         }
     }
 
@@ -188,7 +188,7 @@ public class Fuel : MonoBehaviour
         oldSpeed = Climb.GetClimb();
         speedChange = true; 
         newSpeed = Climb.GetFallSpeed();
-        SkyboxScroll.ReverseScroll();
+        //SkyboxScroll.ReverseScroll();
     }
 
     //testing
@@ -196,7 +196,7 @@ public class Fuel : MonoBehaviour
     {
         newSpeed = Climb.GetMinClimb();
         speedChange = true;
-        SkyboxScroll.NormalScroll();
+        //SkyboxScroll.NormalScroll();
     }
 
     // Exponential decay function

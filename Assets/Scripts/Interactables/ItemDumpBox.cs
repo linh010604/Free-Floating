@@ -9,6 +9,8 @@ public class ItemDumpBox : Interactable
     [SerializeField] private AK.Wwise.Event clunkSoundEvent;
 
     [SerializeField] private Animator anim;
+    public bool startedOpen = false;
+    public bool startedClose = false;
 
     protected override void Awake() {
         base.Awake();
@@ -17,14 +19,33 @@ public class ItemDumpBox : Interactable
 
     void Update() {
         if (playerInFront) {
-            anim.SetBool("Close", false);
-            anim.SetBool("Open", true);
+            startedClose = false;
+            if (!startedOpen) {
+                startedOpen = true;
+                Debug.Log("Start Open Anim!");
+                anim.Play("OpenIdle");
+            }
         } else {
-            anim.SetBool("Open", false);
-            anim.SetBool("Close", true);
+            startedOpen = false;
+            if (!startedClose) {
+                Debug.Log("Start Close Anim");
+                startedClose = true;
+                anim.Play("ClosedIdle");
+            }
         }
     }
 
+    public void OnCollisionEnter(Collision coll) {
+        // 7 is the player layer
+        if (coll.gameObject.layer != 7) return;
+        playerInFront = true;
+    }
+
+    void OnCollisionExit(Collision coll) {
+        // 7 is the player layer
+        if (coll.gameObject.layer != 7) return;
+        playerInFront = true;
+    }
 
     public override void SimpleInteract()
     {
@@ -38,5 +59,6 @@ public class ItemDumpBox : Interactable
        
     }
 
+    
     
 }
