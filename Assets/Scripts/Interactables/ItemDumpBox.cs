@@ -8,34 +8,31 @@ public class ItemDumpBox : Interactable
 {
     [SerializeField] private AK.Wwise.Event clunkSoundEvent;
 
+    [Header("Animation")]
     [SerializeField] private Animator anim;
-    public bool startedOpen = false;
-    public bool startedClose = false;
+    [SerializeField] private float openDistance;
+    [SerializeField] private Transform playerTrans;
+    private bool chestOpen = false;
 
     protected override void Awake() {
         base.Awake();
         if (anim == null) anim = GetComponentInChildren<Animator>();
     }
 
-    void Update() {
-        if (playerInFront) {
-            startedClose = false;
-            if (!startedOpen) {
-                startedOpen = true;
-                Debug.Log("Start Open Anim!");
-                anim.SetTrigger("Open");
-            } else {
-                anim.SetTrigger("Open");
-            }
-        } else {
-            startedOpen = false;
-            if (!startedClose) {
-                Debug.Log("Start Close Anim");
-                startedClose = true;
-                anim.SetTrigger("Close");
-            } else {
-                anim.SetTrigger("Close");
-            }
+    void Update()
+    {
+        float dist = Vector3.Distance(this.transform.position, playerTrans.position);
+        if(dist < openDistance && chestOpen == false)
+        {
+            anim.SetBool("Open", true);
+            chestOpen = true;
+        }
+
+        if(dist >= openDistance && chestOpen)
+        {
+            Debug.Log("Closed chest");
+            anim.SetBool("Open", false);
+            chestOpen = false;
         }
     }
 
