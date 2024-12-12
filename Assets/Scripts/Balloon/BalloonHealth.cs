@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum RoomType
@@ -24,6 +25,12 @@ public class Room
     public BuildPoint roomBuildPt;
     public BuildPoint satelliteOnly;
 
+    private BuildPoint bal;
+
+    private void Start()
+    {
+        bal = GameObject.Find("EventSystem").GetComponent<BuildPoint>();
+    }
     // Constructor for explicity setting room.
     public Room(RoomType setRoom)
     {
@@ -42,7 +49,7 @@ public class Room
 
     void DestroyRoom()
     {
-        //roomOb.SetActive(false);
+        bal.buildDeleted.Invoke();
     }
     public void SetRoom(RoomType roomType)
     {
