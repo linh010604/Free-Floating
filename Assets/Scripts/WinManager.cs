@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class WinManager : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class WinManager : MonoBehaviour
     [SerializeField] private GameObject dishObject;
     [SerializeField] private GameObject housingObject;
     [SerializeField] private GameObject thrusterObject;
+
+    public UnityEvent winGameEvent;
 
     void Awake()
     {
@@ -62,5 +65,6 @@ public class WinManager : MonoBehaviour
     private void WinGame()
     {
         Debug.Log("You win :)");
+        winGameEvent.Invoke();
     }
 }
