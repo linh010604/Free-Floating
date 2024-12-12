@@ -52,7 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   grabbableType: 0
   playerBalloon: {fileID: 0}
-  destroyDistance: 999
+  nonDestroyRangeMinMax: {x: -50, y: 160}
   myIcon: {fileID: 3626565645946124492}
   rb: {fileID: -5581902858735199743}
   dropKeys: 000000000200000001000000

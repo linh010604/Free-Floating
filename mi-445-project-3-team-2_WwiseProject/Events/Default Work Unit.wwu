@@ -222,6 +222,18 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="BuildSomething" ID="{82E6C264-B413-4080-87E1-53F678640D39}">
+					<ChildrenList>
+						<Action Name="" ID="{0AE0FDD7-9438-484F-BE20-8B383BB87DB4}" ShortID="468965209">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Building" ID="{21D117B5-948D-4765-BC2C-F00CF30AF8A2}" WorkUnitID="{F7E2A22A-50C1-4A54-AB62-8ED3428DFB19}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="StartAlarm" ID="{45049488-6937-44D5-81AD-6E6DB26BC152}"/>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

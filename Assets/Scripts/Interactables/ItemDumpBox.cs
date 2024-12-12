@@ -23,29 +23,22 @@ public class ItemDumpBox : Interactable
             if (!startedOpen) {
                 startedOpen = true;
                 Debug.Log("Start Open Anim!");
-                anim.Play("OpenIdle");
+                anim.SetTrigger("Open");
+            } else {
+                anim.SetTrigger("Open");
             }
         } else {
             startedOpen = false;
             if (!startedClose) {
                 Debug.Log("Start Close Anim");
                 startedClose = true;
-                anim.Play("ClosedIdle");
+                anim.SetTrigger("Close");
+            } else {
+                anim.SetTrigger("Close");
             }
         }
     }
 
-    public void OnCollisionEnter(Collision coll) {
-        // 7 is the player layer
-        if (coll.gameObject.layer != 7) return;
-        playerInFront = true;
-    }
-
-    void OnCollisionExit(Collision coll) {
-        // 7 is the player layer
-        if (coll.gameObject.layer != 7) return;
-        playerInFront = true;
-    }
 
     public override void SimpleInteract()
     {

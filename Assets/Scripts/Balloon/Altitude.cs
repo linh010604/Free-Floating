@@ -29,6 +29,9 @@ public class Altitude : MonoBehaviour
     [Header("Adjust the min altitude able to be reached.")]
     [SerializeField] float minAltitude;
 
+    [Header("Adjust the altitude at which an Alarm sounds.")]
+    [SerializeField] float alarmAltitude;
+
     [Header("Level 1 altitude")]
     [SerializeField] float level1Alt = 0;
     [Header("Level 2 altitude")] 
@@ -38,6 +41,7 @@ public class Altitude : MonoBehaviour
 
     [ShowNonSerializedField]
     AltitudeLevel currentLevel = AltitudeLevel.Level1;
+    private bool startedAlarm = false;
 
     /// Balloon transform.
     Transform balloonTrans;
@@ -62,6 +66,15 @@ public class Altitude : MonoBehaviour
         dialText.text = displayInt.ToString();
 
         WatchLevel(currentAltitude);
+
+
+        if (currentAltitude <= alarmAltitude && !startedAlarm) {
+            startedAlarm = true;
+            AlarmControl.ALARM_CONTROL.StartAlarm();
+        } else if (currentAltitude > alarmAltitude) {
+            startedAlarm = false;
+            AlarmControl.ALARM_CONTROL.StopAlarm();
+        }
     }
 
     void Update()

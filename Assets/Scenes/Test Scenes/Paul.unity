@@ -12392,6 +12392,8 @@ MonoBehaviour:
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 07c8b76131c604d4c9c379a8a1cbe1bd, type: 2}
   anim: {fileID: 0}
+  startedOpen: 0
+  startedClose: 0
 --- !u!65 &333148574
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14387,6 +14389,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -19004,6 +19010,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 574952903}
+  - component: {fileID: 574952904}
   m_Layer: 0
   m_Name: FurnaceModel
   m_TagString: Untagged
@@ -19027,6 +19034,27 @@ Transform:
   - {fileID: 425850891}
   m_Father: {fileID: 955180143}
   m_LocalEulerAnglesHint: {x: 0, y: 19.501, z: -90}
+--- !u!95 &574952904
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574952902}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f31c639d63259564698e38584b07caa3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &581466697
 GameObject:
   m_ObjectHideFlags: 0
@@ -19632,6 +19660,9 @@ MonoBehaviour:
   currentAltitude: 0
   maxAltitude: 100
   minAltitude: 0
+  level1Alt: 0
+  level2Alt: 0
+  level3Alt: 0
 --- !u!1 &627646064
 GameObject:
   m_ObjectHideFlags: 0
@@ -37583,6 +37614,7 @@ MonoBehaviour:
   meterCenter: {fileID: 750625954}
   meterRange: 50
   iconZOffset: -0.55
+  loseBar: {fileID: 0}
 --- !u!1 &1071075829
 GameObject:
   m_ObjectHideFlags: 0
@@ -42212,6 +42244,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -61083,6 +61119,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -67362,6 +67402,8 @@ MonoBehaviour:
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 07c8b76131c604d4c9c379a8a1cbe1bd, type: 2}
   anim: {fileID: 0}
+  startedOpen: 0
+  startedClose: 0
 --- !u!65 &1889001366
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -70247,6 +70289,10 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  buildSoundEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
   buildCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -72274,7 +72320,6 @@ MonoBehaviour:
   ropeRenderer: {fileID: 1686610602}
   ropeOrigin: {fileID: 485847477}
   ropeTarget: {fileID: 1796124611}
-  soundTarget: {fileID: 0}
   grapplerFire:
     idInternal: 0
     valueGuidInternal: 

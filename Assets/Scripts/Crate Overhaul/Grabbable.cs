@@ -12,7 +12,7 @@ public class Grabbable : MonoBehaviour
 
     public eGrabbableType grabbableType;
     [HideInInspector] public Transform playerBalloon;
-    [SerializeField] private float destroyDistance;
+    [SerializeField] private Vector2 nonDestroyRangeMinMax;
 
     [SerializeField] private GrabbableIcon myIcon;
     public Rigidbody rb;
@@ -39,7 +39,8 @@ public class Grabbable : MonoBehaviour
     private void Update()
     {
         myIcon.SetPositionOnMonitor(GetRelativeHeight());
-        if (Vector3.Distance(this.transform.position, playerBalloon.transform.position) >= destroyDistance)
+        float yDiff = this.transform.position.y - playerBalloon.transform.position.y;
+        if(yDiff < nonDestroyRangeMinMax.x || yDiff > nonDestroyRangeMinMax.y)
         {
             DestroySelf();
         }

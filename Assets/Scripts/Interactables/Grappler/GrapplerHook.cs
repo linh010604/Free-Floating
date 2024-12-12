@@ -15,6 +15,8 @@ public class GrapplerHook : MonoBehaviour
     [SerializeField] private float hookRange;
     [SerializeField] private float hookSpeed;
     [SerializeField] private GameObject hookCollider;
+    [SerializeField] private Rigidbody shipRigid;
+    [SerializeField] private float hookYAssist;
     private IEnumerator shootHookRoutine;
     private IEnumerator retractHookRoutine;
 
@@ -53,16 +55,17 @@ public class GrapplerHook : MonoBehaviour
 
     public void FireHook(Vector3 cursorPos)
     {
-        Vector3 dir = cursorPos - hookOrigin.position;
+        Vector3 dir = cursorPos - myGrappler.cursorOrigin.position;
         dir.z = 0;
         dir.Normalize();
         dir = dir * hookSpeed;
+        //dir.y = dir.y * dir.y;
         hasCrate = false;
         hookCollider.SetActive(true);
-
-        myRigid.isKinematic = false;
-        myRigid.AddForce(dir, ForceMode.Impulse);
         transform.parent = null;
+        myRigid.isKinematic = false;
+        //myRigid.velocity = shipRigid.velocity;
+        myRigid.AddForce(dir, ForceMode.Impulse);
         if(shootHookRoutine == null)
         {
             shootHookRoutine = HookShoot();

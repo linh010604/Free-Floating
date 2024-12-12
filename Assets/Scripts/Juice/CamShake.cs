@@ -55,12 +55,14 @@ void Update()
             shakeDuration = originalShakeDuration; 
             camTransform.localPosition = originalPos;
             shaketrue = false;
+            enabled = false;
         }
     }
 }
 
     public static void shakecamera()
     {
+        S.enabled = true;
         S.shaketrue = true;
     }
 }

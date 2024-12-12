@@ -710,11 +710,11 @@ public class PlayerMovement : MonoBehaviour
         playerRigid.isKinematic = true;
 
         playerAnimator.SetTrigger("Climb");
-        if(pointDirection != Vector3.back)
+        if(pointDirection != Vector3.forward)
         {
-            pointDirection = Vector3.back;
+            pointDirection = Vector3.forward;
             Quaternion rot = new Quaternion();
-            rot.SetLookRotation(Vector3.back);
+            rot.SetLookRotation(Vector3.forward);
 
             animatorTransform.localRotation = rot;
         }

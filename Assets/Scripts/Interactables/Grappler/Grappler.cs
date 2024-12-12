@@ -17,7 +17,7 @@ public class Grappler : Interactable
     //41[SerializeField] private float hookResetDistance;
     [SerializeField] private bool hookFired;
     [SerializeField] private float cursorRange;
-    [SerializeField] private Transform cursorOrigin;
+    public Transform cursorOrigin;
     [Header("Camera")]
     [SerializeField] private float cameraTargetZoom = -15;
 
@@ -119,7 +119,7 @@ public class Grappler : Interactable
                     }
                     break;
                 case Grabbable.eGrabbableType.Asteroid:
-                    PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(InventoryManager.eItemType.asteroid);
+                    EjectItem(InventoryManager.eItemType.asteroid);
                     break;
             }
 
@@ -219,12 +219,13 @@ public class Grappler : Interactable
         if(PlayerMovement.PLAYER_MOVEMENT.heldItem == null && PlayerMovement.PLAYER_MOVEMENT.activeInteractable == this)
         {
             PlayerMovement.PLAYER_MOVEMENT.ForceItemIntoHand(itemType);
+            PlayerMovement.PLAYER_MOVEMENT.ForceStopInteract();
         }
         else
         {
             Item item = InventoryManager.INVENTORY_MANAGER.CreateItem(itemType, ejectionPoint.position);
-            Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
-            item.itemRigid.AddForce(force, ForceMode.Impulse);
+            //Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
+            //item.itemRigid.AddForce(force, ForceMode.Impulse);
         }
     }
 

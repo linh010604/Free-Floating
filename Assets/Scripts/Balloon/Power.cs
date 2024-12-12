@@ -21,9 +21,10 @@ public class Power : Interactable
     /// The lever object's transform.
     Transform leverTrans;
     /// The starting, non-pulled back lever rotation value.
-    Quaternion nonPullRotation = Quaternion.Euler(0, 0, -90);
+    Quaternion nonPullRotation = Quaternion.Euler(90, -90, 0);
     /// The fully pulled back lever rotation value.
-    Quaternion fullPullRotation = Quaternion.Euler(0, 0, 90);
+    
+    Quaternion fullPullRotation = Quaternion.Euler(-90, -90, 0);
     /// Time elapsed used for rotation overtime.
     float timeElapsed = 0f;
     /// Rotation speed of lever pull
@@ -71,7 +72,7 @@ public class Power : Interactable
         shipMap = PlayerMovement.PLAYER_MOVEMENT.playerControls.Ship;
         playerPull = PlayerMovement.PLAYER_MOVEMENT.playerControls.Ship.LeverPull;
         leverTrans = transform.GetChild(0);
-        leverTrans.rotation = nonPullRotation;
+        leverTrans.localRotation = nonPullRotation;
     }
 
     /// <summary>
@@ -130,14 +131,14 @@ public class Power : Interactable
             PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Disable();
         }
         
-        float angleDiff1 = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, fullPullRotation));
+        float angleDiff1 = Mathf.Abs(Quaternion.Angle(leverTrans.localRotation, fullPullRotation));
 
         if(angleDiff1 > 5 && canPull)
         {
-            leverTrans.Rotate(0,0, rotSpeed);
+            leverTrans.Rotate(-rotSpeed, 0, 0);
         } else if(canPull) // bool check added to stop lever consistently being set
         {
-            leverTrans.rotation = fullPullRotation;
+            leverTrans.localRotation = fullPullRotation;
             canPull = false; // This stops bug where lever starts going past desired angle.
         }
         
@@ -157,14 +158,14 @@ public class Power : Interactable
 
     void ReleasingLeverCheck(float rotSpeed)
     {
-        float angleDiff2 = Mathf.Abs(Quaternion.Angle(leverTrans.rotation, nonPullRotation));
+        float angleDiff2 = Mathf.Abs(Quaternion.Angle(leverTrans.localRotation, nonPullRotation));
         if(angleDiff2 > 5 && leverResetting)
         {
-            //Debug.Log("FIGHT me!");
-            leverTrans.Rotate(0,0, -rotSpeed);
+            // Debug.Log("FIGHT me!");
+            leverTrans.Rotate(rotSpeed, 0, 0);
         } else if(leverResetting) // bool check added to stop lever consistently being set
         {
-            leverTrans.rotation = nonPullRotation;
+            leverTrans.localRotation = nonPullRotation;
             Powering(false);
             leverResetting = false; // This stops bug where lever starts going past desired angle.
         }
@@ -204,7 +205,7 @@ public class Power : Interactable
     /// </summary>
     public void LeverNoFuel()
     {
-       leverTrans.rotation = nonPullRotation;
+       leverTrans.localRotation = nonPullRotation;
        Powering(false);
        EnableInteraction(false);
     }
@@ -214,7 +215,7 @@ public class Power : Interactable
     /// </summary>
     public void LeverSlam()
     {
-       leverTrans.rotation = nonPullRotation;
+       leverTrans.localRotation = nonPullRotation;
        Powering(false);
     }
 
