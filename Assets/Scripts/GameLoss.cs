@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Wwise;
 
 public class GameLoss : MonoBehaviour
@@ -15,6 +16,7 @@ public class GameLoss : MonoBehaviour
             destroyShipSound.Post(this.gameObject);
             Debug.LogWarning("YOU LOSE!");
             Destroy(rigid.gameObject);
+            SceneManager.LoadScene(4);
         }
 
     }

@@ -20,4 +20,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Final Scenes/Menu.unity
     guid: 69869c36b15e34f66a3ded93d2619e8c
+  - enabled: 1
+    path: Assets/Scenes/Final Scenes/LoseScene.unity
+    guid: 40eaf0db88355854c95e22ad9ace98d6
   m_configObjects: {}

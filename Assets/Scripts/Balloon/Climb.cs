@@ -47,6 +47,8 @@ public class Climb : MonoBehaviour
         playerRigid = PlayerMovement.GetPlayerRigid();
         speedTxt = GetComponentInChildren<TMP_Text>();
         speedSlid = GetComponentInChildren<Slider>();
+        speedSlid.maxValue = maxSpeed / 2; // BC MAX SPEED AT HALF PRESSURE METER
+        
         //IncreaseClimb(currentSpeed);
     }
 
