@@ -37,28 +37,29 @@ public class WinManager : MonoBehaviour
     {
         dishObject.SetActive(true);
         hasDish = true;
-        CheckWin();
     }
 
     public void BuildHousing()
     {
         housingObject.SetActive(true);
         hasHousing = true;
-        CheckWin();
     }
 
     public void BuildThruster()
     {
         thrusterObject.SetActive(true);
         hasThruster = true;
-        CheckWin();
     }
 
-    private void CheckWin()
+    public bool CheckWin()
     {
         if(hasDish || hasHousing || hasThruster)
         {
-            WinGame();
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 
