@@ -1679,6 +1679,11 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!4 &143721748 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2494515847146659774, guid: 62dd170865ec14a01a0797e2036e0152, type: 3}
+  m_PrefabInstance: {fileID: 2138683647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &150157806
 GameObject:
   m_ObjectHideFlags: 0
@@ -29858,6 +29863,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 703176539841547966}
+  - component: {fileID: 703176539841547967}
   m_Layer: 0
   m_Name: FurnaceModel
   m_TagString: Untagged
@@ -31840,6 +31846,27 @@ Transform:
   - {fileID: 8012867255643684740}
   m_Father: {fileID: 1121856556033103800}
   m_LocalEulerAnglesHint: {x: 0, y: 19.501, z: -90}
+--- !u!95 &703176539841547967
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 182958712398582788}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f31c639d63259564698e38584b07caa3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!33 &736402772242718191
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -55643,6 +55670,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  furnaceAnim: {fileID: 703176539841547967}
+  playerTrans: {fileID: 143721748}
+  openDistance: 5
 --- !u!4 &4634575768257991920
 Transform:
   m_ObjectHideFlags: 0
