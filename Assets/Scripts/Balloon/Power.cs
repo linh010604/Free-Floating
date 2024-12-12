@@ -194,7 +194,7 @@ public class Power : Interactable
             gears.EnableSystem(false);
             gears2.EnableSystem(false);
 
-            Debug.LogError("FUEL STOPPED");
+            //Debug.LogError("FUEL STOPPED");
             Fuel.StopFuelDrain();
             onSwitch = true;
         }
