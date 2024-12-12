@@ -223,8 +223,8 @@ public class Grappler : Interactable
         else
         {
             Item item = InventoryManager.INVENTORY_MANAGER.CreateItem(itemType, ejectionPoint.position);
-            Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
-            item.itemRigid.AddForce(force, ForceMode.Impulse);
+            //Vector3 force = new Vector3(Random.Range(itemXForceMinMax.x, itemXForceMinMax.y), Random.Range(itemYForceMinMax.x, itemYForceMinMax.y), 0);
+            //item.itemRigid.AddForce(force, ForceMode.Impulse);
         }
     }
 
