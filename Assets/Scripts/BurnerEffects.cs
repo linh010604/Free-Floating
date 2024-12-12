@@ -52,7 +52,7 @@ public class BurnerEffects : MonoBehaviour
 
     private void StopBurner()
     {
-        burnerOn = true;
+        burnerOn = false;
         burnerStop.Post(this.gameObject);
         foreach (VisualEffect burnEffect in burnerEffects)
         {

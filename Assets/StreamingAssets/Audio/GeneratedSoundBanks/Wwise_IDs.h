@@ -13,6 +13,9 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID BUILDSOMETHING = 2052122233U;
+        static const AkUniqueID DRILLSTART = 3958122092U;
+        static const AkUniqueID DRILLSTOP = 2998491776U;
         static const AkUniqueID GRAPPLERCRATESMASH = 810614267U;
         static const AkUniqueID GRAPPLERFINISH = 4087660461U;
         static const AkUniqueID GRAPPLERFIRE = 2073406548U;
@@ -21,7 +24,9 @@ namespace AK
         static const AkUniqueID GRAPPLERRECALL = 1275313847U;
         static const AkUniqueID PLAYOBJECTTHUNK = 620606246U;
         static const AkUniqueID PLAYSIMPLETRACK = 279474882U;
+        static const AkUniqueID STARTALARM = 2629799598U;
         static const AkUniqueID STARTBURNER = 1870101637U;
+        static const AkUniqueID STOPALARM = 1152732452U;
         static const AkUniqueID STOPBURNER = 97110419U;
     } // namespace EVENTS
 

@@ -4,10 +4,15 @@ Event	ID	Name			Wwise Object Path	Notes
 	620606246	PlayObjectThunk			\Default Work Unit\PlayObjectThunk	
 	663989659	GrapplerImpactCrate			\Default Work Unit\GrapplerImpactCrate	
 	810614267	GrapplerCrateSmash			\Default Work Unit\GrapplerCrateSmash	
+	1152732452	StopAlarm			\Default Work Unit\StopAlarm	
 	1275313847	GrapplerRecall			\Default Work Unit\GrapplerRecall	
 	1870101637	StartBurner			\Default Work Unit\StartBurner	
+	2052122233	BuildSomething			\Default Work Unit\BuildSomething	
 	2073406548	GrapplerFire			\Default Work Unit\GrapplerFire	
+	2629799598	StartAlarm			\Default Work Unit\StartAlarm	
 	2802164105	GrapplerImpactRock			\Default Work Unit\GrapplerImpactRock	
+	2998491776	DrillStop			\Default Work Unit\DrillStop	
+	3958122092	DrillStart			\Default Work Unit\DrillStart	
 	4087660461	GrapplerFinish			\Default Work Unit\GrapplerFinish	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
@@ -20,13 +25,17 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	349014911	Fire_Crackle_End	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\CB\{CB5C4A65-9B7C-9EC9-7496-FAA008D032E2}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Fire_Crackle_End		175764
 	349014912	Fire_Crackle_Loop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\AB\{ABBC5D85-9837-D51A-FEB8-C382022C777C}.wem		\Actor-Mixer Hierarchy\Default Work Unit\FireCrackle\Fire_Crackle_Loop		2479936
 	415942024	Grappler_RockHit	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\9D\{9D0601E5-E102-2562-97C8-87BD3EE29A86}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Grappler_RockHit		100576
+	431726570	Drill_Grind	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\29\{295EE748-EAC3-6042-A690-D65A2EEDC062}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Drill_Grind		1818800
 	444145830	Grappler_Reel_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\ED\{ED9ED0C2-6C21-088D-B90D-961FF3EBA218}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Grappler_Retract\Grappler_Reel_Start		135864
 	453131899	Rocket_End	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\4F\{4F3AE8AD-3E8B-93D9-0D7A-FA801CD9D810}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Rocket_End		78172
 	499203162	SimpleTrack	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\1C\{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem		\Actor-Mixer Hierarchy\Default Work Unit\SimpleTrack		4300756
 	544699631	Fire_Crackle_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\08\{086F11E4-368B-50F0-E4FC-71533C58F9F2}.wem		\Actor-Mixer Hierarchy\Default Work Unit\FireCrackle\Fire_Crackle_Start		2436016
 	624203877	Rocket_Start	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\4A\{4AF41173-F610-3762-E7F9-668725954034}.wem		\Actor-Mixer Hierarchy\Default Work Unit\RocketBurner\Rocket_Start		675600
+	632311103	Building	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\69\{695E6265-B009-D468-8148-35F141C46750}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Building		581320
 	673979260	Grappler_Reel_Loop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\6F\{6FE48B96-5C59-7128-AB44-6377E30788B5}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Grappler_Retract\Grappler_Reel_Loop		560780
 	675074011	Grappler_CrateSmash	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\7E\{7E027E1A-AF33-C9D3-7F91-E44EFE0838C0}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Grappler_CrateSmash		307996
 	681465565	Rocket_Loop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\69\{690AA89D-0991-64A2-FA35-13842FB9BF31}.wem		\Actor-Mixer Hierarchy\Default Work Unit\RocketBurner\Rocket_Loop		675600
+	788622124	Drill_Stop	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\BD\{BD6712E6-6044-8176-D454-789AE7E69CCE}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Drill_Stop		255216
+	938281768	AlarmStart	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\57\{57FC03C0-8F7A-CBDC-C994-23811AD7E775}.wem		\Actor-Mixer Hierarchy\Default Work Unit\AlarmStart		164372
 	981859597	Grappler_Fire	Y:\Desktop\Files\Coding and Game Design\School Coding-Design\MI 455 Actually In The Class\Project 3\Actual Repository\mi-445-project-3-team-2\mi-445-project-3-team-2_WwiseProject\.cache\7D\{7D944837-0616-3667-AFF2-174587ED272A}.wem		\Actor-Mixer Hierarchy\Default Work Unit\Grappler_Fire		73520
 
