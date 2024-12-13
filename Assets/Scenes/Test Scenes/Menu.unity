@@ -3098,7 +3098,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Firstly, don't remember to power up your ballon
+  m_text: Firstly, remember to power up your ballon
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
   m_sharedMaterial: {fileID: -3195812134884770962, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
@@ -5186,7 +5186,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You can grab item from far away support and build up your own balloon experience
+  m_text: You can grab item from the outside and build up your own balloon
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
   m_sharedMaterial: {fileID: -3195812134884770962, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
@@ -5743,7 +5743,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Be careful of pressure or you will lose
+  m_text: Be careful of the pressure level or you will lose
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
   m_sharedMaterial: {fileID: -3195812134884770962, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
@@ -6106,7 +6106,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Then, you can explore more space in the ballon
+  m_text: Then, you can explore several spaces in the ballon
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
   m_sharedMaterial: {fileID: -3195812134884770962, guid: fe8e66c9f4ddc974f8093d4ed252f874, type: 2}
