@@ -97,7 +97,7 @@ public class InventoryManager : MonoBehaviour
         switch (itemType)
         {
             case eItemType.wood:
-                if(numberToCheck >= woodCount)
+                if(numberToCheck <= woodCount)
                 {
                     return true;
                 }

@@ -55,7 +55,7 @@ public class Room
 
     void DestroyRoom()
     {
-        //roomOb.SetActive(false);
+        roomBuildPt.buildDeleted.Invoke();
     }
     public void SetRoom(RoomType roomType)
     {
