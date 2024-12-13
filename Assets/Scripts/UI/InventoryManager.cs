@@ -52,6 +52,15 @@ public class InventoryManager : MonoBehaviour
         INVENTORY_MANAGER.CreateItem(eItemType.asteroid, testSpawnPosition.position);
     }
 
+    [Button]
+    public void MAKE_ME_RICH()
+    {
+        woodCount = 100;
+        scrapCount = 100;
+        coalCount = 100;
+        metalCount = 100;
+    }
+
     private void Awake()
     {
         if(INVENTORY_MANAGER == null)

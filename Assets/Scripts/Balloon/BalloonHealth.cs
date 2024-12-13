@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum RoomType
 {
@@ -15,15 +17,17 @@ public enum RoomType
 [Serializable]
 public class Room
 {
-    [ReadOnly]
     public RoomType room;
     public float maxHealth;
     public float health;
     [Header("Room takes % less damage. 0.1 = 10%")]
     public float resistance;
 
+    Slider slid;
     public BuildPoint roomBuildPt;
-    public BuildPoint satelliteOnly;
+    public BuildPoint SATELITE_ONLY;
+
+    RepairPoint repairPoint;
 
 
     // Constructor for explicity setting room.
@@ -34,9 +38,12 @@ public class Room
 
     public void DeductHealth(float deduction)
     {
+        if(health - deduction >= 0)
+        {
         health -= deduction - (deduction * resistance);
+        }
 
-        if(health < 0)
+        if(health <= 1)
         {
             DestroyRoom();
         }
@@ -44,6 +51,11 @@ public class Room
 
     public void IncreaseHealth(float increase)
     {
+        // if room was prev destroyed
+        if(health <= 0)
+        {
+            roomBuildPt.gameObject.SetActive(true);
+        }
         if(health + increase <= maxHealth)
         {
             health += increase;
@@ -53,14 +65,61 @@ public class Room
         }
     }
 
+
     void DestroyRoom()
     {
-        roomBuildPt.buildDeleted.Invoke();
+        // All rooms except that with build point as null, i.e. the control room,
+        // call the destroy unity event on its respective build point.
+        if(roomBuildPt != null)
+        {
+            repairPoint.gameObject.SetActive(false); // hide the repair point
+            slid.transform.parent.parent.gameObject.SetActive(false); // hide the slider
+            roomBuildPt.buildDeleted.Invoke();
+            if(room == RoomType.Satellite)
+            {
+                SATELITE_ONLY.buildDeleted.Invoke();
+            }
+        } else
+        {
+            // LOAD LOSE SCREEN
+        }
+        
+    }
+    public void FullHealth()
+    {
+        health = maxHealth;
+        repairPoint.gameObject.SetActive(true);
+        slid.transform.parent.parent.gameObject.SetActive(true); // show slider
     }
     public void SetRoom(RoomType roomType)
     {
         room = roomType;
     }
+    public void SetRepairPt(RepairPoint rPoint)
+    {
+        repairPoint = rPoint;
+    }
+    public void SetSlider(Slider slider)
+    {
+        slid = slider;
+        slid.maxValue = maxHealth;
+    }
+
+    public void UpdateSlider()
+    {
+        slid.value = health;
+    }
+    // this is a hack
+    public bool IsDead()
+    {
+        if(health <= 1)
+        {
+            return true;
+        }
+        return false;
+    } 
+
+
 }
 
 
@@ -80,33 +139,49 @@ public class BalloonHealth : MonoBehaviour
     [Header("Time between applying damage tick")]
     [SerializeField] 
     float timeBetweenDmg = 0f;
+    [Header("HP restored with each repair")]
+    [SerializeField]
+    float repairIncrease = 5f;
     /// Recording how much time has passed since last damage tick.
     float timeElapsed = 0f;
 
     /// Array holding the damage at each altitude level.
     [Header("Damage at each altitude level")]
     [SerializeField] 
-    float[] damageAtLevelArr = new float[4];
+    float[] damageAtLevelArr = new float[3];
 
     /// Array holding each room. Indicies MUST correspond to RoomType enum.
-    [SerializeField]
-    GameObject[] rooms = new GameObject[4];
+    //[SerializeField]
+    //GameObject[] rooms = new GameObject[4];
 
     Dictionary<AltitudeLevel, float> LevelDamageDict = new Dictionary<AltitudeLevel, float>();
 
+    RepairPoint[] repairPoints = new RepairPoint[3];
     void Awake()
     {   
+
         // Create dict that stores damage at each level and sets room objects to their own
         // room class.
-        for(int i = 0; i < damageAtLevelArr.Length; i++)
+        for(int i = 0; i < roomHealthList.Length; i++)
         {
-            AltitudeLevel level = (AltitudeLevel)i;
-            LevelDamageDict[level] = damageAtLevelArr[i]; 
+            // Set damage at each level
+            if(i < 3)
+            {
+                AltitudeLevel level = (AltitudeLevel)i;   
+                LevelDamageDict[level] = damageAtLevelArr[i]; 
+            }
+
+            //Setup the room object itself
             RoomType rm = (RoomType)i;
             roomHealthList[i].SetRoom(rm);
-        }
-        
+            // Get each rooms slider 
+            Slider roomHPSlider = transform.GetChild(i).GetChild(0).GetChild(0).GetComponent<Slider>();
+            roomHealthList[i].SetSlider(roomHPSlider);
+            //Get each rooms repair point
+            RepairPoint rp = transform.GetChild(4).GetChild(i).GetComponent<RepairPoint>();
+            roomHealthList[i].SetRepairPt(rp);
 
+        }
     }
 
     /// <summary>
@@ -117,7 +192,10 @@ public class BalloonHealth : MonoBehaviour
     {
         foreach(Room rm in roomHealthList)
         {
+            if(!rm.IsDead())
+            {
             rm.DeductHealth(deduction);
+            }
         }
     }
 
@@ -135,34 +213,61 @@ public class BalloonHealth : MonoBehaviour
         switch(roomType)
         {
             case RoomType.Control:
-                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                roomHealthList[roomTypeIndex].IncreaseHealth(repairIncrease);
                 break;
             case RoomType.Drill:
-                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                roomHealthList[roomTypeIndex].IncreaseHealth(repairIncrease);
                 break;
             case RoomType.Craft:
-                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                roomHealthList[roomTypeIndex].IncreaseHealth(repairIncrease);
                 break;
             case RoomType.Satellite:
-                roomHealthList[roomTypeIndex].IncreaseHealth(25);
+                roomHealthList[roomTypeIndex].IncreaseHealth(repairIncrease);
                 break;
             default:
                 return;
         }
-    
     }
 
+    public void FullRestore(int roomTypeIndex)
+    {
+        RoomType roomType = (RoomType)roomTypeIndex;
+
+        switch(roomType)
+        {
+            case RoomType.Control:
+                roomHealthList[roomTypeIndex].FullHealth();
+                break;
+            case RoomType.Drill:
+                roomHealthList[roomTypeIndex].FullHealth();
+                break;
+            case RoomType.Craft:
+                roomHealthList[roomTypeIndex].FullHealth();
+                break;
+            case RoomType.Satellite:
+                roomHealthList[roomTypeIndex].FullHealth();
+                break;
+            default:
+                return;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        foreach(Room rm in roomHealthList)
+        {
+            rm.UpdateSlider();
+        }
+    }
     // Update is called once per frame
     void Update()
     {
         timeElapsed += Time.deltaTime;
-
         if(timeElapsed > timeBetweenDmg)
         {
             DeductAll(LevelDamageDict[Altitude.GetAltLevel()]);
             timeElapsed = 0f;
         }
-
 
     }
 }
