@@ -27493,9 +27493,10 @@ MonoBehaviour:
   interactCooldownTime: 0.5
   canInteract: 1
   playerInFront: 0
-  woodCost: 0
+  woodCost: 4
   coalCost: 0
-  scrapCost: 0
+  scrapCost: 3
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -40408,9 +40409,10 @@ MonoBehaviour:
   interactCooldownTime: 0.5
   canInteract: 1
   playerInFront: 0
-  woodCost: 0
+  woodCost: 3
   coalCost: 0
-  scrapCost: 0
+  scrapCost: 6
+  metalCost: 2
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -40429,6 +40431,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 16045799196833979}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   buildDeleted:
     m_PersistentCalls:
@@ -41058,9 +41072,10 @@ MonoBehaviour:
   interactCooldownTime: 0.5
   canInteract: 1
   playerInFront: 0
-  woodCost: 0
+  woodCost: 3
   coalCost: 0
-  scrapCost: 0
+  scrapCost: 6
+  metalCost: 2
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -41079,6 +41094,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 8849167857614562819}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   buildDeleted:
     m_PersistentCalls:
@@ -75651,9 +75678,10 @@ MonoBehaviour:
   interactCooldownTime: 0.5
   canInteract: 1
   playerInFront: 0
-  woodCost: 0
+  woodCost: 7
   coalCost: 0
-  scrapCost: 0
+  scrapCost: 5
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 

@@ -14,6 +14,7 @@ public class BuildPoint : Interactable
     [SerializeField] private int woodCost;
     [SerializeField] private int coalCost;
     [SerializeField] private int scrapCost;
+    [SerializeField] private int metalCost;
 
     [SerializeField] private AK.Wwise.Event buildSoundEvent;
     //[SerializeField] private BuildEffect myBuildEffect;
@@ -71,12 +72,18 @@ public class BuildPoint : Interactable
         {
             return false;
         }
+        if(metalCost > InventoryManager.INVENTORY_MANAGER.metalCount)
+        {
+            return false;
+        }
         return true;
     }
 
     private void PayCost()
     {
-        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.wood, woodCost);
-        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.coal, coalCost);
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.wood, -woodCost);
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.coal, -coalCost);
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.scrap, -scrapCost);
+        InventoryManager.INVENTORY_MANAGER.ChangeItemTotal(InventoryManager.eItemType.metal, -metalCost);
     }
 }
