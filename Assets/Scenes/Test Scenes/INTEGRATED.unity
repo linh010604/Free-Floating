@@ -27484,7 +27484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Build
+  interactionPrompt: 'Press "E" to Build : 4 Wood, 3 Scrap '
   stopInteractionPrompt: 
   needsEmptyHands: 0
   needsFullHands: 0
@@ -40436,7 +40436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Build
+  interactionPrompt: 'Press "E" to Build : 3 Wood, 6 Scrap, 2 Metal'
   stopInteractionPrompt: 
   needsEmptyHands: 0
   needsFullHands: 0
@@ -41135,7 +41135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Build
+  interactionPrompt: 'Press "E" to Build : 3 Wood, 6 Scrap, 2 Metal'
   stopInteractionPrompt: 
   needsEmptyHands: 0
   needsFullHands: 0
@@ -75777,7 +75777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputsUsed: 0
-  interactionPrompt: Press "E" to Build
+  interactionPrompt: 'Press "E" to Build : 7 Wood, 5 Scrap'
   stopInteractionPrompt: 
   needsEmptyHands: 0
   needsFullHands: 0

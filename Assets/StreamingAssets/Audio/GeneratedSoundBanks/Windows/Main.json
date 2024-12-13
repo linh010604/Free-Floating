@@ -1,0 +1,446 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "154",
+  "SoundBanks": [
+   {
+    "Id": "3161908922",
+    "Type": "User",
+    "GUID": "{48AD9BF8-B913-43FE-9864-826F9F1E21AE}",
+    "Language": "SFX",
+    "Hash": "{3F6C7A83-8F3A-7FB2-65B4-100AEEF52ECE}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
+    "ShortName": "Main",
+    "Path": "Main.bnk",
+    "Media": [
+     {
+      "Id": "12181945",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleCrunch.wav",
+      "CachePath": "EB/{EB7F03F3-6CDD-7A7D-95E3-182DF32AA486}.wem"
+     },
+     {
+      "Id": "60181643",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "wooden-thud-mono-6244.wav",
+      "CachePath": "7B/{7B6F5936-9BBA-0AA1-AE02-4C12FC0BE945}.wem"
+     },
+     {
+      "Id": "145895899",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireStart.wav",
+      "CachePath": "04/{04AF33A8-849E-7482-D24A-9C9EF5AFCFB4}.wem"
+     },
+     {
+      "Id": "330818216",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "WindAmbient.wav",
+      "CachePath": "70/{70F191CA-6629-5CC8-651B-8C10117D296B}.wem"
+     },
+     {
+      "Id": "349014911",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "CB/{CB5C4A65-9B7C-9EC9-7496-FAA008D032E2}.wem"
+     },
+     {
+      "Id": "349014912",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "AB/{ABBC5D85-9837-D51A-FEB8-C382022C777C}.wem"
+     },
+     {
+      "Id": "415942024",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrapplerRockClink.wav",
+      "CachePath": "9D/{9D0601E5-E102-2562-97C8-87BD3EE29A86}.wem"
+     },
+     {
+      "Id": "431726570",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "DrillGrind.wav",
+      "CachePath": "29/{295EE748-EAC3-6042-A690-D65A2EEDC062}.wem"
+     },
+     {
+      "Id": "444145830",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleReel.wav",
+      "CachePath": "ED/{ED9ED0C2-6C21-088D-B90D-961FF3EBA218}.wem"
+     },
+     {
+      "Id": "453131899",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "4F/{4F3AE8AD-3E8B-93D9-0D7A-FA801CD9D810}.wem"
+     },
+     {
+      "Id": "499203162",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "BalloonGame.wav",
+      "CachePath": "1C/{1CB1D6CA-C7FC-75A8-038D-24E4EECA7F83}.wem"
+     },
+     {
+      "Id": "544699631",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "FireCrackle.wav",
+      "CachePath": "08/{086F11E4-368B-50F0-E4FC-71533C58F9F2}.wem"
+     },
+     {
+      "Id": "624203877",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "4A/{4AF41173-F610-3762-E7F9-668725954034}.wem"
+     },
+     {
+      "Id": "632311103",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "BuildingSounds.wav",
+      "CachePath": "69/{695E6265-B009-D468-8148-35F141C46750}.wem"
+     },
+     {
+      "Id": "673979260",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleReel.wav",
+      "CachePath": "6F/{6FE48B96-5C59-7128-AB44-6377E30788B5}.wem"
+     },
+     {
+      "Id": "675074011",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "CrateSmash.wav",
+      "CachePath": "7E/{7E027E1A-AF33-C9D3-7F91-E44EFE0838C0}.wem"
+     },
+     {
+      "Id": "681465565",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "RocketEngine.wav",
+      "CachePath": "69/{690AA89D-0991-64A2-FA35-13842FB9BF31}.wem"
+     },
+     {
+      "Id": "788622124",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "DrillGrind.wav",
+      "CachePath": "BD/{BD6712E6-6044-8176-D454-789AE7E69CCE}.wem"
+     },
+     {
+      "Id": "938281768",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Alarm.wav",
+      "CachePath": "7F/{7FF2AEDE-6926-2458-66E2-E2BE51A05FE8}.wem"
+     },
+     {
+      "Id": "952837200",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "ShipExplosion2.wav",
+      "CachePath": "6C/{6C78A9FB-E652-5730-AF98-70CCE20A0EC1}.wem"
+     },
+     {
+      "Id": "981859597",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "GrappleFire.app.wav",
+      "CachePath": "7D/{7D944837-0616-3667-AFF2-174587ED272A}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "2052122233",
+      "Name": "BuildSomething",
+      "ObjectPath": "\\Events\\Default Work Unit\\BuildSomething",
+      "GUID": "{82E6C264-B413-4080-87E1-53F678640D39}",
+      "DurationType": "OneShot",
+      "DurationMin": "3.2946484",
+      "DurationMax": "3.2946484",
+      "MediaRefs": [
+       {
+        "Id": "632311103"
+       }
+      ]
+     },
+     {
+      "Id": "3958122092",
+      "Name": "DrillStart",
+      "ObjectPath": "\\Events\\Default Work Unit\\DrillStart",
+      "GUID": "{59D7F8E4-1DF8-4C98-AC67-BAA0BE77B686}",
+      "MaxAttenuation": "7",
+      "DurationType": "OneShot",
+      "DurationMin": "10.30985",
+      "DurationMax": "10.30985",
+      "MediaRefs": [
+       {
+        "Id": "431726570"
+       }
+      ]
+     },
+     {
+      "Id": "2998491776",
+      "Name": "DrillStop",
+      "ObjectPath": "\\Events\\Default Work Unit\\DrillStop",
+      "GUID": "{76FBD2A3-D964-4656-A833-AE310D2E622E}",
+      "MaxAttenuation": "7",
+      "DurationType": "OneShot",
+      "DurationMin": "1.445982",
+      "DurationMax": "1.445982",
+      "MediaRefs": [
+       {
+        "Id": "788622124"
+       }
+      ]
+     },
+     {
+      "Id": "1357517646",
+      "Name": "ExplodeShip",
+      "ObjectPath": "\\Events\\Default Work Unit\\ExplodeShip",
+      "GUID": "{D47D7429-2099-422F-99FD-46754911DE26}",
+      "DurationType": "OneShot",
+      "DurationMin": "58.924103",
+      "DurationMax": "58.924103",
+      "MediaRefs": [
+       {
+        "Id": "952837200"
+       }
+      ]
+     },
+     {
+      "Id": "810614267",
+      "Name": "GrapplerCrateSmash",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerCrateSmash",
+      "GUID": "{29258AD1-4B12-4101-AF1B-964D6F4A22CF}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.7451928",
+      "DurationMax": "1.7451928",
+      "MediaRefs": [
+       {
+        "Id": "675074011"
+       }
+      ]
+     },
+     {
+      "Id": "4087660461",
+      "Name": "GrapplerFinish",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerFinish",
+      "GUID": "{837BC489-08D4-42BE-9472-03CC8AAA38E8}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
+      "Id": "2073406548",
+      "Name": "GrapplerFire",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerFire",
+      "GUID": "{62E6F8D7-E757-47BE-A52E-A96D0A47EA50}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.4159656",
+      "DurationMax": "0.4159656",
+      "MediaRefs": [
+       {
+        "Id": "981859597"
+       }
+      ]
+     },
+     {
+      "Id": "663989659",
+      "Name": "GrapplerImpactCrate",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpactCrate",
+      "GUID": "{75BEDAF3-3828-442C-AE77-FC9E4D071DB4}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.35575965",
+      "DurationMax": "0.35575965",
+      "MediaRefs": [
+       {
+        "Id": "12181945"
+       }
+      ]
+     },
+     {
+      "Id": "2802164105",
+      "Name": "GrapplerImpactRock",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerImpactRock",
+      "GUID": "{8B0FDC8D-358B-4604-AF7B-CC1320B33400}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5693504",
+      "DurationMax": "0.5693504",
+      "MediaRefs": [
+       {
+        "Id": "415942024"
+       }
+      ]
+     },
+     {
+      "Id": "1275313847",
+      "Name": "GrapplerRecall",
+      "ObjectPath": "\\Events\\Default Work Unit\\GrapplerRecall",
+      "GUID": "{980705EE-BFFF-4628-86DA-9A4791473B98}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "444145830"
+       },
+       {
+        "Id": "673979260"
+       }
+      ]
+     },
+     {
+      "Id": "620606246",
+      "Name": "PlayObjectThunk",
+      "ObjectPath": "\\Events\\Default Work Unit\\PlayObjectThunk",
+      "GUID": "{EE5D8AC3-1D2C-4CD7-8FAC-A5C17EA57088}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.4843563",
+      "DurationMax": "0.68498325",
+      "MediaRefs": [
+       {
+        "Id": "60181643"
+       }
+      ]
+     },
+     {
+      "Id": "279474882",
+      "Name": "PlaySimpleTrack",
+      "ObjectPath": "\\Events\\Default Work Unit\\PlaySimpleTrack",
+      "GUID": "{35B3382C-1803-4510-8917-D7A0C0FA212E}",
+      "DurationType": "OneShot",
+      "DurationMin": "24.379887",
+      "DurationMax": "24.379887",
+      "MediaRefs": [
+       {
+        "Id": "499203162"
+       }
+      ]
+     },
+     {
+      "Id": "2629799598",
+      "Name": "StartAlarm",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartAlarm",
+      "GUID": "{45049488-6937-44D5-81AD-6E6DB26BC152}",
+      "MaxAttenuation": "20",
+      "DurationType": "OneShot",
+      "DurationMin": "0.9309998",
+      "DurationMax": "0.9309998",
+      "MediaRefs": [
+       {
+        "Id": "938281768"
+       }
+      ]
+     },
+     {
+      "Id": "1907768767",
+      "Name": "StartAmbientWind",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartAmbientWind",
+      "GUID": "{ED51F397-A719-4812-ADAD-5C6AA388FEF3}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "330818216"
+       }
+      ]
+     },
+     {
+      "Id": "1870101637",
+      "Name": "StartBurner",
+      "ObjectPath": "\\Events\\Default Work Unit\\StartBurner",
+      "GUID": "{C9C8832D-713F-4AFD-BB7D-10720F5D500A}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "145895899"
+       },
+       {
+        "Id": "349014912"
+       },
+       {
+        "Id": "544699631"
+       },
+       {
+        "Id": "624203877"
+       },
+       {
+        "Id": "681465565"
+       }
+      ]
+     },
+     {
+      "Id": "1152732452",
+      "Name": "StopAlarm",
+      "ObjectPath": "\\Events\\Default Work Unit\\StopAlarm",
+      "GUID": "{AC5CB65D-A0CF-437B-B2E6-24EE70822EEF}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
+      "Id": "97110419",
+      "Name": "StopBurner",
+      "ObjectPath": "\\Events\\Default Work Unit\\StopBurner",
+      "GUID": "{9641CE6E-9C98-40BC-9C49-689D303FA1B0}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.2189703",
+      "DurationMax": "1.2189703",
+      "MediaRefs": [
+       {
+        "Id": "349014911"
+       },
+       {
+        "Id": "453131899"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "1433634401",
+      "Name": "ProximityToBurner",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\ProximityToBurner",
+      "GUID": "{34F7EC58-8D2E-41C4-931B-0DAD9DC9F158}"
+     }
+    ]
+   }
+  ],
+  "FileHash": "{059D6161-27B7-80BD-41E9-241DB9C0FA06}"
+ }
+}

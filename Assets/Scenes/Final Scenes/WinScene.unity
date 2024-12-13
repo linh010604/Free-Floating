@@ -23762,6 +23762,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -35397,6 +35398,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -112422,10 +112424,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1620144662}
   - {fileID: 789905684}
   - {fileID: 2070813863}
   - {fileID: 555410764}
-  - {fileID: 1620144662}
   m_Father: {fileID: 1951223788}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -126224,6 +126226,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -132105,6 +132108,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -160109,6 +160113,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -163737,6 +163742,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -165295,6 +165301,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -180572,6 +180579,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -198395,6 +198403,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -203727,6 +203736,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -205029,6 +205039,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -228371,6 +228382,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -238633,6 +238645,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -240142,6 +240155,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -241897,6 +241911,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
@@ -296306,6 +296321,7 @@ MonoBehaviour:
   woodCost: 0
   coalCost: 0
   scrapCost: 0
+  metalCost: 0
   buildSoundEvent:
     idInternal: 0
     valueGuidInternal: 
