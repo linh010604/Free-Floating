@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public enum RoomType
@@ -38,12 +39,12 @@ public class Room
 
     public void DeductHealth(float deduction)
     {
-        if(health - deduction >= 0)
+        if(health - (deduction - (deduction * resistance)) > 0)
         {
-        health -= deduction - (deduction * resistance);
+        health -= (deduction - (deduction * resistance));
         }
 
-        if(health <= 1)
+        else
         {
             DestroyRoom();
         }
@@ -77,11 +78,12 @@ public class Room
             roomBuildPt.buildDeleted.Invoke();
             if(room == RoomType.Satellite)
             {
-                SATELITE_ONLY.buildDeleted.Invoke();
+                //SATELITE_ONLY.buildDeleted.Invoke();
             }
         } else
         {
             // LOAD LOSE SCREEN
+            SceneManager.LoadScene(4);
         }
         
     }
@@ -112,7 +114,7 @@ public class Room
     // this is a hack
     public bool IsDead()
     {
-        if(health <= 1)
+        if(health <= 0)
         {
             return true;
         }
@@ -197,6 +199,14 @@ public class BalloonHealth : MonoBehaviour
             rm.DeductHealth(deduction);
             }
         }
+    }
+
+    /// <summary>
+    /// DEAL DAMAGE ON MAX PRESSURE. CALLED BY OVERHEAT METER
+    /// </summary>
+    public void MaxPressureDamageToMain()
+    {
+        roomHealthList[((int)RoomType.Control)].DeductHealth(50);
     }
 
     /// <summary>

@@ -180,4 +180,9 @@ public class Altitude : MonoBehaviour
     {
         return maxAltitude;
     }
+
+    static public float GetTopAltLevel()
+    {
+        return S.level3Alt;
+    }
 }

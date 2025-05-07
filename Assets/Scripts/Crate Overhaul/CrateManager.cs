@@ -29,7 +29,7 @@ public class CrateManager : MonoBehaviour
     [SerializeField] private float spawnMaximumY;
 
     [Header("Type-Specifics")]
-    [SerializeField] private float asteroidStartSpawningHeight;
+    private float asteroidStartSpawningHeight;
 
     private IEnumerator grabbableSpawnRoutine;
 
@@ -47,6 +47,7 @@ public class CrateManager : MonoBehaviour
 
     private void Start()
     {
+        asteroidStartSpawningHeight = Altitude.GetTopAltLevel(); // make asteroids spawn beginning at lvl 3
         if(grabbableSpawnRoutine == null)
         {
             grabbableSpawnRoutine = GrabbableSpawnRoutine();

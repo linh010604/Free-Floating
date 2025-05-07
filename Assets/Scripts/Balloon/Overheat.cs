@@ -175,7 +175,6 @@ public class Overheat : Interactable
         ActivateBarrier(false); //activate barrier
         //power.EnableInteraction(true); //enable lever interaction
         PlayerMovement.SetPlayerSpeed(oldPlayerSpeed); // reset player speed
-        PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Jump.Enable(); // allow player to jump
         pullingRope = false; // indicate we are no longer pulling rope
         retractingRope = true; // indicate rope is being retracted
         lastKnownPlayerPos = PlayerMovement.PLAYER_MOVEMENT.transform.position; // record last known player pos for retract
@@ -193,7 +192,6 @@ public class Overheat : Interactable
         //power.EnableInteraction(false); // stop player from interacting with lever
         oldPlayerSpeed = PlayerMovement.GetPlayerSpeed(); // retrieve curr player speed to set back to later
         PlayerMovement.SetPlayerSpeed(playerPullSpeed); // set player speed to pull speed
-        PlayerMovement.PLAYER_MOVEMENT.playerControls.Movement.Jump.Disable(); // disable player jump
         pullingRope = true; // indicate we are pulling the rope
         Debug.Log("ROPE!");
     }

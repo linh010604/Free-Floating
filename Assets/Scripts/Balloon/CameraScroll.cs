@@ -24,7 +24,7 @@ public class CameraScroll : MonoBehaviour
         {
             transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.3f);
         }
-        if(zoom.WasPressedThisFrame() && zoom.ReadValue<Vector2>().y == -120 && transform.localPosition.z > -50)
+        if(zoom.WasPressedThisFrame() && zoom.ReadValue<Vector2>().y == -120 && transform.localPosition.z > -47)
         {
             transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - 0.3f);
         }

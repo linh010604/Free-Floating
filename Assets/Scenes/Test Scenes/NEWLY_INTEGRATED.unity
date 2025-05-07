@@ -4569,7 +4569,7 @@ MonoBehaviour:
     resistance: 0
     roomBuildPt: {fileID: 1397272240723687809}
     SATELITE_ONLY: {fileID: 1217914791142542581}
-  timeBetweenDmg: 1
+  timeBetweenDmg: 10
   repairIncrease: 5
   damageAtLevelArr:
   - 1

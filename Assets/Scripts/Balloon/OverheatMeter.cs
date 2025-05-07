@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class OverheatMeter : MonoBehaviour
 {
+    // FOR DAMAGE AT MAX PRESSURE
+    public BalloonHealth balloonHealth;
     [Header("Speed at which meter increases")]    
     [SerializeField] float meterIncreaseSpeed = 10f;
 
@@ -122,7 +124,8 @@ public class OverheatMeter : MonoBehaviour
     void MaxPressureEvent()
     {
         Fuel.GET_POWER_TEMP().LeverSlam(); // same thing as when run out of fuel, reset lever
-
+        balloonHealth.MaxPressureDamageToMain();
+        
         maxPressure = false;
         CamShake.shakecamera();
     }

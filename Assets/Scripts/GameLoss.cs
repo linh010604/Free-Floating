@@ -19,5 +19,10 @@ public class GameLoss : MonoBehaviour
             SceneManager.LoadScene(4);
         }
 
+        if(collision.transform.GetComponent<PlayerMovement>() != null)
+        {
+            SceneManager.LoadScene(4);
+        }
+
     }
 }
